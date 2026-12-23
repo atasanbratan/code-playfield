@@ -36,40 +36,42 @@ function drawParallaxLayer(draw, layer, x) {
 
 export function drawBackground(context, draw, frame) {
   const { rect, gradient, line, glow } = draw;
-  const { cameraX, player, accent, flipProgress } = frame;
-  rect(0, 0, WIDTH, HEIGHT, gradient(0, 0, 0, HEIGHT, [
+  const { cameraX, player, accent, flipProgress, width } = frame;
+  rect(0, 0, width, HEIGHT, gradient(0, 0, 0, HEIGHT, [
     [0, "#060f1b"], [0.34, "#112c39"], [0.72, "#0a1c27"], [1, "#050d16"],
   ]));
-  rect(0, CEILING, WIDTH, FLOOR - CEILING, gradient(0, CEILING, 0, FLOOR, [
-    [0, "#122a38"], [0.48, "#132a32"], [1, "#091621"],
+  const palette = player.level.palette ?? ["#122a38", "#132a32", "#091621"];
+  rect(0, CEILING, width, FLOOR - CEILING, gradient(0, CEILING, 0, FLOOR, [
+    [0, palette[0]], [0.48, palette[1]], [1, palette[2]],
   ]));
 
   context.save();
   context.beginPath();
-  context.rect(0, CEILING, WIDTH, FLOOR - CEILING);
+  context.rect(0, CEILING, width, FLOOR - CEILING);
   context.clip();
 
   for (let layer = 0; layer < layerSpeeds.length; layer++) {
     const spacing = layerSpacing[layer];
     const offset = ((cameraX * layerSpeeds[layer]) % spacing + spacing) % spacing;
-    for (let index = -2; index < 7; index++) {
+    const count = frame.capture ? 7 : Math.ceil(width / spacing) + 3;
+    for (let index = -2; index < count; index++) {
       drawParallaxLayer(draw, layer, index * spacing - offset);
     }
   }
 
   for (let index = 0; index < 30; index++) {
-    const x = ((index * 163.743 - cameraX * 0.45) % WIDTH + WIDTH) % WIDTH;
+    const x = ((index * 163.743 - cameraX * 0.45) % width + width) % width;
     const y = CEILING + 90 + ((index * 171.3) % 630);
     const size = 2 + (index % 3);
     rect(x, y, size, size, "#9de1ca40");
   }
 
   const gridStart = Math.floor(cameraX / 100) * 100;
-  for (let x = gridStart; x < cameraX + WIDTH + 100; x += 100) {
+  for (let x = gridStart; x < cameraX + width + 100; x += 100) {
     line(x - cameraX, CEILING, x - cameraX, FLOOR, "#548b9221", 1);
   }
   for (let y = CEILING + 100; y < FLOOR; y += 100) {
-    line(0, y, WIDTH, y, "#548b9221", 1);
+    line(0, y, width, y, "#548b9221", 1);
   }
 
   glow(CAMERA_PLAYER_X, player.y, 360, accent, 0.08 + flipProgress * 0.08);

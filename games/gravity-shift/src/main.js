@@ -4,20 +4,29 @@ import { createRenderer } from "./render/renderer.js";
 import { bindInput } from "./input.js";
 import { startLoop } from "./loop.js";
 import { createDiagnostics } from "./replay/diagnostics.js";
+import { createLevelMap } from "./ui/level-map.js";
+import { createRotationGate } from "./ui/rotation.js";
 
 const canvas = document.getElementById("game");
 const capture = new URLSearchParams(location.search).has("capture");
 const audio = createGameAudio(capture);
-const game = new Game(audio.play);
+let levelMap;
+const game = new Game(event => {
+  audio.play(event);
+  if (event.type === "win") levelMap?.complete();
+});
 const render = createRenderer(canvas, capture);
 
-// Capture mode is used by the video production workflow.
+// Preserve the original level and creative overlays for Film Lab capture.
 if (capture) {
   document.body.classList.add("capture");
   game.start();
 } else {
-  bindInput(canvas, game, audio);
-  startLoop(game, render);
+  levelMap = createLevelMap(game, audio);
+  const rotation = createRotationGate();
+  bindInput(canvas, game, audio, levelMap, rotation);
+  startLoop(game, render, () => !rotation.blocked && !levelMap.isOpen);
+  levelMap.open();
 }
 
 render(game);

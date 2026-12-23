@@ -1,25 +1,33 @@
-import { STATUS, EXIT_X } from "../config.js";
-import { obstacles, crystals } from "../level/level-one.js";
+import { STATUS } from "../config.js";
 import { hitsObstacle, touchesCrystal } from "./collision.js";
+import { hitsCutter } from "./cutters.js";
+import { obstacleAtTime } from "../level/geometry.js";
+
+function crash(game, event, details) {
+  game.status = STATUS.HIT;
+  game.emit(event, details);
+  game.burst(game.x, game.y, "#ff604d", 44);
+  game.endAt = game.time;
+}
 
 export function checkObstacles(game) {
-  for (const obstacle of obstacles) {
-    if (!hitsObstacle(game, obstacle)) continue;
-
-    game.status = STATUS.HIT;
-    game.emit("hit", { hazard: obstacle.id });
-    game.burst(game.x, game.y, "#ff604d", 44);
-    game.endAt = game.time;
-    break;
+  for (const obstacle of game.level.obstacles) {
+    if (!hitsObstacle(game, obstacleAtTime(obstacle, game.time))) continue;
+    crash(game, "hit", { hazard: obstacle.id });
+    return;
+  }
+  for (const cutter of game.level.cutters) {
+    if (!hitsCutter(game, cutter, game.time)) continue;
+    crash(game, "cutter_hit", { cutter: cutter.id });
+    return;
   }
 }
 
 export function collectCrystals(game) {
   if (game.status === STATUS.HIT) return;
 
-  for (const crystal of crystals) {
+  for (const crystal of game.level.crystals) {
     if (game.collected.has(crystal.id) || !touchesCrystal(game, crystal)) continue;
-
     game.collected.add(crystal.id);
     game.score++;
     game.emit("gem", { id: crystal.id });
@@ -28,7 +36,7 @@ export function collectCrystals(game) {
 }
 
 export function checkExit(game) {
-  if (game.x < EXIT_X || game.status !== STATUS.RUNNING) return;
+  if (game.x < game.level.exitX || game.status !== STATUS.RUNNING) return;
 
   game.status = STATUS.WON;
   game.emit("win", { score: game.score });

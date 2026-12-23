@@ -1,14 +1,14 @@
 import { WIDTH, CEILING, FLOOR, EXIT_X } from "../config.js";
-import { crystals } from "../level/level-one.js";
 
-export function drawCrystals(draw, { cameraX, player, time }) {
+
+export function drawCrystals(draw, { cameraX, player, time, width: viewportWidth }) {
   const { glow, polygon } = draw;
 
-  for (const crystal of crystals) {
+  for (const crystal of player.level.crystals) {
     if (player.collected.has(crystal.id)) continue;
 
     const x = crystal.x - cameraX;
-    if (x < -80 || x > WIDTH + 80) continue;
+    if (x < -80 || x > viewportWidth + 80) continue;
 
     // Bobbing is visual only: the pickup collision uses crystal.y.
     const y = crystal.y + Math.sin(time * 7 + crystal.id) * 6;
@@ -21,9 +21,9 @@ export function drawCrystals(draw, { cameraX, player, time }) {
   }
 }
 
-export function drawExit(context, draw, { cameraX }) {
-  const x = EXIT_X - cameraX;
-  if (x <= -100 || x >= WIDTH + 100) return;
+export function drawExit(context, draw, { cameraX, player, width: viewportWidth }) {
+  const x = player.level.exitX - cameraX;
+  if (x <= -100 || x >= viewportWidth + 100) return;
 
   context.save();
   context.strokeStyle = "#6ff5ea";

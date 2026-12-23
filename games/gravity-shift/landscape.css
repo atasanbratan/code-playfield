@@ -1,0 +1,83 @@
+/* Live games use a native 1920x1080 playfield. Capture keeps 9:16. */
+body:not(.capture) canvas {
+  width: min(100vw, 177.778vh);
+  height: min(56.25vw, 100vh);
+}
+
+body:not(.capture) #help {
+  display: none;
+}
+
+.hub-link,
+.level-link {
+  position: fixed;
+  z-index: 3;
+  top: auto;
+  bottom: 8px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid #42736e;
+  border-radius: 8px;
+  background: #0b202be9;
+  color: #c2e8e6;
+  text-decoration: none;
+  font: 700 12px system-ui;
+}
+
+.hub-link { right: max(8px, env(safe-area-inset-right)); }
+.level-link { left: max(8px, env(safe-area-inset-left)); }
+
+body.capture .level-link {
+  display: none;
+}
+
+.rotate-screen {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 30px;
+  text-align: center;
+  background: #071722;
+  color: #e5faf5;
+}
+
+.rotate-screen[hidden],
+body.capture .rotate-screen {
+  display: none;
+}
+
+.rotate-symbol {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 70px;
+  border: 3px solid #70ead6;
+  border-radius: 13px;
+  color: #70ead6;
+  font-size: 37px;
+  animation: turn 2.6s ease-in-out infinite;
+}
+
+@keyframes turn {
+  0%, 100% { transform: rotate(-90deg); }
+  50%, 75% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-symbol { animation: none; }
+}
+
+@media (orientation: landscape) {
+  .map-panel {
+    width: min(100%, 760px);
+    padding: 15px 18px;
+  }
+  .map-panel h1 { font-size: 30px; }
+  .map-panel p { margin: 4px 0 12px; }
+  .level-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .level-card { min-height: 78px; padding: 9px; }
+  .map-panel a { margin-top: 9px; }
+}

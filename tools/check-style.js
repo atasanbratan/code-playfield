@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join, sep } from "node:path";
 import { createVendorCheck } from "./vendor-check.js";
+import { spawnSync } from "node:child_process";
 
 const codeExtensions = new Set([".js", ".html", ".css", ".json", ".svg", ".yml", ".yaml", ".webmanifest"]);
 const ignoredDirectories = new Set([".git", "node_modules"]);
@@ -38,6 +39,10 @@ async function checkDirectory(directory) {
     if (!codeExtensions.has(extname(entry.name))) continue;
 
     if (await vendor.check(filePath)) continue;
+    if (extname(entry.name) === ".js") {
+      const parsed = spawnSync(process.execPath, ["--check", filePath], { encoding: "utf8" });
+      if (parsed.status !== 0) failures.push(filePath + ": invalid JavaScript syntax");
+    }
     count++;
     const content = await readFile(filePath, "utf8");
     const lines = content.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");

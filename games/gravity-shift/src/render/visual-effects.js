@@ -20,12 +20,12 @@ export function drawParticles(context, draw, { player, cameraX }) {
   context.globalAlpha = 1;
 }
 
-export function drawVignette(context) {
+export function drawVignette(context, { width, height, capture }) {
   const vignette = context.createRadialGradient(
-    WIDTH * 0.48, HEIGHT * 0.49, 410, WIDTH * 0.5, HEIGHT * 0.49, 1120,
+    width * 0.48, height * 0.49, capture ? 410 : 420, width * 0.5, height * 0.49, 1120,
   );
   vignette.addColorStop(0, "#00000000");
   vignette.addColorStop(1, "#00000088");
   context.fillStyle = vignette;
-  context.fillRect(0, 0, WIDTH, HEIGHT);
+  context.fillRect(0, 0, width, height);
 }

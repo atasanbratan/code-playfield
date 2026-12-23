@@ -1,32 +1,26 @@
-import { FLOOR, PLAYER_RADIUS, DOWN, STEP_SECONDS, FLIP_COOLDOWN, STATUS, RESTART_RUN_UP }
-  from "./config.js";
+import { STEP_SECONDS, FLIP_COOLDOWN, STATUS, RESTART_RUN_UP } from "./config.js";
+import { LEVEL_ONE } from "./level/level-one.js";
+import { initialGameState } from "./state.js";
 import { movePlayer } from "./physics/movement.js";
 import { checkObstacles, collectCrystals, checkExit } from "./physics/level-events.js";
+import { checkSpecialPasses } from "./physics/special-events.js";
 import { addTrail, createBurst, updateParticles } from "./effects/particles.js";
 
 // Game owns simulation state. Rendering and audio observe it; neither controls physics.
 export class Game {
-  constructor(onEvent = () => {}) {
+  constructor(onEvent = () => {}, level = LEVEL_ONE) {
     this.onEvent = onEvent;
+    this.level = level;
     this.reset();
   }
 
   reset() {
-    this.x = 0;
-    this.y = FLOOR - PLAYER_RADIUS;
-    this.velocityY = 0;
-    this.gravity = DOWN;
-    this.time = 0;
-    this.frame = 0;
-    this.status = STATUS.READY;
-    this.lastFlip = -100;
-    this.lastLand = -100;
-    this.score = 0;
-    this.collected = new Set();
-    this.particles = [];
-    this.trails = [];
-    this.events = [];
-    this.endAt = null;
+    Object.assign(this, initialGameState());
+  }
+
+  loadLevel(level) {
+    this.level = level;
+    this.reset();
   }
 
   emit(type, details = {}) {
@@ -83,6 +77,7 @@ export class Game {
     movePlayer(this);
     checkObstacles(this);
     collectCrystals(this);
+    checkSpecialPasses(this);
     addTrail(this);
     updateParticles(this);
     checkExit(this);

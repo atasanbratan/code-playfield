@@ -1,1 +1,6 @@
-{}
+{
+  "pwa/precache.js": {
+    "maxLines": 160,
+    "reason": "Generated offline inventory. One URL per line; exact content verified by generator."
+  }
+}

@@ -88,3 +88,22 @@ release after the first online visit. Later releases update on subsequent visits
 Run `npm run precache` after adding or changing runtime assets, then
 `npm run check`. The generated inventory includes every game entry, code, style,
 icon and local library, and the checks reject a stale inventory.
+
+## Gravity Shift: campaign
+
+The live game is a native 16:9 landscape experience. On a smartphone, rotate
+the phone sideways before selecting a level. Turning it upright pauses
+the simulation until landscape returns. The original vertical capture mode
+(`?capture=1`) is still available for Film Lab production.
+
+| Level | Name | New mechanic |
+| --- | --- | --- |
+| 1 | Gravity Shift | Original rail blocks, 12 crystals |
+| 2 | Pulse Foundry | Extending/retracting pistons, 10 crystals |
+| 3 | Skybridge | Two-sided floating platforms, 9 crystals |
+| 4 | Rotor Vault | Rotating cutters with real changing collision geometry, 10 crystals |
+
+All maps can be selected immediately; completed scores are stored locally.
+New mechanics generate distinct synthesized sound cues and motion-linked
+particles. Each map has a verified deterministic all-crystals solution
+in `src/replay/level-routes.js` and `tests/gravity-levels.test.js`.

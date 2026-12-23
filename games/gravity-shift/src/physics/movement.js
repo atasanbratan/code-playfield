@@ -1,5 +1,6 @@
 import { CEILING, FLOOR, PLAYER_RADIUS, GRAVITY, RUN_SPEED, STEP_SECONDS }
   from "../config.js";
+import { landOnPlatforms } from "./platforms.js";
 
 // Integrate velocity first, then position (semi-implicit Euler).
 export function movePlayer(game) {
@@ -7,6 +8,7 @@ export function movePlayer(game) {
   game.x += RUN_SPEED * STEP_SECONDS;
   game.velocityY += game.gravity * GRAVITY * STEP_SECONDS;
   game.y += game.velocityY * STEP_SECONDS;
+  landOnPlatforms(game, oldY);
 
   if (game.y > FLOOR - PLAYER_RADIUS) {
     game.y = FLOOR - PLAYER_RADIUS;

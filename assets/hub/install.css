@@ -1,63 +1,60 @@
 .install-panel {
-  margin: 0 0 26px;
-  padding: 17px 20px;
-  border: 1px solid #42736e;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #142f36, #10232d);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  position: relative;
+  padding: 19px;
+  border: 1px solid #355b61;
+  border-radius: 17px;
+  background: linear-gradient(150deg, #1e4246ad, #112733f2);
+  box-shadow: 0 16px 50px #0002;
 }
-
-.install-panel[hidden] {
-  display: none;
+.install-panel[hidden], .install-button[hidden], .install-help[hidden] { display: none; }
+.install-kicker {
+  color: #91c7bf;
+  display: block;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .14em;
 }
-
-.install-copy {
-  flex: 1 1 220px;
-}
-
 .install-copy strong {
   display: block;
-  font-size: 17px;
-  color: #d5faf2;
+  margin: 5px 0 1px;
+  font-size: 26px;
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -.04em;
 }
-
-.install-copy p,
-.install-help {
-  margin: 5px 0 0;
-  color: #aac9c9;
+.install-copy p, .install-help {
+  margin: 7px 0 0;
+  color: #abc4c8;
   font-size: 13px;
+  line-height: 1.4;
 }
-
 .install-button {
-  min-height: 48px;
-  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px 15px;
   border: 0;
-  border-radius: 10px;
-  color: #092927;
-  background: #79e9d7;
-  font: 800 15px system-ui, sans-serif;
+  border-radius: 9px;
+  color: #10252c;
+  background: #e2f4f0;
+  font: 850 15px system-ui, sans-serif;
   cursor: pointer;
+  transition: background .18s;
 }
-
-.install-button:hover {
-  background: #b0fff0;
+.install-button:hover { background: #baf8e8; }
+.install-button span { font-size: 22px; line-height: 1; }
+.install-help { padding-top: 9px; border-top: 1px solid #34535a; }
+@media (max-width: 850px) {
+  .install-panel { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 14px; }
+  .install-copy strong { font-size: 22px; }
+  .install-button { margin: 0; min-width: 125px; }
+  .install-help { grid-column: 1 / -1; }
 }
-
-.install-button:focus-visible {
-  outline: 3px solid #ffcf80;
-  outline-offset: 4px;
-}
-
-.install-help {
-  flex: 1 1 100%;
-  line-height: 1.5;
-}
-
-@media (max-width: 490px) {
-  .install-button {
-    width: 100%;
-  }
+@media (max-width: 370px) {
+  .install-panel { grid-template-columns: 1fr; }
+  .install-button { margin-top: 7px; }
 }

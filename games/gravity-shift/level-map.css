@@ -1,0 +1,88 @@
+.level-map {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 18px;
+  background: #071218cd;
+  backdrop-filter: blur(9px);
+  touch-action: pan-y;
+}
+.level-map[hidden], body.capture .level-map {
+  display: none;
+}
+.map-panel {
+  width: min(100%, 490px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px 14px;
+  border: 1px solid #48686c;
+  border-radius: 21px;
+  background: linear-gradient(150deg, #10282f, #0e1825);
+  box-shadow: 0 15px 80px #000a;
+}
+.map-kicker {
+  color: #93d5c9;
+  letter-spacing: .14em;
+  font: 700 11px system-ui;
+}
+.map-panel h1 {
+  margin: 8px 0 6px;
+  color: #e0f5f2;
+  font: 900 clamp(32px, 8vw, 48px)/1 system-ui;
+}
+.map-panel p {
+  margin: 8px 0 19px;
+  color: #a3b9bf;
+  font: 14px/1.45 system-ui;
+}
+.level-cards {
+  display: grid;
+  gap: 11px;
+}
+.level-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 94px;
+  padding: 13px;
+  text-align: left;
+  border: 1px solid #34555c;
+  border-left: 4px solid var(--level-color);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #18303b, #10202c);
+  color: #e4f5f4;
+}
+.level-card:active, .level-card:focus-visible {
+  outline: 2px solid var(--level-color);
+  background: #203d46;
+}
+.level-number {
+  color: var(--level-color);
+  font: 900 32px system-ui;
+}
+.level-info {
+  display: grid;
+  gap: 3px;
+  font: 13px/1.3 system-ui;
+  color: #b4c9cc;
+}
+.level-info strong {
+  font-size: 17px;
+  color: #edf9f7;
+}
+.level-score {
+  color: var(--level-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+.map-panel a {
+  display: inline-block;
+  margin-top: 17px;
+  color: #b2d9d2;
+  font: 13px system-ui;
+}

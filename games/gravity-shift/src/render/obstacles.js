@@ -1,13 +1,14 @@
 import { WIDTH } from "../config.js";
-import { obstacles } from "../level/level-one.js";
+import { obstacleAtTime } from "../level/geometry.js";
 import { obstacleBounds } from "../physics/collision.js";
 
-export function drawObstacles(draw, { cameraX }) {
+export function drawObstacles(draw, { cameraX, player, width: viewportWidth }) {
   const { glow, rect, gradient, polygon, line, text } = draw;
 
-  for (const obstacle of obstacles) {
+  for (const original of player.level.obstacles) {
+    const obstacle = obstacleAtTime(original, player.time);
     const x = obstacle.x - cameraX;
-    if (x < -220 || x > WIDTH + 100) continue;
+    if (x < -220 || x > viewportWidth + 100) continue;
 
     const y = obstacleBounds(obstacle).top;
     const { width, height } = obstacle;
@@ -34,5 +35,16 @@ export function drawObstacles(draw, { cameraX }) {
     line(x, y, x, y + height, "#8c4b34", 4);
     line(x + width, y, x + width, y + height, "#d87052", 3);
     text("!", x + width / 2, y + height / 2 + 7, 62, 900, "#ff8a57", "center");
+    if (original.motion) {
+      const stripe = onCeiling ? y + height - 46 : y + 32;
+      const extension = (height - original.height) / original.motion.amplitude;
+      rect(x + 16, stripe, (width - 32) * extension, 6, "#ffd19c");
+      for (let rib = 0; rib < 4; rib++) {
+        const ribY = y + height * (0.23 + rib * 0.16);
+        rect(x + 7, ribY, 9, 21, "#fbb76f");
+        rect(x + width - 16, ribY, 9, 21, "#fbb76f");
+      }
+      glow(x + width / 2, onCeiling ? y + height : y, 94, "#ffc573", 0.12 + extension * 0.19);
+    }
   }
 }

@@ -1,6 +1,11 @@
 const status = document.getElementById("offline-status");
 
 if ("serviceWorker" in navigator && window.isSecureContext) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  // Refresh the hub on release changes; never interrupt gameplay mid-run.
+  if (status && hadController) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+  }
   const workerUrl = new URL("../sw.js", import.meta.url);
   const scope = new URL("../", import.meta.url).pathname;
 
