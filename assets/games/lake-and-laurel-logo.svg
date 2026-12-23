@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lake and Laurel">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#0e6163"/><stop offset="1" stop-color="#033a40"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <rect x="5" y="5" width="118" height="118" rx="20" fill="none" stroke="#e7b35f" stroke-width="2"/>
+  <circle cx="64" cy="42" r="14" fill="#ffcf73"/>
+  <path d="M17 73 44 44 60 62 79 38 111 73Z" fill="#a6cbbb"/>
+  <path d="M14 76 Q42 67 64 77T114 76M19 88Q42 80 64 89T109 88M27 100Q46 93 64 101T101 100"
+    stroke="#dcf6e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M20 25Q43 31 44 52Q22 48 20 25M108 25Q85 31 84 52Q106 48 108 25" fill="#e7b35f"/>
+</svg>

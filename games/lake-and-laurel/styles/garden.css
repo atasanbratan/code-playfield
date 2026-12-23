@@ -1,0 +1,55 @@
+.scene { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.scene-world {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100vw, 150dvh); height: max(100dvh, 66.6667vw);
+  background: url("../art/garden.webp") center / 100% 100% no-repeat;
+}
+.decoration { position: absolute; object-fit: contain; filter: drop-shadow(0 5px 7px #0b392844); }
+.decoration.bench { left: 9.03%; top: 36.46%; width: 28.13%; }
+.decoration.fountain { left: 64.93%; top: 35.94%; width: 25.56%; }
+.decoration.roses { left: 1.94%; top: 58.02%; width: 15.42%; }
+.decoration.cat { left: 57.5%; top: 60.1%; width: 14.24%;
+  animation: breathe 5s ease-in-out infinite; transform-origin: bottom; }
+.sunlight {
+  position: absolute; inset: 0; background: radial-gradient(ellipse at 21% 9%, #fff6bb48, transparent 25%);
+  animation: glimmer 9s ease-in-out infinite alternate;
+}
+@keyframes glimmer { from { opacity: .25; } to { opacity: .8; } }
+@keyframes breathe { 50% { transform: scaleY(1.025); } }
+.home-view { min-height: calc(100dvh - 42px); display: flex; flex-direction: column; text-align: center; }
+.home-intro { font-weight: 750; font-size: 1em; text-shadow: 0 1px 2px #fff9; }
+.home-menu {
+  margin: auto auto 16px; width: min(100%, 870px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px;
+}
+.home-menu button { min-height: 58px; font-size: 1.15em; }
+.home-menu .gold { font-size: 1.28em; }
+.home-menu button small { display: block; font-size: 18px; opacity: .85; font-weight: 600; }
+.home-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.home-foot a, .link-button {
+  color: var(--ivory); background: #033a40df; padding: 6px 15px; border-radius: 999px;
+  border: 1px solid var(--brass); font-size: 18px !important; text-decoration: none; min-height: 48px !important;
+  box-shadow: none; display: inline-flex; align-items: center;
+}
+.garden-progress { margin: auto auto 12px; padding: 22px; width: min(95%, 580px); display: grid; gap: 12px; }
+@media (orientation: portrait) {
+  .scene-world {
+    width: max(100vw, 46.3dvh); height: max(100dvh, 216.0vw);
+    background-image: url("../art/garden-portrait.webp");
+  }
+  .decoration.bench { left: 1.54%; top: 42.42%; width: 47.44%; }
+  .decoration.fountain { left: 54.36%; top: 41.35%; width: 43.85%; }
+  .decoration.roses { left: 2.56%; top: 55.45%; width: 27.05%; }
+  .decoration.cat { left: 59.36%; top: 54.09%; width: 32.18%; }
+  .home-view .view-header h1 { max-width: 330px; margin: 10px auto 0; font-size: clamp(3rem, 13vw, 4.7rem); }
+  .garden-view .view-header h1 { font-size: 2.5rem; }
+  .home-view .view-header { padding-bottom: 8px; }
+  .home-menu { width: min(84%, 430px); grid-template-columns: 1fr; gap: 10px; margin-bottom: 4px; }
+  .home-menu button { font-size: 1.04em; min-height: 52px; padding: 6px 12px; }
+  .home-menu .gold { font-size: 1.17em; }
+}
+@media (max-height: 760px) and (orientation: portrait) {
+  .home-menu { gap: 7px; }
+  .home-view .view-header h1 { font-size: 2.6rem; }
+  .home-menu button { min-height: 48px; }
+}

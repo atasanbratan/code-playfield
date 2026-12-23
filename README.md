@@ -4,6 +4,7 @@ Play real games and explore the programming, algorithms and physics behind them.
 
 - [Live hub](https://atasanbratan.github.io/code-playfield/)
 - [Play Gravity Shift](https://atasanbratan.github.io/code-playfield/games/gravity-shift/)
+- [Play Lake & Laurel](https://atasanbratan.github.io/code-playfield/games/lake-and-laurel/)
 
 ## Run locally
 
@@ -117,3 +118,11 @@ the timing and grow hazards. The generator checks each section against a
 conservative spacing and collision certificate. Retrying keeps the same seed;
 choosing the mode again generates a fresh course. Best crystal scores persist
 locally. See [the proof and test results](docs/INFINITY-PROOF.md).
+
+## Lake & Laurel
+
+A relaxing Lake Como matching garden with no countdown, 30 Classic Match
+and 30 Memory Garden levels, a daily puzzle archive, collectible artwork,
+four garden restoration milestones, and accessible settings. The artwork is
+from the owner's supplied illustration pack; the optimized offline game is
+independently downloadable. See [the game README](games/lake-and-laurel/README.md).

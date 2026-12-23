@@ -4,7 +4,7 @@
     "reason": "Generated small catalog plus hub inventory; exact bytes verified by generator."
   },
   "index.html": {
-    "maxLines": 125,
-    "reason": "Cohesive hub markup with accessible offline controls and two distinct game cards."
+    "maxLines": 155,
+    "reason": "Cohesive hub markup with accessible offline controls and three distinct game cards."
   }
 }

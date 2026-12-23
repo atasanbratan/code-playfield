@@ -54,3 +54,12 @@ test("each game is independently versioned and includes its dependencies", async
     assert.ok(pack.files.every(([, hash, bytes]) => /^[0-9a-f]{32}$/.test(hash) && bytes > 0));
   }
 });
+
+test("Lake and Laurel is a complete independent offline game", async () => {
+  const pack = JSON.parse(await readFile(inventory.games["lake-and-laurel"].manifest, "utf8"));
+  assert.equal(pack.files.filter(file => file[0].includes("/matching-pairs/")).length, 20);
+  assert.ok(pack.files.some(file => file[0].endsWith("/art/garden-portrait.webp")));
+  assert.ok(pack.files.some(file => file[0].endsWith("/src/main.js")));
+  assert.ok(pack.files.every(file => file[0].startsWith("games/lake-and-laurel/")));
+  assert.ok(pack.files.reduce((n, file) => n + file[2], 0) < 2500000);
+});

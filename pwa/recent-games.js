@@ -14,7 +14,8 @@ function recentCard(record, card, first) {
   const sourceLink = card.querySelector(".play");
   const link = document.createElement("a");
   link.href = sourceLink.href;
-  link.className = "recent-card " + (card.classList.contains("orbital") ? "orbital" : "");
+  const theme = card.classList.contains("orbital") ? "orbital" : card.classList.contains("lake") ? "lake" : "";
+  link.className = "recent-card " + theme;
   link.dataset.recent = record.id;
 
   const icon = card.querySelector(".game-identity img").cloneNode();
