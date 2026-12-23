@@ -40,8 +40,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
     "manifest": "pwa/catalog/gravity-shift.txt"
   },
   "lake-and-laurel": {
-    "version": "3ed85782c3ce179635e6b41c17b9341c",
-    "bytes": 1862550,
+    "version": "03b0e15488760e9f0eb3cc6c7ba9cf78",
+    "bytes": 1863656,
     "manifest": "pwa/catalog/lake-and-laurel.txt"
   },
   "orbital-shield": {

@@ -26,6 +26,11 @@ export function createBoardView(round, callbacks) {
     const check = el("span", "tile-check", "✓");
     check.setAttribute("aria-hidden", "true");
     control.append(picture, check);
+    control.addEventListener("animationend", event => {
+      if (event.target === control && event.animationName === "match-away") {
+        control.classList.remove("celebrating", "correct");
+      }
+    });
     grid.append(control);
     buttons.set(tile, { control, picture, index });
   }
@@ -41,14 +46,15 @@ export function createBoardView(round, callbacks) {
       const selected = round.selected === tile;
       const comparing = Boolean(pending?.tiles.includes(tile));
       const isHint = hinted.includes(tile);
-      const visible = round.mode !== "memory" || selected || comparing || isHint;
+      const celebrating = control.classList.contains("celebrating");
+      const visible = round.mode !== "memory" || selected || comparing || isHint || celebrating;
       const face = faceOf(tile);
       const source = visible ? faceUrl(face) : artUrl("card-back");
       if (picture.getAttribute("src") !== source) picture.src = source;
       control.classList.toggle("face-down", !visible);
       control.classList.toggle("selected", selected);
       control.classList.toggle("matched", matched);
-      control.classList.toggle("correct", comparing && pending.kind === "match");
+      control.classList.toggle("correct", celebrating);
       control.classList.toggle("incorrect", comparing && pending.kind === "miss");
       control.classList.toggle("hinted", isHint);
       const focused = document.activeElement === control;
@@ -57,7 +63,7 @@ export function createBoardView(round, callbacks) {
         const next = [...buttons.values()].find(entry => !round.matched.includes(entry.control.dataset.tile));
         next?.control.focus({ preventScroll: true });
       }
-      control.setAttribute("aria-disabled", String(matched || Boolean(pending) || hinted.length > 0));
+      control.setAttribute("aria-disabled", String(matched));
       control.setAttribute("aria-pressed", String(selected));
       control.setAttribute("aria-label", "Card " + (index + 1) + ", " + (matched ? "matched"
         : visible ? nameOf(face) : "face down"));
@@ -65,5 +71,7 @@ export function createBoardView(round, callbacks) {
   }
 
   render(null);
-  return { screen, render };
+  return { screen, render, celebrate(tiles) {
+    for (const tile of tiles) buttons.get(tile)?.control.classList.add("celebrating");
+  } };
 }

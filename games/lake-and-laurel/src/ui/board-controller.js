@@ -3,28 +3,23 @@ import { recordDiscovery } from "../model/progress.js";
 import { createBoardView } from "./board-view.js";
 import { announce } from "./dom.js";
 
-export function createBoardController(round, state, actions, audio) {
+export function createBoardController(round, state, actions, audio, ui = {}) {
   let pending = null, hinted = [], timer = 0, disposed = false, completed = false;
-  const dialog = document.getElementById("pause-dialog");
-  const view = createBoardView(round, { select: handleSelect, hint, pause });
-  const delay = ms => state.settings.reducedMotion ? Math.min(100, ms) : ms;
+  const dialog = ui.dialog ?? document.getElementById("pause-dialog");
+  const notify = ui.announce ?? announce;
+  const createView = ui.createView ?? createBoardView;
+  const view = createView(round, { select: handleSelect, hint, pause });
 
   function render() { if (!disposed) view.render(pending, hinted); }
 
-  function settle() {
-    clearTimeout(timer);
-    if (!pending) return;
-    const pair = pending;
-    pending = null;
-    const face = resolveTurn(round, pair);
-    if (face) {
-      recordDiscovery(state, face);
-      audio.play("match", round.matched.length / 2 - 1);
-      announce("Match! " + round.matched.length / 2 + " pairs found.");
-    } else {
-      audio.play("miss");
-      announce("Not a pair. Try again.");
-    }
+  function match(turn) {
+    const face = resolveTurn(round, turn);
+    if (!face) return;
+    // Commit immediately; only the matched tiles own their visual animation.
+    recordDiscovery(state, face);
+    view.celebrate(turn.tiles);
+    audio.play("match", round.matched.length / 2 - 1);
+    notify("Match! " + round.matched.length / 2 + " pairs found.");
     actions.save();
     render();
     if (complete(round) && !completed) {
@@ -34,20 +29,37 @@ export function createBoardController(round, state, actions, audio) {
     }
   }
 
+  function settleMiss() {
+    clearTimeout(timer);
+    if (!pending) return;
+    resolveTurn(round, pending);
+    pending = null;
+    actions.save();
+    render();
+  }
+
   function handleSelect(tile) {
-    if (disposed || pending || hinted.length || dialog.open || completed) return;
+    if (disposed || dialog.open || completed || round.matched.includes(tile)) return;
     audio.unlock();
+    // A new tap may dismiss a mismatch or hint instead of being swallowed.
+    if (pending) settleMiss();
+    if (hinted.length) clearHint();
+
     const turn = select(round, tile);
     if (!turn) return;
     if (turn.kind === "select") {
       audio.play("select");
       actions.save();
       render();
-      return;
+    } else if (turn.kind === "match") {
+      match(turn);
+    } else {
+      pending = turn;
+      audio.play("miss");
+      notify("Not a pair. Try again.");
+      render();
+      timer = setTimeout(settleMiss, 1000);
     }
-    pending = turn;
-    render();
-    timer = setTimeout(settle, turn.kind === "match" ? delay(350) : 1000);
   }
 
   function clearHint() {
@@ -57,17 +69,17 @@ export function createBoardController(round, state, actions, audio) {
   }
 
   function hint() {
-    if (disposed || pending || hinted.length || dialog.open) return;
+    if (disposed || pending || hinted.length || dialog.open || completed) return;
     hinted = hintPair(round);
     if (!hinted.length) return;
     audio.play("hint");
-    announce("A matching pair is highlighted for two seconds.");
+    notify("A matching pair is highlighted for two seconds.");
     render();
     timer = setTimeout(clearHint, 2000);
   }
 
   function pause() {
-    if (pending) settle();
+    if (pending) settleMiss();
     if (completed || disposed) return;
     if (hinted.length) clearHint();
     actions.save();
@@ -81,5 +93,5 @@ export function createBoardController(round, state, actions, audio) {
   }
 
   return { screen: view.screen, pause, dispose,
-    saveStable() { if (pending) settle(); if (hinted.length) clearHint(); actions.save(); } };
+    saveStable() { if (pending) settleMiss(); if (hinted.length) clearHint(); actions.save(); } };
 }

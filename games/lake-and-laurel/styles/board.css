@@ -37,7 +37,14 @@
   text-shadow: 0 0 14px #fff; animation: sparkle .35s ease-out forwards;
 }
 .tile.incorrect { animation: gentle-shake .42s ease-in-out; }
-.tile.matched { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
+.tile.matched { visibility: hidden; opacity: 0; pointer-events: none; }
+.tile.matched.celebrating {
+  visibility: visible; pointer-events: none; animation: match-away .35s ease-out both;
+}
+@keyframes match-away {
+  0%, 40% { opacity: 1; transform: translateY(-2px) scale(1); }
+  100% { opacity: 0; transform: scale(.84); }
+}
 @keyframes sparkle { from { transform: scale(.7); opacity: .4; } to { transform: scale(2.5); opacity: 0; } }
 @keyframes gentle-shake { 25%, 75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 @media (orientation: landscape) {

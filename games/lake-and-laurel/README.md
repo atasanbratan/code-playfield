@@ -8,7 +8,8 @@ mode progress, no countdown or hint cost.
 ## How to play
 
 - Tap matching illustrations; in Memory Garden reveal two porcelain cards.
-- Hint reveals one remaining pair for two seconds and never scores.
+- Correct matches score immediately; their independent animations never lock other cards.
+- Hint reveals a pair for two seconds and never scores. A new tap can dismiss it or a mismatch.
 - Pause, visit your garden, then resume exactly where you left off.
 - Finish levels 1, 3, 4 and 5 to restore roses, bench, companion and fountain.
 - Collect all twenty illustrations in the three-page album.

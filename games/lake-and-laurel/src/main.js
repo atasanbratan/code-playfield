@@ -41,7 +41,9 @@ function playRound(round) {
 function finish(round) {
   const earned = finishRound(state, round, dailyDate);
   save();
-  show(rewardView(round, earned, state, actions, dailyDate), false);
+  // Save completion now, while the final pair finishes its visual celebration.
+  const reward = rewardView(round, earned, state, actions, dailyDate);
+  setTimeout(() => show(reward, false), state.settings.reducedMotion ? 0 : 350);
 }
 
 const actions = {
