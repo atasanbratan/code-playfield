@@ -1,4 +1,4 @@
-# Orbital Shield (local prototype)
+# Orbital Shield (public beta)
 
 Defend a fictional lunar colony from incoming asteroids. A virtual energy
 projector sits in the foreground; the phone is the controller.
@@ -33,7 +33,7 @@ the pipeline but cannot establish real sensor behavior.
 Run `npm start` from the Code Playfield repository and open
 http://127.0.0.1:8080/games/orbital-shield/ for development. A smartphone
 needs an HTTPS origin for sensors; the local server is desktop loopback
-only. Publishing a mobile-test URL requires approval.
+only. Test the public beta on your phone at [Orbital Shield](https://atasanbratan.github.io/code-playfield/games/orbital-shield/).
 
 Use `npm run check` to run all game and project tests.
 
