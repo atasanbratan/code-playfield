@@ -1,0 +1,19 @@
+<svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rail">
+      <stop stop-color="#fcae72"/>
+      <stop offset="1" stop-color="#76eeda"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <path d="M0 46H460 M0 234H460" stroke="url(#rail)" stroke-width="6" opacity=".7"/>
+  <path d="M265 234V157H315V234 M367 46V113H417V46" fill="#ff796b" opacity=".85"/>
+  <path d="M70 212C120 210 125 64 202 63" fill="none" stroke="#6ceee1"
+    stroke-width="9" stroke-dasharray="4 15" opacity=".6"/>
+  <circle cx="205" cy="65" r="33" fill="#6ceee1" opacity=".35" filter="url(#glow)"/>
+  <circle cx="205" cy="65" r="19" fill="#b5fff3" stroke="#243e4a" stroke-width="6"/>
+  <path d="M275 75l12-19 12 19-12 19z" fill="#ffd177" stroke="#fff0b6" stroke-width="2"/>
+  <path d="M150 110V75m-12 12 12-12 12 12" stroke="#72eddb" stroke-width="4" fill="none"/>
+</svg>

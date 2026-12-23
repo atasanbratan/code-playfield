@@ -1,11 +1,63 @@
 # Code Playfield
 
-Play real games and explore the programming, algorithms, and physics behind them.
+Play real games and explore the programming, algorithms and physics behind them.
+
+- [Live hub](https://atasanbratan.github.io/code-playfield/)
+- [Play Gravity Shift](https://atasanbratan.github.io/code-playfield/games/gravity-shift/)
+
+## Run locally
+
+Install Node.js 22 or newer. No packages or framework installation is required.
+
+```sh
+npm start
+npm run check
+```
+
+Open http://127.0.0.1:8080/ in your browser. Use the local server rather than
+double-clicking the HTML, because browser JavaScript modules need HTTP.
+
+## Project map
+
+```text
+index.html                  Game hub
+assets/hub/                 Hub styles and cover illustration
+games/
+  gravity-shift/
+    index.html, game.css    Game page and responsive styles
+    src/
+      main.js               Entry point: connects everything
+      config.js             Named game constants
+      game.js               State, commands, fixed simulation step
+      input.js              Keyboard and touch events
+      loop.js               Real-time fixed-step loop
+      level/                Obstacle and crystal positions
+      physics/              Movement, collision, level events
+      effects/              Particles, trails and synthesized sound
+      render/               Canvas drawing and HUD
+      replay/               Deterministic input replay and diagnostics
+tests/                      Simulation and collision regression tests
+tools/                      Local server and code-size checker
+docs/                       Architecture and audit
+```
 
 ## Gravity Shift
 
-Open [the game](games/gravity-shift/index.html) in a modern browser. Space, Up/Down or tap reverses gravity. Collect the 12 crystals and avoid the hazards. R restarts and M toggles sound on keyboard. On touch, tap again after failure to start another attempt. The physics uses a fixed 120 Hz step; a flip changes gravity's sign and clears vertical velocity. All visuals and synthesized game sound are original.
+Space, Up/Down or tap reverses gravity. Recover the twelve crystals and avoid
+hazards. R restarts and M toggles sound. Tap after a crash to restart.
+A flip changes gravity's direction and clears vertical velocity.
 
-The public site contains only the static game and hub. No accounts, telemetry, downloads, or external game dependencies.
+Start with [the architecture guide](docs/ARCHITECTURE.md), then read
+[game.js](games/gravity-shift/src/game.js). The game is independent of the hub.
+No accounts, telemetry, downloads or third-party runtime dependencies.
+
+## Coding rules
+
+- Aim for at most 75 lines per file; **100 physical lines is the hard cap**.
+- Use meaningful names, one responsibility per module and small functions.
+- Don't squeeze several statements onto one line to meet the limit.
+- Keep input, simulation, effects and rendering separate.
+- Add regression tests when changing game logic.
+- Run `npm run check` before committing. The check includes file/line width limits.
 
 GitHub Pages publishes the root of the main branch.
