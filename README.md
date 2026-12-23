@@ -110,7 +110,9 @@ in `src/replay/level-routes.js` and `tests/gravity-levels.test.js`.
 
 A fifth node introduces seeded, endless, random obstacle courses. It starts
 at the original 478 px/s, accelerates by 2 px/s each second and stops increasing
-at 720 px/s after 121 seconds. It shuffles blocks, pistons, spikes, cutters, platforms and hybrids. The generator checks each section against a
+at 720 px/s after 121 seconds. It shuffles blocks, pistons, spikes, cutters,
+platforms and hybrids. Alternating rails and five tiers progressively tighten
+the timing and grow hazards. The generator checks each section against a
 conservative spacing and collision certificate. Retrying keeps the same seed;
 choosing the mode again generates a fresh course. Best crystal scores persist
 locally. See [the proof and test results](docs/INFINITY-PROOF.md).

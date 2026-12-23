@@ -1,6 +1,7 @@
 import { CEILING, FLOOR } from "../config.js";
 import { MIN_GAP, certifySegment } from "./endless-rules.js";
 import { buildSection } from "./endless-shapes.js";
+import { difficultyAtDistance, extraGap, oppositeSide } from "./endless-difficulty.js";
 
 const kinds = ["block", "piston", "needles", "rotor", "platform", "combo"];
 
@@ -34,9 +35,11 @@ export function createEndlessGenerator(seed) {
 
   function next() {
     const kind = id === 0 ? "block" : nextKind();
-    const side = id === 0 ? "bottom" : random() < 0.5 ? "top" : "bottom";
-    const start = previous ? previous.end + MIN_GAP + between(0, 150) : MIN_GAP;
-    const segment = buildSection(id, kind, start, side, between);
+    const side = previous ? oppositeSide(previous.side) : "bottom";
+    const distance = previous?.end ?? 0;
+    const difficulty = difficultyAtDistance(distance);
+    const start = previous ? distance + MIN_GAP + extraGap(distance, between) : MIN_GAP;
+    const segment = buildSection(id, kind, start, side, between, difficulty.stage);
     const certificate = certifySegment(previous, segment);
     if (!certificate.passable) throw new Error("Endless section failed its safety certificate");
 

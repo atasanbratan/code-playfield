@@ -30,8 +30,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
   },
   games: {
   "gravity-shift": {
-    "version": "45b21f3953ab3cfd9a45d3fa28174345",
-    "bytes": 78223,
+    "version": "1e42d492aaf10cd3f7e0761820a9fd00",
+    "bytes": 80757,
     "manifest": "pwa/catalog/gravity-shift.txt"
   },
   "orbital-shield": {

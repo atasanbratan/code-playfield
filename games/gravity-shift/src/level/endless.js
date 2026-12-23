@@ -1,11 +1,12 @@
 import { createEndlessGenerator } from "./endless-generator.js";
+import { difficultyAtDistance } from "./endless-difficulty.js";
 import { speedAtTime, LOOKAHEAD, KEEP_BEHIND, SPEED_LIMIT } from "./endless-rules.js";
 
 export const ENDLESS_CARD = {
   id: 5,
   name: "Infinity Mode",
-  description: "Mixed obstacles, spikes, cutters and platforms. Gradual speed ramp.",
-  mechanic: "PROCEDURAL / SPEED RAMP",
+  description: "Alternating traps, tighter timing and five rising challenge tiers.",
+  mechanic: "PROCEDURAL / 5 DIFFICULTIES",
   accent: "#a0f4bb",
   palette: ["#11332c", "#1b423a", "#12232a"],
   mode: "endless",
@@ -43,6 +44,12 @@ function updateSpeed(game) {
     game.burst(game.x, game.y, "#a0f4bb", 35);
   }
   game.speedStage = stage;
+  const difficulty = difficultyAtDistance(game.x);
+  if (difficulty.stage > game.difficultyStage) {
+    game.difficultyStage = difficulty.stage;
+    game.emit("difficulty_up", { stage: difficulty.stage, name: difficulty.name });
+    game.burst(game.x, game.y, "#ffdc87", 32);
+  }
 }
 
 export function updateEndlessCourse(game) {

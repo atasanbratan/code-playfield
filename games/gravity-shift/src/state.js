@@ -5,6 +5,7 @@ export function initialGameState() {
     x: 0,
     speed: RUN_SPEED,
     speedStage: 0,
+    difficultyStage: 1,
     y: FLOOR - PLAYER_RADIUS,
     velocityY: 0,
     gravity: DOWN,

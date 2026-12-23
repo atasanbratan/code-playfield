@@ -3,7 +3,7 @@ import { CEILING, FLOOR } from "../config.js";
 function block(segment, between, moving = false, x = segment.start, width = between(150, 270)) {
   const item = {
     id: segment.id, segmentId: segment.id, side: segment.side, x, width,
-    height: between(145, 280),
+    height: between(145, 280) + (segment.stage - 1) * 25,
   };
   if (moving) item.motion = {
     amplitude: between(55, 125), speed: between(15, 31) / 10, phase: between(0, 628) / 100,
@@ -18,7 +18,7 @@ function needles(segment, between, start = segment.start, count = between(3, 5))
     const width = between(52, 82);
     segment.needles.push({
       id: segment.id * 10 + index, segmentId: segment.id, side: segment.side,
-      x, width, height: between(175, 315),
+      x, width, height: between(175, 315) + (segment.stage - 1) * 30,
     });
     x += width + 9;
   }
@@ -26,7 +26,7 @@ function needles(segment, between, start = segment.start, count = between(3, 5))
 }
 
 function rotor(segment, between) {
-  const radius = between(125, 170);
+  const radius = between(125, 170) + (segment.stage - 1) * 4;
   const bladeWidth = 19;
   const reach = radius + bladeWidth;
   const inset = reach + 12;
@@ -37,6 +37,11 @@ function rotor(segment, between) {
     radius, bladeWidth, arms: 3,
     speed: between(17, 29) / 10 * (between(0, 1) ? 1 : -1),
     phase: between(0, 628) / 100,
+  });
+  // A rail-mounted base makes the cutter a real obstacle even between blade sweeps.
+  segment.obstacles.push({
+    id: segment.id, segmentId: segment.id, side: segment.side,
+    x: segment.start + reach - 42, width: 84, height: 100,
   });
   return segment.start + reach * 2;
 }
@@ -57,8 +62,8 @@ function bridge(segment, between) {
   return segment.start + width;
 }
 
-export function buildSection(id, kind, start, side, between) {
-  const segment = { id, kind, start, side, obstacles: [], needles: [], cutters: [], platforms: [] };
+export function buildSection(id, kind, start, side, between, stage = 1) {
+  const segment = { id, kind, start, side, stage, obstacles: [], needles: [], cutters: [], platforms: [] };
   switch (kind) {
     case "block": segment.end = block(segment, between); break;
     case "piston": segment.end = block(segment, between, true); break;
