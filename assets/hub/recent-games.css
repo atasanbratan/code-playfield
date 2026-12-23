@@ -1,0 +1,40 @@
+#recent-games { margin-bottom: 36px; }
+.recent-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.recent-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 85px;
+  padding: 13px;
+  border: 1px solid #304754;
+  background: linear-gradient(115deg, #132a30, #0d1c27);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  --recent-accent: #75f0d5;
+}
+.recent-card.orbital {
+  background: linear-gradient(115deg, #30261e, #0d1c27);
+  --recent-accent: #ffbd78;
+}
+.recent-card:hover { border-color: var(--recent-accent); }
+.recent-card img { flex: none; width: 48px; height: 48px; border-radius: 11px; }
+.recent-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.recent-copy strong { font-size: 17px; line-height: 1.2; }
+.recent-copy small { color: var(--recent-accent); font-size: 11px; line-height: 1.3; }
+.recent-arrow { color: var(--recent-accent); font-size: 23px; flex: none; }
+.recent-card[aria-disabled="true"] { opacity: .55; }
+@media (max-width: 850px) {
+  .recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  #recent-games { margin-bottom: 24px; }
+  .recent-list { grid-template-columns: 1fr; gap: 8px; }
+  .recent-card { min-height: 70px; padding: 10px; }
+  .recent-card img { width: 43px; height: 43px; }
+}

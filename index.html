@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./assets/hub/game-card.css">
   <link rel="stylesheet" href="./assets/hub/install.css">
   <link rel="stylesheet" href="./assets/hub/offline-games.css">
+  <link rel="stylesheet" href="./assets/hub/recent-games.css">
 </head>
 <body>
   <header class="site-header">
@@ -42,6 +43,12 @@
         </button>
         <p id="install-help" class="install-help" aria-live="polite" hidden></p>
       </section>
+    </section>
+    <section id="recent-games" aria-labelledby="recent-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">JUMP BACK IN</p><h2 id="recent-title">Recently played.</h2></div>
+      </div>
+      <div class="recent-list" id="recent-list"></div>
     </section>
     <section aria-labelledby="library-title">
       <div class="section-heading">
@@ -102,5 +109,6 @@
   </main>
   <script type="module" src="./pwa/install.js"></script>
   <script type="module" src="./pwa/game-cards.js"></script>
+  <script type="module" src="./pwa/recent-games.js"></script>
 </body>
 </html>

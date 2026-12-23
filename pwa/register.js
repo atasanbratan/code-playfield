@@ -1,3 +1,5 @@
+import { recordRecent } from "./recent-history.js";
+
 const status = document.getElementById("offline-status");
 
 async function setupWorker() {
@@ -50,6 +52,7 @@ export async function packageRequest(action, id, onProgress) {
 }
 
 const game = location.pathname.match(/\/games\/([^/]+)\//)?.[1];
+if (game && !new URLSearchParams(location.search).has("capture")) recordRecent(game);
 if (game && navigator.onLine) {
   // A direct link or the Play button both save the complete game in the background.
   packageRequest("auto", game).catch(error => console.warn("Offline game:", error.message));
