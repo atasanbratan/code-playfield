@@ -14,7 +14,7 @@ const render = createRenderer(canvas, capture);
 // Capture mode is used by the video production workflow.
 if (capture) {
   document.body.classList.add("capture");
-  game.restart();
+  game.start();
 } else {
   bindInput(canvas, game, audio);
   startLoop(game, render);

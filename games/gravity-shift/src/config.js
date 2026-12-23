@@ -6,6 +6,8 @@ export const FLOOR = 1353;
 export const PLAYER_RADIUS = 43;
 export const GRAVITY = 6900;
 export const RUN_SPEED = 478;
+// Give a returning player extra approach distance without changing the level.
+export const RESTART_RUN_UP = 160;
 export const STEP_SECONDS = 1 / 120;
 export const EXIT_X = 6960;
 

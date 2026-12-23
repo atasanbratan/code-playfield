@@ -10,7 +10,7 @@ export const replayFlipSteps = obstacles.map((obstacle) => {
 
 export function runReplay() {
   const game = new Game();
-  game.restart();
+  game.start();
 
   for (let step = 0; game.status === STATUS.RUNNING && step < 2000; step++) {
     if (replayFlipSteps.includes(step)) game.input();
@@ -25,7 +25,7 @@ export function createReplayCapture(game, render, canvas) {
 
   return function captureFrame(frameNumber) {
     if (frameNumber === 0) {
-      game.restart();
+      game.start();
       currentStep = 0;
     }
 

@@ -23,11 +23,11 @@ export function createDiagnostics(game, render, canvas) {
 export function verifySimulation() {
   const perfectRun = runReplay();
   const noInput = new Game();
-  noInput.restart();
+  noInput.start();
   while (noInput.status === STATUS.RUNNING && noInput.time < 2) noInput.step();
 
   const reversal = new Game();
-  reversal.restart();
+  reversal.start();
   reversal.input();
   for (let step = 0; step < 100; step++) reversal.step();
   const firstCeiling = reversal.y === CEILING + PLAYER_RADIUS;

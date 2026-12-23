@@ -1,4 +1,5 @@
-import { FLOOR, PLAYER_RADIUS, DOWN, STEP_SECONDS, FLIP_COOLDOWN, STATUS } from "./config.js";
+import { FLOOR, PLAYER_RADIUS, DOWN, STEP_SECONDS, FLIP_COOLDOWN, STATUS, RESTART_RUN_UP }
+  from "./config.js";
 import { movePlayer } from "./physics/movement.js";
 import { checkObstacles, collectCrystals, checkExit } from "./physics/level-events.js";
 import { addTrail, createBurst, updateParticles } from "./effects/particles.js";
@@ -44,9 +45,14 @@ export class Game {
     createBurst(this, x, y, color, count);
   }
 
-  restart() {
+  start() {
     this.reset();
     this.status = STATUS.RUNNING;
+  }
+
+  restart() {
+    this.start();
+    this.x = -RESTART_RUN_UP;
   }
 
   input() {

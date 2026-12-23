@@ -44,7 +44,7 @@ docs/                       Architecture and audit
 ## Gravity Shift
 
 Space, Up/Down or tap reverses gravity. Recover the twelve crystals and avoid
-hazards. R restarts and M toggles sound. Tap after a crash to restart.
+hazards. R restarts and M toggles sound. Tap after a crash to restart with extra approach distance.
 A flip changes gravity's direction and clears vertical velocity.
 
 Start with [the architecture guide](docs/ARCHITECTURE.md), then read

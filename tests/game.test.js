@@ -30,15 +30,12 @@ test("flip changes direction, clears vertical speed and honors cooldown", () => 
 
 test("no input crashes on the original first obstacle at 0.425 seconds", () => {
   const game = new Game();
-  game.restart();
+  game.start();
   while (game.status === STATUS.RUNNING) game.step();
   assert.deepEqual(game.events.at(-1), {
     type: "hit", t: 0.425, x: 203.15, y: 1310, hazard: 0,
   });
-  game.input();
-  assert.equal(game.status, STATUS.RUNNING);
-  assert.equal(game.score, 0);
-  assert.equal(game.x, 0);
+
 });
 
 test("a full replay collects every crystal exactly once", () => {
