@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play real games and discover the programming, physics and algorithms that power them.">
+<meta name="theme-color" content="#071218">
+<title>Code Playfield | Play the code</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 12%,#183d46 0%,#091b27 35%,#071218 70%);color:#e6f6f3;font:16px/1.6 system-ui,sans-serif}
+main{width:min(100% - 36px,1000px);margin:auto;padding:28px 0 52px}header{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.mark{display:inline-grid;place-items:center;width:45px;height:45px;border:1px solid #67e9d5;background:#102730;border-radius:12px;color:#73fce6;font:800 22px monospace}
+.eyebrow{color:#74ead9;font-size:12px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}h1{font-size:clamp(42px,8vw,80px);line-height:1.03;margin:60px 0 18px;letter-spacing:-.06em}h1 span{color:#73ead9}.lead{font-size:clamp(17px,3vw,21px);color:#b8d2d1;max-width:580px;margin:0 0 34px}.card{border:1px solid #315660;border-radius:22px;overflow:hidden;background:#0c202a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.art{min-height:280px;display:grid;place-items:center;background:linear-gradient(135deg,#122f3b,#0a141c);position:relative;overflow:hidden}.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,#65e1cd13 40px),repeating-linear-gradient(90deg,transparent 0 39px,#65e1cd13 40px)}
+.art svg{width:100%;height:auto;max-width:440px;z-index:1}.details{padding:30px;align-self:center}.details h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0 14px}.details p{color:#b8d2d1}.play{display:inline-flex;align-items:center;justify-content:center;background:#72eddb;color:#06201e;min-height:52px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:850;margin:12px 0 10px}.play:hover{background:#a6fff1}.play:focus-visible,a:focus-visible{outline:3px solid #ffcf80;outline-offset:4px}.small{font-size:13px;color:#a0c2c3}.footer{margin-top:30px;color:#95b3b7;font-size:14px}a{color:#82ebdc}@media(max-width:660px){.card{grid-template-columns:1fr}.art{min-height:200px}.details{padding:22px}h1{margin-top:42px}.play{width:100%}}
+</style>
+</head>
+<body><main>
+<header><span class="mark" aria-hidden="true">&lt;▶&gt;</span> CODE PLAYFIELD</header>
+<h1>Play the game.<br><span>Learn the code.</span></h1>
+<p class="lead">Explore the programming, algorithms and physics behind games by playing them yourself.</p>
+<section class="card" aria-label="Gravity Shift game">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="rail"><stop stop-color="#fcae72"/><stop offset="1" stop-color="#76eeda"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<path d="M0 46H460 M0 234H460" stroke="url(#rail)" stroke-width="6" opacity=".7"/><path d="M265 234V157H315V234 M367 46V113H417V46" fill="#ff796b" opacity=".85"/>
+<path d="M70 212C120 210 125 64 202 63" fill="none" stroke="#6ceee1" stroke-width="9" stroke-dasharray="4 15" opacity=".6"/><circle cx="205" cy="65" r="33" fill="#6ceee1" opacity=".35" filter="url(#glow)"/><circle cx="205" cy="65" r="19" fill="#b5fff3" stroke="#243e4a" stroke-width="6"/><path d="M275 75l12-19 12 19-12 19z" fill="#ffd177" stroke="#fff0b6" stroke-width="2"/><path d="M150 110V75m-12 12 12-12 12 12" stroke="#72eddb" stroke-width="4" fill="none"/>
+</svg></div>
+<div class="details"><div class="eyebrow">Level 1 • playable prototype</div><h2>Gravity Shift</h2><p>Reverse gravity, dodge traps and recover twelve crystals. One input changes your direction. How far can you go?</p><a class="play" href="./games/gravity-shift/">Play Gravity Shift&nbsp; →</a><div class="small">Free · No download · Space or tap</div></div>
+</section>
+<p class="footer">Built for curious players. Suggest the next mechanic on <a href="https://www.tiktok.com/@atasan568">Code Playfield on TikTok</a>.</p>
+</main></body></html>
