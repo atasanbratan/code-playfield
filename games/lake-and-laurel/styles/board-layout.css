@@ -1,0 +1,61 @@
+/* Fit all cards on one screen; the rest of the garden UI may scroll normally. */
+#app.game-layout {
+  display: flex; height: 100dvh; min-height: 100dvh; overflow-y: auto;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+.puzzle-view { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 auto; }
+.puzzle-view .view-header { flex: none; padding-bottom: clamp(12px, 2.4vh, 24px); }
+.board-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.board-heading { flex: none; margin-bottom: clamp(8px, 1.7vh, 15px); }
+.tile-grid {
+  --gap: clamp(8px, 1.6vw, 20px);
+  flex: 1; min-height: calc(var(--rows) * 48px + (var(--rows) - 1) * var(--gap));
+  grid-template-rows: repeat(var(--rows), minmax(48px, 1fr));
+  width: 100%; gap: var(--gap); align-items: stretch;
+}
+.tile-grid .tile { height: 100%; aspect-ratio: auto; min-height: 48px; padding: clamp(4px, 1vw, 9px); }
+.tile-grid .tile img { min-height: 0; }
+.large-tiles .tile-grid { --gap: 7px; }
+.large-tiles .tile-grid .tile { padding: 3px; }
+@media (orientation: landscape) {
+  .tile-grid { max-width: min(1040px, 130dvh); }
+  .tile-grid[data-count="6"] { max-width: min(760px, 98dvh); }
+}
+@media (orientation: portrait) {
+  .board-panel { padding: clamp(10px, 2.2vw, 16px); }
+  .tile-grid, .tile-grid[data-count="6"] {
+    --gap: clamp(8px, 2vw, 14px);
+    grid-template-columns: repeat(var(--mobile-columns), minmax(48px, 1fr));
+    grid-template-rows: repeat(var(--mobile-rows), minmax(48px, 1fr));
+    min-height: calc(var(--mobile-rows) * 48px + (var(--mobile-rows) - 1) * var(--gap));
+    max-width: 100%;
+  }
+  .tile-grid .tile { border-radius: 13px; }
+  .tile-grid[data-count="12"], .tile-grid[data-count="16"] { --gap: 9px; }
+  .tile-grid[data-count="16"] .tile { padding: 3px; border-width: 2px; border-radius: 10px; }
+  .large-tiles .tile-grid { --gap: 7px; }
+}
+@media (max-height: 760px) and (orientation: portrait) {
+  .puzzle-view .view-header { padding: 4px 0 10px; }
+  .puzzle-view .view-header h1 { margin-top: 6px; }
+  .board-heading { margin-bottom: 8px; }
+  .tile-grid { --gap: 8px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #app.game-layout { padding-top: max(5px, env(safe-area-inset-top)); padding-bottom: 6px; }
+  .puzzle-view .view-header { padding: 0 0 8px; }
+  .puzzle-view .view-header .top-actions { position: absolute; left: 0; right: 0; top: 0; }
+  .puzzle-view .view-header h1 { margin: 0 auto; max-width: 65%; font-size: clamp(1.5rem, 4.7vw, 2.4rem); }
+  .puzzle-view .top-actions button { min-height: 48px; font-size: 17px; padding: 7px 16px; }
+  .board-panel { padding: 7px 10px 12px; }
+  .board-heading { display: flex; justify-content: center; align-items: baseline; gap: 15px; margin-bottom: 7px; }
+  .board-heading h2 { font-size: 1.05em; }
+  .board-progress { margin-top: 0; font-size: .93em; }
+  .tile-grid, .tile-grid[data-count="6"] {
+    --gap: 7px; max-width: 100%; min-height: 103px;
+    grid-template-columns: repeat(var(--flat-columns), minmax(48px, 1fr));
+    grid-template-rows: repeat(2, minmax(48px, 1fr));
+  }
+  .tile-grid .tile { border-radius: 12px; padding: 3px; }
+}

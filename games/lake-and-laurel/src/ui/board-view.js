@@ -13,9 +13,14 @@ export function createBoardView(round, callbacks) {
   const label = el("div", "board-heading");
   label.append(instruction, progress);
   const grid = el("div", "tile-grid");
-  const columns = round.order.length === 6 ? 3 : 4;
+  const count = round.order.length;
+  const columns = count === 6 ? 3 : 4;
+  const mobileColumns = count <= 8 ? 2 : count === 12 ? 3 : 4;
   grid.style.setProperty("--columns", columns);
-  grid.style.setProperty("--mobile-columns", round.order.length <= 8 ? 2 : 3);
+  grid.style.setProperty("--rows", Math.ceil(count / columns));
+  grid.style.setProperty("--mobile-columns", mobileColumns);
+  grid.style.setProperty("--mobile-rows", Math.ceil(count / mobileColumns));
+  grid.style.setProperty("--flat-columns", count / 2);
   grid.dataset.count = String(round.order.length);
   const buttons = new Map();
   for (const [index, tile] of round.order.entries()) {

@@ -22,6 +22,7 @@ function save() {
 function show(view, decorations = false) {
   board?.dispose();
   board = null;
+  app.classList.remove("game-layout");
   app.replaceChildren(view);
   showDecorations(state, decorations);
   window.scrollTo(0, 0);
@@ -32,6 +33,7 @@ function playRound(round) {
   board?.dispose();
   const controller = createBoardController(round, state, { save, finish }, audio);
   board = controller;
+  app.classList.add("game-layout");
   app.replaceChildren(controller.screen);
   showDecorations(state, false);
   window.scrollTo(0, 0);

@@ -15,6 +15,7 @@ mode progress, no countdown or hint cost.
 - Collect all twenty illustrations in the three-page album.
 - Daily Puzzle uses a deterministic date seed, with past puzzles available.
   Rewards are awarded once per mode/level or daily date.
+- The live puzzle grid fits the viewport, including a compact 4 × 4 layout for eight pairs.
 - Settings cover text and tile size, reduced motion, original synthesized
   music and sound, optional device speech, and difficulty for new boards.
 - The broader multi-destination, additional garden-upgrade, hidden-object

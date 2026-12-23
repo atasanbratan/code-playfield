@@ -47,28 +47,3 @@
 }
 @keyframes sparkle { from { transform: scale(.7); opacity: .4; } to { transform: scale(2.5); opacity: 0; } }
 @keyframes gentle-shake { 25%, 75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
-@media (orientation: landscape) {
-  .tile-grid { max-width: min(1040px, 112dvh); }
-  .tile-grid[data-count="6"] { max-width: min(760px, 87dvh); }
-  .tile-grid[data-count="12"], .tile-grid[data-count="16"] { max-width: min(940px, 96dvh); }
-}
-@media (orientation: portrait) {
-  .puzzle-view .view-header { padding-bottom: 20px; }
-  .board-panel { padding: 17px 22px 24px; }
-  .tile-grid, .tile-grid[data-count="6"] {
-    grid-template-columns: repeat(var(--mobile-columns), minmax(0, 1fr)); max-width: 100%; gap: 14px;
-  }
-  .tile { aspect-ratio: 1.19; padding: 7px; }
-  .tile-grid[data-count="6"] .tile { aspect-ratio: 1; }
-  .tile-grid[data-count="8"] .tile { max-height: 118px; }
-  .tile-grid[data-count="12"] .tile, .tile-grid[data-count="16"] .tile { aspect-ratio: 1; }
-  .large-tiles .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .large-tiles .tile-grid .tile { max-height: none; aspect-ratio: 1; }
-}
-@media (max-height: 770px) and (orientation: portrait) {
-  .puzzle-view .view-header { padding-bottom: 12px; }
-  .board-heading { margin-bottom: 10px; }
-  .tile-grid { gap: 10px; }
-  .tile-grid[data-count="8"] .tile { max-height: 104px; }
-  .large-tiles .tile-grid .tile { max-height: none; }
-}
