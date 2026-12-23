@@ -1,52 +1,63 @@
-# Infinity Mode: constructive passability proof
+# Infinity Mode: mixed-section passability proof
 
-Infinity Mode generates obstacles by seed. Retry repeats that seed; choosing
-Infinity again creates a new course. Every obstacle is certified before it is
-inserted, and the generator retains only nearby objects.
+The endless mode generates seeded, randomized sections on the go. Every
+section is certified before insertion; restarting preserves its seed.
 
-## Physics
+## Difficulty and available time
 
 - Fixed simulation: 120 steps per second.
-- Rail center distance: 762 game pixels (corridor minus the player diameter).
-- Original starting speed: 478 pixels/s.
-- Endless acceleration: 9 pixels/s per second.
-- Speed limit: 820 pixels/s (maximum movement per step: 6.833 pixels).
-- Full rail-to-rail reversal takes 56 simulation steps, or 0.4667 s.
-- Flip cooldown: 0.12 s.
-- Additional reaction allowance: 0.16 s.
+- Rail-to-rail center distance: 762 game pixels.
+- Starting speed: 478 px/s; acceleration: 2 px/s per second.
+- Speed cap: 720 px/s, reached after 121 seconds instead of 38 seconds.
+- Maximum horizontal movement per step: 6 pixels.
+- A full rail reversal takes 56 simulation steps, or 0.4667 seconds.
+- Flip cooldown: 0.12 seconds; additional reaction allowance: 0.16 seconds.
+
+## Mixed section geometry
+
+A shuffled bag contains six kinds, with no adjacent identical sections:
+static block, pulsing piston, needle bank, rotating cutter, floating
+platform bridge, and a hybrid piston-and-needle section. After the first
+intro block, every six sections include all six kinds.
+
+Each section chooses one threatened rail and leaves the other rail clear.
+The platform bridge also offers an alternate landing route; the guaranteed
+primary crystal remains on the safe rail. Needles use exact triangle
+collision. The rotor uses its actual rotating blade capsules, but safety
+certification uses the conservative maximum circular envelope. Pistons
+are certified at full extension, not a convenient momentary position.
 
 ## Certificate
 
-For each upcoming obstacle, its maximum possible height (including piston
-movement) must leave a clear opposite rail. Every adjacent pair must leave
-at least this horizontal gap:
+Every shape must lie inside the section horizontal bounds, and the maximum
+vertical extent (including motion, spike tips and full rotor sweep) must
+leave at least the opposite player diameter plus a 60-pixel margin.
+
+The closest allowable gap between the end of one section and the start of
+the next uses the worst-case speed:
 
 ```text
 ceil(2 * player radius
-     + 2 * max movement per step
-     + speed limit * (rail travel time + cooldown + reaction allowance))
-= 712 pixels
+     + 2 * maximum movement per step
+     + speed cap * (rail travel time + cooldown + reaction allowance))
+= 636 pixels
 ```
 
-The two extra simulation steps cover the position overshoot when a flip is
-issued between discrete steps. A constructive route begins by choosing the
-rail opposite the first obstacle. After fully clearing each obstacle, it
-either stays on the same rail or flips to the next certified safe rail.
-
-The block widths, heights, sides and the extra gap above 712 vary randomly.
-Moving pistons have a bounded actual height. Since the opposite-rail corridor
-is always free and the transfer gap is computed at maximum speed, no random
-sequence can force an impossible transition under these modeled controls.
-Players can still fail by late or unnecessary input; solvability does not mean
-the game plays itself. The offline route verifier is not used for player inputs.
+Extra horizontal gap, type, dimensions, phase, and side vary by seed.
+The constructive route starts on the rail opposite the first block and,
+after clearing each section, either stays on that rail or flips to the
+next section's safe rail. The certificate remains valid at the speed cap,
+including every possible animated position. Each primary crystal is
+reachable on this route. A player can still fail by flipping late or
+unnecessarily; solvability is not automatic gameplay.
 
 ## Verification
 
-- 1,000 seeds x 100 generated obstacles = 100,000 certified placements.
-- 128 distinct seeds x 60 crystals = 7,680 crystals reached via constructive
-  gameplay routes while already traveling at the maximum speed.
-- A separate 180-crystal run included normal acceleration and the speed limit.
-  It remained alive at 181,959.925 game pixels; at most seven obstacles and
-  423 events remained in memory.
-- A deliberately undersized gap and oversized hazard both fail certification.
-- All original Level 1 events remain identical and all campaign routes pass.
+- 1,000 seeds x 100 mixed sections = 100,000 certified placements. Every
+  shuffled bag included all six types without adjacent repetition.
+- 128 distinct seeds x 60 crystals = 7,680 reached at the maximum speed.
+- One 180-crystal run under normal acceleration remained alive at
+  181,800.008 game pixels. At most seven sections and 500 events were held.
+- Deliberately too-short gaps, oversized hazards and unsafe rotor envelopes
+  are rejected. Needle collision is tested against the actual triangle.
+- The original Level 1 replay and all three campaign routes still pass.

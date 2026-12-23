@@ -8,6 +8,7 @@ import { drawObstacles } from "./obstacles.js";
 import { drawCrystals, drawExit } from "./crystals-and-exit.js";
 import { drawPlatforms } from "./platforms.js";
 import { drawCutters } from "./cutters.js";
+import { drawNeedles } from "./needles.js";
 import { drawRunner } from "./runner.js";
 import { drawTrails, drawParticles, drawVignette } from "./visual-effects.js";
 import { drawHud } from "./hud.js";
@@ -55,6 +56,7 @@ export function createRenderer(canvas, capture = false) {
     drawObstacles(draw, frame);
     drawPlatforms(context, draw, frame);
     drawCutters(context, draw, frame);
+    drawNeedles(draw, frame);
     drawCrystals(draw, frame);
     drawExit(context, draw, frame);
     drawTrails(context, frame);

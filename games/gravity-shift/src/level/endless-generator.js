@@ -1,5 +1,8 @@
 import { CEILING, FLOOR } from "../config.js";
-import { MIN_GAP, certifyObstacle } from "./endless-rules.js";
+import { MIN_GAP, certifySegment } from "./endless-rules.js";
+import { buildSection } from "./endless-shapes.js";
+
+const kinds = ["block", "piston", "needles", "rotor", "platform", "combo"];
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -14,37 +17,37 @@ export function createEndlessGenerator(seed) {
   const between = (min, max) => min + Math.floor(random() * (max - min + 1));
   let previous = null;
   let id = 0;
+  let bag = [];
+
+  function nextKind() {
+    if (!bag.length) {
+      bag = [...kinds];
+      for (let index = bag.length - 1; index > 0; index--) {
+        const swap = between(0, index);
+        [bag[index], bag[swap]] = [bag[swap], bag[index]];
+      }
+      // A shuffled bag guarantees variety without consecutive identical sections.
+      if (bag[0] === previous?.kind) [bag[0], bag[1]] = [bag[1], bag[0]];
+    }
+    return bag.shift();
+  }
 
   function next() {
-    const side = id === 0 ? "bottom" : random() < 0.5 ? "bottom" : "top";
-    const obstacle = {
-      id,
-      side,
-      x: previous ? previous.x + previous.width + MIN_GAP + between(0, 180) : MIN_GAP,
-      width: between(150, 270),
-      height: between(145, 280),
-    };
-
-    // Pulsing gates are allowed only within the certified maximum envelope.
-    if (id > 1 && random() < 0.38) {
-      obstacle.motion = {
-        amplitude: between(55, 125),
-        speed: 1.5 + random() * 1.6,
-        phase: random() * Math.PI * 2,
-      };
-    }
-
-    const certificate = certifyObstacle(previous, obstacle);
-    if (!certificate.passable) throw new Error("Endless obstacle failed its safety certificate");
+    const kind = id === 0 ? "block" : nextKind();
+    const side = id === 0 ? "bottom" : random() < 0.5 ? "top" : "bottom";
+    const start = previous ? previous.end + MIN_GAP + between(0, 150) : MIN_GAP;
+    const segment = buildSection(id, kind, start, side, between);
+    const certificate = certifySegment(previous, segment);
+    if (!certificate.passable) throw new Error("Endless section failed its safety certificate");
 
     const crystal = {
       id,
-      x: obstacle.x + obstacle.width / 2,
-      y: obstacle.side === "bottom" ? CEILING + 85 : FLOOR - 85,
+      x: (segment.start + segment.end) / 2,
+      y: side === "bottom" ? CEILING + 85 : FLOOR - 85,
     };
-    previous = obstacle;
+    previous = segment;
     id++;
-    return { obstacle, crystal, certificate };
+    return { segment, crystal, certificate };
   }
 
   return { next };

@@ -4,13 +4,15 @@ import { speedAtTime, LOOKAHEAD, KEEP_BEHIND, SPEED_LIMIT } from "./endless-rule
 export const ENDLESS_CARD = {
   id: 5,
   name: "Infinity Mode",
-  description: "An endless, certified random course. Speed rises to a fixed cap.",
+  description: "Mixed obstacles, spikes, cutters and platforms. Gradual speed ramp.",
   mechanic: "PROCEDURAL / SPEED RAMP",
   accent: "#a0f4bb",
   palette: ["#11332c", "#1b423a", "#12232a"],
   mode: "endless",
   crystals: [],
 };
+
+const shapeLists = ["obstacles", "needles", "platforms", "cutters"];
 
 function newSeed() {
   if (globalThis.crypto?.getRandomValues) return crypto.getRandomValues(new Uint32Array(1))[0];
@@ -21,7 +23,9 @@ export function createEndlessLevel(seed = newSeed()) {
   return {
     ...ENDLESS_CARD,
     seed: seed >>> 0,
+    segments: [],
     obstacles: [],
+    needles: [],
     crystals: [],
     certificates: [],
     platforms: [],
@@ -31,32 +35,37 @@ export function createEndlessLevel(seed = newSeed()) {
   };
 }
 
-export function updateEndlessCourse(game) {
-  const level = game.level;
-  if (level.mode !== "endless") return;
+function updateSpeed(game) {
   game.speed = speedAtTime(game.time);
-  const stage = game.speed >= SPEED_LIMIT ? 3 : game.speed >= 720 ? 2 : game.speed >= 600 ? 1 : 0;
+  const stage = game.speed >= SPEED_LIMIT ? 3 : game.speed >= 640 ? 2 : game.speed >= 560 ? 1 : 0;
   if (stage > game.speedStage) {
     game.emit(stage === 3 ? "speed_cap" : "speed_up", { speed: Math.floor(game.speed) });
     game.burst(game.x, game.y, "#a0f4bb", 35);
   }
   game.speedStage = stage;
-  const horizon = game.x + LOOKAHEAD;
+}
 
-  while (!level.obstacles.length || level.obstacles.at(-1).x + level.obstacles.at(-1).width < horizon) {
+export function updateEndlessCourse(game) {
+  const level = game.level;
+  if (level.mode !== "endless") return;
+  updateSpeed(game);
+
+  const horizon = game.x + LOOKAHEAD;
+  while (!level.segments.length || level.segments.at(-1).end < horizon) {
     const entry = level.generator.next();
-    level.obstacles.push(entry.obstacle);
+    level.segments.push(entry.segment);
     level.crystals.push(entry.crystal);
     level.certificates.push(entry.certificate);
+    for (const list of shapeLists) level[list].push(...entry.segment[list]);
   }
 
-  // Only retain the nearby course and pickups. Score stays accumulated.
   const cutoff = game.x - KEEP_BEHIND;
-  while (level.obstacles.length && level.obstacles[0].x + level.obstacles[0].width < cutoff) {
-    const retired = level.obstacles.shift();
+  while (level.segments.length && level.segments[0].end < cutoff) {
+    const retired = level.segments.shift();
     level.crystals.shift();
     level.certificates.shift();
+    for (const list of shapeLists) level[list] = level[list].filter(shape => shape.segmentId !== retired.id);
     game.collected.delete(retired.id);
-    game.passed.delete("piston-" + retired.id);
+    for (const kind of ["piston", "cutter", "needle"]) game.passed.delete(kind + "-" + retired.id);
   }
 }

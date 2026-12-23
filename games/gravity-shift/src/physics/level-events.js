@@ -1,6 +1,7 @@
 import { STATUS } from "../config.js";
 import { hitsObstacle, touchesCrystal } from "./collision.js";
 import { hitsCutter } from "./cutters.js";
+import { hitsNeedle } from "./needles.js";
 import { obstacleAtTime } from "../level/geometry.js";
 
 function crash(game, event, details) {
@@ -14,6 +15,11 @@ export function checkObstacles(game) {
   for (const obstacle of game.level.obstacles) {
     if (!hitsObstacle(game, obstacleAtTime(obstacle, game.time))) continue;
     crash(game, "hit", { hazard: obstacle.id });
+    return;
+  }
+  for (const needle of game.level.needles ?? []) {
+    if (!hitsNeedle(game, needle)) continue;
+    crash(game, "needle_hit", { needle: needle.id });
     return;
   }
   for (const cutter of game.level.cutters) {

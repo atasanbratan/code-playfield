@@ -24,7 +24,7 @@ export function verifyEndlessSeed(seed, targetCrystals, atSpeedLimit = false) {
 
     game.step();
     steps++;
-    maxRetained = Math.max(maxRetained, game.level.obstacles.length);
+    maxRetained = Math.max(maxRetained, game.level.segments.length);
   }
 
   return {

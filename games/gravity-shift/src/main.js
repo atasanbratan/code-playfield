@@ -13,7 +13,8 @@ const audio = createGameAudio(capture);
 let levelMap;
 const game = new Game(event => {
   audio.play(event);
-  if (event.type === "win" || (game.level.mode === "endless" && event.type === "hit")) {
+  const crashed = ["hit", "needle_hit", "cutter_hit"].includes(event.type);
+  if (event.type === "win" || (game.level.mode === "endless" && crashed)) {
     levelMap?.complete();
   }
 });

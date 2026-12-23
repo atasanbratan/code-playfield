@@ -5,6 +5,8 @@ const tones = {
   hit: [[120, 0.3, 0.17, "sawtooth", 35]],
   piston_clear: [[190, 0.16, 0.12, "sawtooth", 78], [720, 0.13, 0.08, "triangle", 320, 0.05]],
   platform_land: [[390, 0.15, 0.12, "sine", 620], [720, 0.22, 0.09, "triangle", 920, 0.04]],
+  needle_clear: [[620, 0.08, 0.09, "triangle", 1090], [890, 0.14, 0.08, "sine", 450, 0.07]],
+  needle_hit: [[230, 0.22, 0.14, "square", 58], [1700, 0.09, 0.07, "triangle", 170]],
   cutter_clear: [[270, 0.18, 0.12, "triangle", 690], [1080, 0.10, 0.07, "sine", 540, 0.12]],
   cutter_hit: [[290, 0.30, 0.14, "sawtooth", 70], [1400, 0.10, 0.08, "square", 140, 0.05]],
   speed_up: [[360, 0.21, 0.08, "triangle", 720], [540, 0.21, 0.07, "sine", 960, 0.12]],

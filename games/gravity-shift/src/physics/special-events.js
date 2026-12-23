@@ -13,6 +13,16 @@ export function checkSpecialPasses(game) {
     game.burst(obstacle.x + obstacle.width, y, "#ff9c76", 20);
   }
 
+  for (const section of game.level.segments ?? []) {
+    if (!section.needles.length || game.x < section.end) continue;
+    const key = "needle-" + section.id;
+    if (game.passed.has(key)) continue;
+    game.passed.add(key);
+    game.emit("needle_clear", { segment: section.id });
+    const y = section.side === "top" ? CEILING : FLOOR;
+    game.burst(section.end, y, "#e2a4fc", 20);
+  }
+
   for (const cutter of game.level.cutters) {
     if (game.x < cutter.x + cutter.radius) continue;
     const key = "cutter-" + cutter.id;
