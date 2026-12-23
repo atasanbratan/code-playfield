@@ -1,6 +1,10 @@
 # Code Playfield project rules
 
-- Every source file must stay at or below 100 physical lines; aim for 75.
+- Aim for 75 lines; 100 physical lines is the default, not a reason to
+  fragment cohesive code. A larger file is appropriate when splitting it
+  would harm readability (e.g. level data, a cohesive renderer, or test fixture).
+- For a justified exception, record the exact file path, maxLines and reason
+  in tools/line-limit-exceptions.json. No blanket exceptions or compressed code.
 - Use normal formatting, meaningful names and clear small functions.
 - Keep game state and the fixed-step simulation independent from rendering,
   browser input and audio. Put each game's source under its own folder.

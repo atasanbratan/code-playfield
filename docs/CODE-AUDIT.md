@@ -21,7 +21,7 @@ The refactored simulation produces the same hash for all 37 ordered events.
 The complete original and new diagnostic results compare equal.
 The perfect run still collects 12/12 crystals and wins at 14.5666667 seconds.
 No input still hits the first obstacle at 0.425 seconds.
-The code-size checker rejects files over 100 physical lines, lines over 120
+The code-size checker defaults to 100 physical lines (documented per-file exceptions allowed), rejects lines over 120
 characters, and hidden control characters.
 
 ## Remaining deliberate limitations

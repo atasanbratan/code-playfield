@@ -1,13 +1,30 @@
 import { readdir, readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { extname, join, sep } from "node:path";
 
 const codeExtensions = new Set([".js", ".html", ".css", ".json", ".svg", ".yml", ".yaml"]);
 const ignoredDirectories = new Set([".git", "node_modules"]);
-const maxFileLines = 100;
+const defaultFileLines = 100;
 const maxLineWidth = 120;
+const exceptionPath = "tools/line-limit-exceptions.json";
+const exceptions = JSON.parse(await readFile(exceptionPath, "utf8"));
+const usedExceptions = new Set();
 const failures = [];
 let count = 0;
 let longest = { path: "", lines: 0 };
+
+function lineLimit(filePath) {
+  const key = filePath.split(sep).join("/");
+  const exception = exceptions[key];
+  if (!exception) return defaultFileLines;
+  usedExceptions.add(key);
+
+  if (!Number.isInteger(exception.maxLines) || exception.maxLines <= defaultFileLines
+    || typeof exception.reason !== "string" || !exception.reason.trim()) {
+    failures.push(key + ": exception needs an integer maxLines above 100 and a reason");
+    return defaultFileLines;
+  }
+  return exception.maxLines;
+}
 
 async function checkDirectory(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -21,8 +38,9 @@ async function checkDirectory(directory) {
     count++;
     const content = await readFile(filePath, "utf8");
     const lines = content.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+    const limit = lineLimit(filePath);
     if (lines.length > longest.lines) longest = { path: filePath, lines: lines.length };
-    if (lines.length > maxFileLines) failures.push(filePath + ": " + lines.length + " lines");
+    if (lines.length > limit) failures.push(filePath + ": " + lines.length + " lines (limit " + limit + ")");
     for (const [index, line] of lines.entries()) {
       if (line.length > maxLineWidth) failures.push(filePath + ":" + (index + 1) + " too wide");
       if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(line)) {
@@ -33,10 +51,14 @@ async function checkDirectory(directory) {
 }
 
 await checkDirectory(".");
+for (const key of Object.keys(exceptions)) {
+  if (!usedExceptions.has(key)) failures.push(key + ": exception does not match a source file");
+}
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(count + " source files checked; all within " + maxFileLines + " lines.");
+  console.log(count + " source files checked; default limit " + defaultFileLines + " lines.");
+  console.log("Documented exceptions: " + usedExceptions.size);
   console.log("Longest file: " + longest.path + " (" + longest.lines + " lines)");
 }

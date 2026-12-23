@@ -53,7 +53,10 @@ No accounts, telemetry, downloads or third-party runtime dependencies.
 
 ## Coding rules
 
-- Aim for at most 75 lines per file; **100 physical lines is the hard cap**.
+- Aim for 75 lines per file; 100 physical lines is the default, not an absolute.
+- Keep cohesive modules together if splitting would reduce clarity.
+- Document a justified exception by exact file path, maxLines and reason in
+  `tools/line-limit-exceptions.json` (no blanket overrides).
 - Use meaningful names, one responsibility per module and small functions.
 - Don't squeeze several statements onto one line to meet the limit.
 - Keep input, simulation, effects and rendering separate.
