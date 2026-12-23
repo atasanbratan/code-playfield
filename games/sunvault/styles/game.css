@@ -1,0 +1,72 @@
+.game {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "side" "board" "magic"; gap: 5px;
+}
+.side { grid-area: side; display: grid; grid-template-columns: 62px 1fr; gap: 4px; align-items: center; }
+.owl { width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 5px 10px #000a); }
+.chamber { text-align: center; }
+.chamber h1 { font-size: clamp(18px, 5vw, 27px); }
+.stats {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #a47c42; border-radius: 9px; overflow: hidden;
+  background: linear-gradient(#111b29ed, #060d18ed);
+}
+.stat { min-width: 0; display: grid; text-align: center; padding: 4px 2px; gap: 2px; }
+.stat + .stat { border-left: 1px solid #866838; }
+.stat span { color: var(--gold); font: 700 9px system-ui,sans-serif; letter-spacing: .1em; }
+.stat strong { font-size: clamp(16px, 4vmin, 25px); }
+.stat.empowered { color: #ffeab6; background: #6d3e5f; }
+.magic {
+  grid-area: magic; min-width: 0; display: grid; align-content: center; gap: 4px;
+  padding: 4px; background: linear-gradient(#101b2be8, #060d18ed);
+  border: 1px solid #97723e; border-radius: 9px;
+}
+.runes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.rune { display: grid; grid-template-rows: 29px 12px; justify-items: center; align-items: center; min-width: 0; }
+.rune img { width: 29px; height: 29px; opacity: .65; }
+.rune.active img { opacity: 1; filter: drop-shadow(0 0 6px #ffd98f); }
+.rune-dot { color: var(--gold); font: 10px system-ui,sans-serif; white-space: nowrap; }
+.message { font: 12px/1.22 system-ui,sans-serif; color: var(--ivory); text-align: center; min-height: 1.2em; }
+.eclipse { overflow: hidden; position: relative; min-height: 38px; }
+.eclipse-fill { background: linear-gradient(90deg, #281e6a, #b87944); position: absolute; inset: 0 auto 0 0; }
+.eclipse-label { z-index: 1; position: relative; color: var(--ivory); text-shadow: 0 1px 4px #000; }
+.eclipse.charged { border-color: #fff3ab; box-shadow: 0 0 15px #f5c95b99; animation: charge-pulse 1.6s infinite; }
+@keyframes charge-pulse { 50% { filter: brightness(1.25); } }
+.owl.react { animation: owl-glow .55s ease-out; }
+@keyframes owl-glow { 50% { filter: drop-shadow(0 0 22px #82e8ff); transform: scale(1.035); } }
+@media (orientation: landscape) {
+  .game {
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 2.5fr) minmax(112px, 1fr);
+    grid-template-rows: minmax(0, 1fr); grid-template-areas: "side board magic"; gap: 7px;
+  }
+  .side { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto auto; align-self: stretch; }
+  .owl { height: 100%; min-height: 0; }
+  .stats { grid-template-columns: 1fr; }
+  .stat + .stat { border-left: 0; border-top: 1px solid #866838; }
+  .chamber h1 { font-size: clamp(17px, 2.4vw, 29px); }
+  .magic { align-self: center; gap: 9px; padding: 7px; }
+  .magic .row { flex-wrap: wrap; }
+  .magic .row button { flex: 1 1 85%; }
+  .runes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-height: 390px) and (orientation: landscape) {
+  .magic { gap: 5px; }
+  .stat { padding: 3px 2px; }
+  .chamber h1 { font-size: 16px; }
+}
+@media (orientation: portrait) and (max-height: 610px) {
+  .side { grid-template-columns: 36px 1fr; }
+  .owl { height: 38px; }
+  .magic { gap: 2px; }
+  .rune { grid-template-rows: 23px 10px; }
+  .rune img { height: 23px; width: 23px; }
+  .message { font-size: 11px; }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+  .side { gap: 2px; }
+  .magic { padding: 4px; gap: 3px; }
+  .magic .row button { min-height: 40px; }
+  .magic .message { font-size: 11px; }
+  .eclipse-label { font-size: 12px; }
+}

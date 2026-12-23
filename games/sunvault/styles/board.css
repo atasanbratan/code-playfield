@@ -1,0 +1,64 @@
+.board-space { grid-area: board;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  }
+.board-frame {
+  width: min(100cqw, 100cqh); aspect-ratio: 1; padding: 1.7%;
+  position: relative; isolation: isolate;
+  background: url("../assets/ui/frame.webp") center/100% 100%;
+  filter: drop-shadow(0 6px 20px #000a);
+}
+.board {
+  width: 100%; height: 100%; display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+  gap: 0; background: #060b14; border: 1px solid #815b36;
+  touch-action: none; overflow: hidden;
+}
+.tile {
+  position: relative; min-width: 0; min-height: 0; width: 100%; height: 100%;
+  padding: 0; border: 0; border-radius: 0; box-shadow: none;
+  background: url("../assets/ui/cell.webp") center/100% 100%, #0a111c;
+  outline-offset: -3px;
+}
+.tile::after { content: ""; pointer-events: none; position: absolute; inset: 0; }
+.tile.selected::after, .tile.hinted::after {
+  border: 2px solid #ffdc85; box-shadow: inset 0 0 12px #ffb74cbb;
+  background: url("../assets/ui/selected.webp") center/100% 100%;
+}
+.tile.offered::after { border: 2px solid #c587ff; box-shadow: inset 0 0 10px #a65cffbb; }
+.tile.hinted::after { animation: hint-light .9s ease-in-out infinite alternate; }
+@keyframes hint-light { to { opacity: .4; } }
+.gem {
+  width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 1px 3px #000b); transition: filter .1s;
+}
+.tile.selected .gem { filter: drop-shadow(0 0 6px #ffdb85); transform: scale(1.055); z-index: 1; }
+.tile.cracked .gem { filter: brightness(.8) sepia(.18); }
+.tile.cracked::before {
+  content: ""; position: absolute; inset: 22% 30%; background: #f7b966; clip-path:
+    polygon(47% 0,61% 0,37% 43%,62% 46%,38% 100%,28% 100%,45% 58%,23% 55%);
+  z-index: 1;
+}
+.damage, .special {
+  pointer-events: none; position: absolute; right: 3%; bottom: 2%; color: white;
+  background: #090d1ac4; border: 1px solid #ffda8f; border-radius: 20px;
+  font: 700 clamp(8px, 1.5vmin, 13px)/1.1 system-ui; padding: 1px 4px;
+}
+.special { color: #fff0b1; text-shadow: 0 0 5px #ffdb85; }
+.tile.clearing { z-index: 2; }
+.tile.clearing .gem { animation: dissolve .18s ease-in both; }
+.tile.clearing::after {
+  background: url("../assets/fx/spark.webp") center/90% 90% no-repeat;
+  animation: sparks .2s ease-out both;
+}
+.tile.damaged .gem { animation: hit .2s; }
+.tile.new-special .gem { animation: special .38s ease-out; }
+@keyframes dissolve { 0% { transform: scale(1); } 55% { transform: scale(1.18); filter: brightness(2); }
+  100% { transform: scale(.23); opacity: 0; } }
+@keyframes sparks { 0% { transform: scale(.2); opacity: .4; } 60% { opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; } }
+@keyframes hit { 50% { filter: brightness(2); transform: scale(.92); } }
+@keyframes special { 50% { transform: scale(1.19); filter: brightness(1.7); } }
+.resolving .tile { cursor: default; }
