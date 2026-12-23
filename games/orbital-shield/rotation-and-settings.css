@@ -1,0 +1,87 @@
+canvas {
+  position: absolute;
+  inset: 0;
+}
+
+#world {
+  z-index: 0;
+  pointer-events: none;
+}
+
+#view {
+  z-index: 1;
+}
+
+.overlay {
+  z-index: 2;
+}
+
+.settings {
+  margin: 10px 0 15px;
+  padding: 12px;
+  border: 1px solid #36596a;
+  border-radius: 9px;
+  background: #06141f;
+}
+
+.settings[hidden] {
+  display: none;
+}
+
+.settings label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.settings output {
+  color: #8bf2df;
+}
+
+.settings input {
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: #72e8d6;
+  touch-action: pan-x;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #9db8c2;
+  font-size: 11px;
+}
+
+.settings p {
+  margin: 7px 0 0;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+@media (orientation: landscape) {
+  .overlay {
+    align-items: start;
+    padding: 12px;
+  }
+  .panel {
+    width: min(100%, 600px);
+    padding: 16px 22px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  li, p {
+    font-size: 13px;
+  }
+}
+
+.vibration {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.vibration input {
+  width: auto;
+  margin: 0;
+}

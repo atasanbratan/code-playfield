@@ -1,6 +1,6 @@
 import { MISSION_SECONDS, NEAR_DISTANCE, SHIELD_MAX } from "../config.js";
 import { makeAsteroid, moveAsteroids } from "./asteroids.js";
-import { aimedAt, cameraPoint } from "./projection.js";
+import { lockedTarget } from "./projection.js";
 
 export class Mission {
   constructor(onEvent = () => {}) {
@@ -35,15 +35,19 @@ export class Mission {
     this.shots++;
     this.pulseAt = this.time;
     this.onEvent("pulse");
-    const candidates = this.asteroids.filter(asteroid => aimedAt(asteroid, aim));
-    candidates.sort((a, b) => cameraPoint(a, aim).z - cameraPoint(b, aim).z);
-    const target = candidates[0];
+    const target = lockedTarget(this.asteroids, aim);
     if (!target) {
       this.streak = 0;
       return;
     }
 
     this.hits++;
+    target.durability--;
+    target.hitAt = this.time;
+    if (target.durability > 0) {
+      this.onEvent("chip");
+      return;
+    }
     this.streak++;
     this.score += 100 + Math.min(this.streak - 1, 5) * 20;
     this.impacts.push({ ...target, created: this.time });

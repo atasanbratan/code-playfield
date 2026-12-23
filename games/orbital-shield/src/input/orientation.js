@@ -1,4 +1,5 @@
 import { AIM_YAW_LIMIT, AIM_PITCH_LIMIT, clamp } from "../config.js";
+import { screenBasis } from "./screen-orientation.js";
 
 const radians = degrees => degrees * Math.PI / 180;
 const dot = (first, second) => first.reduce((sum, value, index) => sum + value * second[index], 0);
@@ -43,9 +44,9 @@ export class AimController {
     return true;
   }
 
-  calibrate() {
+  calibrate(screenAngle = 0) {
     if (!this.latest) return false;
-    this.neutral = this.latest;
+    this.neutral = screenBasis(this.latest, screenAngle);
     this.current = { yaw: 0, pitch: 0 };
     this.target = { yaw: 0, pitch: 0 };
     return true;

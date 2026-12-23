@@ -1,5 +1,6 @@
 const sounds = {
   pulse: [440, 160, 0.19, 0.11, "triangle"],
+  chip: [270, 105, 0.13, 0.08, "triangle"],
   impact: [170, 45, 0.37, 0.13, "sawtooth"],
   damage: [110, 65, 0.45, 0.11, "triangle"],
   won: [380, 760, 0.55, 0.12, "sine"],

@@ -8,6 +8,7 @@ const angles = [
 export function makeAsteroid(id, wave) {
   const [horizontal, vertical] = angles[id % angles.length];
   const z = 15;
+  const durability = id % 3 === 2 ? 3 : 2;
   return {
     id,
     x: Math.tan(horizontal) * z * 0.68,
@@ -16,6 +17,9 @@ export function makeAsteroid(id, wave) {
     radius: 0.94 + (id % 3) * 0.15,
     speed: 2.4 + wave * 0.24,
     spin: id * 1.7,
+    durability,
+    maxDurability: durability,
+    hitAt: -100,
     fragments: id % 5,
   };
 }

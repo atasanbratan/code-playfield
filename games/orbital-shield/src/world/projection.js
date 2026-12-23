@@ -16,7 +16,7 @@ export function cameraPoint(point, aim) {
 export function project(point, aim, width, height) {
   const camera = cameraPoint(point, aim);
   if (camera.z <= 0.2) return null;
-  const focal = width * 0.82;
+  const focal = Math.min(width, height) * 0.82;
   return {
     x: width / 2 + camera.x * focal / camera.z,
     y: height * RETICLE_Y - camera.y * focal / camera.z,
@@ -29,4 +29,9 @@ export function project(point, aim, width, height) {
 export function aimedAt(asteroid, aim) {
   const point = cameraPoint(asteroid, aim);
   return point.z > 0 && Math.hypot(point.x, point.y) <= asteroid.radius;
+}
+
+export function lockedTarget(asteroids, aim) {
+  return asteroids.filter(asteroid => aimedAt(asteroid, aim))
+    .sort((a, b) => cameraPoint(a, aim).z - cameraPoint(b, aim).z)[0];
 }

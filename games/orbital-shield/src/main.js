@@ -2,6 +2,7 @@ import { STEP_SECONDS } from "./config.js";
 import { createPhoneSensors } from "./input/sensors.js";
 import { bindPause } from "./input/pause.js";
 import { createAudio } from "./audio.js";
+import { createHaptics } from "./haptics.js";
 import { Mission } from "./world/mission.js";
 import { createView } from "./render/view.js";
 import { createOverlay } from "./ui.js";
@@ -10,7 +11,11 @@ const canvas = document.getElementById("view");
 const view = createView(canvas);
 const overlay = createOverlay();
 const audio = createAudio();
-const mission = new Mission(audio.play);
+const haptics = createHaptics();
+const mission = new Mission(event => {
+  audio.play(event);
+  haptics.play(event);
+});
 const sensors = createPhoneSensors(() => mission.pulse(currentAim));
 let currentAim = { yaw: 0, pitch: 0 };
 let mode = "menu";
@@ -26,18 +31,16 @@ function pause(message) {
 }
 
 async function begin() {
-  if (window.innerWidth > window.innerHeight) {
-    overlay.show("PORTRAIT MODE", "Turn the phone upright, then calibrate.", "Calibrate");
-    return;
-  }
   if (!navigator.maxTouchPoints) {
     overlay.show("PHONE REQUIRED", "Open the game on a smartphone with motion sensors.", "Try again");
     return;
   }
   calibrationAt = 0;
+  sensors.setSensitivity(overlay.sensitivity());
+  haptics.enabled = overlay.vibration();
   const wasPaused = mode === "paused";
   mode = wasPaused ? "resume-calibration" : "calibration";
-  overlay.show("CALIBRATING", "Hold your phone upright and still.", "Waiting...", { disabled: true });
+  overlay.show("CALIBRATING", "Hold your phone in your chosen orientation.", "Waiting...", { disabled: true });
   try {
     const permission = sensors.request();
     audio.unlock();
@@ -71,8 +74,8 @@ function tick(now) {
   previous = now;
   if (mode.endsWith("calibration")) updateCalibration(now);
   if (mode === "playing") {
-    if (window.innerWidth > window.innerHeight) pause("Turn the phone upright to resume.");
-    else if (!sensors.ready()) pause("Motion data stopped. Hold still and resume.");
+
+    if (!sensors.ready()) pause("Motion data stopped. Hold still and resume.");
     else {
       currentAim = sensors.update(seconds);
       accumulated += seconds;

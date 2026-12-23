@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join, sep } from "node:path";
+import { createVendorCheck } from "./vendor-check.js";
 
 const codeExtensions = new Set([".js", ".html", ".css", ".json", ".svg", ".yml", ".yaml"]);
 const ignoredDirectories = new Set([".git", "node_modules"]);
@@ -9,6 +10,7 @@ const exceptionPath = "tools/line-limit-exceptions.json";
 const exceptions = JSON.parse(await readFile(exceptionPath, "utf8"));
 const usedExceptions = new Set();
 const failures = [];
+const vendor = await createVendorCheck(failures);
 let count = 0;
 let longest = { path: "", lines: 0 };
 
@@ -35,6 +37,7 @@ async function checkDirectory(directory) {
     }
     if (!codeExtensions.has(extname(entry.name))) continue;
 
+    if (await vendor.check(filePath)) continue;
     count++;
     const content = await readFile(filePath, "utf8");
     const lines = content.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
@@ -51,6 +54,7 @@ async function checkDirectory(directory) {
 }
 
 await checkDirectory(".");
+vendor.finish();
 for (const key of Object.keys(exceptions)) {
   if (!usedExceptions.has(key)) failures.push(key + ": exception does not match a source file");
 }

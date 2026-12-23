@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#030914">
   <title>Orbital Shield | Code Playfield</title>
   <link rel="stylesheet" href="./screen.css">
+  <link rel="stylesheet" href="./rotation-and-settings.css">
 </head>
 <body>
+  <canvas id="world" aria-hidden="true"></canvas>
   <canvas id="view" aria-label="First-person view from a lunar defense station"></canvas>
   <section id="overlay" class="overlay">
     <div class="panel">
@@ -15,10 +17,17 @@
       <h1 id="title">ORBITAL<br>SHIELD</h1>
       <p id="message">Defend the lunar colony from a field of incoming asteroids.</p>
       <ol id="instructions">
-        <li>Hold the phone upright with both hands, seated if preferred.</li>
-        <li>Turn or tilt gently to aim. Move it a little forward and back to pulse.</li>
+        <li>Hold the phone in portrait or landscape, with both hands.</li>
+        <li>Turn or tilt to aim. Make a controlled forward-back motion to pulse.</li>
         <li>Hold the screen to pause. Stop if uncomfortable.</li>
       </ol>
+      <div id="sensitivity-settings" class="settings">
+        <label for="sensitivity">Motion threshold: <output id="sensitivity-value">Deliberate</output></label>
+        <input id="sensitivity" type="range" min="1" max="5" step="1" value="3">
+        <div class="range-labels"><span>Sensitive</span><span>Deliberate</span></div>
+        <p class="small">Use a comfortable motion. More force never increases damage.</p>
+        <label class="vibration"><input id="vibration" type="checkbox" checked> Vibration feedback</label>
+      </div>
       <button id="start" type="button">Calibrate &amp; begin</button>
       <p class="small">Motion sensors only. No buttons in the mission.</p>
       <a href="../../">Return to Code Playfield</a>

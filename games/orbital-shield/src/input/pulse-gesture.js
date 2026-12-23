@@ -1,16 +1,22 @@
 import { PULSE_COOLDOWN_MS } from "../config.js";
 
-const MIN_SWING = 1.15;
+import { DEFAULT_SENSITIVITY, sensitivityThreshold } from "./sensitivity.js";
 const MAX_GESTURE_MS = 580;
 const MIN_GESTURE_MS = 55;
 
 // Recognise a small forward/back movement; strength never changes game power.
 // Two opposite signed motion samples are required, rejecting static tilt.
 export class PulseGesture {
+  threshold = sensitivityThreshold(DEFAULT_SENSITIVITY);
   firstSign = 0;
   firstTime = 0;
   lastPulse = -Infinity;
   gravityZ = null;
+
+  setSensitivity(setting) {
+    this.threshold = sensitivityThreshold(setting);
+    this.reset();
+  }
 
   reset() {
     this.firstSign = 0;
@@ -37,7 +43,7 @@ export class PulseGesture {
   push(acceleration, now) {
     if (!acceleration || now - this.lastPulse < PULSE_COOLDOWN_MS) return false;
     const { x, y, z } = acceleration;
-    if (Math.abs(z) < MIN_SWING || Math.abs(z) < Math.hypot(x, y) * 0.75) return false;
+    if (Math.abs(z) < this.threshold || Math.abs(z) < Math.hypot(x, y) * 0.75) return false;
     const sign = Math.sign(z);
 
     if (!this.firstSign || now - this.firstTime > MAX_GESTURE_MS) {

@@ -1,5 +1,6 @@
 import { AimController } from "./orientation.js";
 import { PulseGesture } from "./pulse-gesture.js";
+import { getScreenAngle } from "./screen-orientation.js";
 
 export function createPhoneSensors(onPulse) {
   const aim = new AimController();
@@ -46,7 +47,7 @@ export function createPhoneSensors(onPulse) {
   }
 
   function calibrate() {
-    if (!ready() || !aim.calibrate()) return false;
+    if (!ready() || !aim.calibrate(getScreenAngle())) return false;
     gesture.reset();
     active = true;
     return true;
@@ -57,6 +58,7 @@ export function createPhoneSensors(onPulse) {
     ready,
     calibrate,
     stop() { active = false; },
+    setSensitivity(setting) { gesture.setSensitivity(setting); },
     update(seconds) { return aim.update(seconds); },
   };
 }

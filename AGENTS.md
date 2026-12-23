@@ -14,3 +14,6 @@
 - Verify browser keyboard/touch behavior, then verify the deployed Pages URL.
 - Do not include secrets, production media, or unrelated local project files
   in this public repository.
+- Keep any upstream browser library byte-for-byte in a dedicated vendor folder.
+  Record its version, license and SHA-256 in tools/vendor-manifest.json.
+  Only these exact files are exempt from authored-code formatting checks.

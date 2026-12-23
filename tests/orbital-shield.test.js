@@ -27,8 +27,8 @@ test("turning a calibrated phone changes camera aim", () => {
 
 test("a forward-back motion triggers one pulse, with cooldown", () => {
   const detector = new PulseGesture();
-  assert.equal(detector.push({ x: 0, y: 0, z: 2 }, 0), false);
-  assert.equal(detector.push({ x: 0, y: 0, z: -2 }, 140), true);
+  assert.equal(detector.push({ x: 0, y: 0, z: 3 }, 0), false);
+  assert.equal(detector.push({ x: 0, y: 0, z: -3 }, 140), true);
   assert.equal(detector.push({ x: 0, y: 0, z: 8 }, 200), false);
   assert.equal(detector.push({ x: 0, y: 0, z: -8 }, 330), false);
 });
@@ -37,7 +37,7 @@ test("static tilt, sideways movement and one-way motion do not pulse", () => {
   const detector = new PulseGesture();
   for (let time = 0; time < 1000; time += 20) {
     assert.equal(detector.push({ x: 4, y: 0, z: 0.6 }, time), false);
-    assert.equal(detector.push({ x: 0, y: 0, z: 2 }, time), false);
+    assert.equal(detector.push({ x: 0, y: 0, z: 3 }, time), false);
   }
 });
 
@@ -52,6 +52,10 @@ test("game objects project into the camera and a centered object can be intercep
   for (let step = 0; step < 20; step++) mission.step(STEP_SECONDS);
   mission.pulse(aim);
   assert.equal(mission.hits, 1);
+  assert.equal(mission.score, 0);
+  assert.equal(mission.asteroids[0].durability, 1);
+  mission.pulse(aim);
+  assert.equal(mission.hits, 2);
   assert.equal(mission.score, 100);
   assert.equal(mission.asteroids.length, 0);
 });
@@ -73,7 +77,7 @@ test("the complete three-wave mission can be won by intercepting the objects", (
   for (let step = 0; step < 2400 && mission.status === "running"; step++) {
     mission.step(STEP_SECONDS);
     const target = mission.asteroids[0];
-    if (!target) continue;
+    if (!target || step % 24 !== 0) continue;
     mission.pulse({
       yaw: Math.atan2(target.x, target.z),
       pitch: Math.atan2(target.y, Math.hypot(target.x, target.z)),

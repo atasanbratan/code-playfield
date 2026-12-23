@@ -64,3 +64,15 @@ No accounts, telemetry, downloads or third-party runtime dependencies.
 - Run `npm run check` before committing. The check includes file/line width limits.
 
 GitHub Pages publishes the root of the main branch.
+
+## Orbital Shield
+
+[Play the motion-controlled beta](https://atasanbratan.github.io/code-playfield/games/orbital-shield/).
+Hold a compatible smartphone in portrait or landscape, calibrate, and aim
+using its orientation sensors. A controlled forward/back gesture sends a
+virtual energy pulse. Adjust sensitivity and vibration before starting.
+
+The browser uses WebGL 3D when available, with a Canvas fallback.
+See [the game README](games/orbital-shield/README.md) for controls and design.
+The locally vendored Three.js browser distribution is MIT-licensed and
+checksum-verified; the project's authored source still follows the line limits.

@@ -13,7 +13,8 @@ function drawRock(ctx, asteroid, projected) {
   const radius = Math.max(3, asteroid.radius * projected.scale);
   ctx.save();
   ctx.translate(projected.x, projected.y);
-  glow(ctx, 0, 0, radius * 1.7, "#e6854861");
+  const damage = 1 - asteroid.durability / asteroid.maxDurability;
+  glow(ctx, 0, 0, radius * (2.2 + damage), "#ff803aaa");
 
   const points = corners(asteroid, radius);
   polygon(ctx, points, "#574b4d", "#d3a373", Math.max(1, radius * 0.018));
