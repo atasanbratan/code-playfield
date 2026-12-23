@@ -14,7 +14,7 @@ function recentCard(record, card, first) {
   const sourceLink = card.querySelector(".play");
   const link = document.createElement("a");
   link.href = sourceLink.href;
-  const theme = card.classList.contains("orbital") ? "orbital" : card.classList.contains("lake") ? "lake" : "";
+  const theme = ["orbital", "lake", "moon"].find(name => card.classList.contains(name)) ?? "";
   link.className = "recent-card " + theme;
   link.dataset.recent = record.id;
 

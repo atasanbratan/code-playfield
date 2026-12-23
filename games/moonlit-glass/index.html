@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B112C">
+  <meta name="description" content="Restore twelve beautiful stained glass windows in a peaceful gallery.">
+  <title>Moonlit Glass | Restore the light</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/games/moonlit-glass-logo.svg">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/painting.css">
+  <link rel="stylesheet" href="./styles/panels.css">
+</head>
+<body>
+  <main id="app" aria-label="Moonlit Glass"></main>
+  <dialog id="pause" aria-labelledby="pause-title">
+    <h2 id="pause-title">Paused</h2>
+    <p>Your window is saved.</p>
+    <button id="resume" class="gold">Resume</button>
+    <button id="pause-home">Home</button>
+    <button id="pause-fullscreen" hidden>Exit full screen</button>
+  </dialog>
+  <p id="notice" role="status" class="notice" hidden></p>
+  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="../../pwa/register.js"></script>
+</body>
+</html>

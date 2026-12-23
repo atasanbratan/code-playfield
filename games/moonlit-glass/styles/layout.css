@@ -1,0 +1,54 @@
+.split {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "heading" "art" "controls";
+  gap: clamp(6px, 2vmin, 18px);
+}
+.heading { grid-area: heading; }
+.art-space { grid-area: art; container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.painting { width: min(100cqw, 100cqh); aspect-ratio: 1; position: relative; }
+.controls { grid-area: controls; display: grid; align-content: center; gap: clamp(7px, 1.5vmin, 16px); }
+.menu { width: min(100%, 420px); margin-inline: auto; }
+.instruction { font-weight: 700; line-height: 1.18; min-height: 1.2em; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.choice {
+  display: grid;
+  gap: 0;
+  padding: 4px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  align-content: center;
+}
+.choice img { width: 100%; max-width: 155px; height: auto; margin: auto; }
+.shape-name { font-size: .8rem; text-transform: capitalize; }
+.choice.hinted { background: #314774; border-color: var(--gold); box-shadow: 0 0 15px #ffcf7344; }
+.choice:disabled { opacity: .7; }
+.home-footer > * { font-size: .84rem; }
+@media (orientation: landscape) {
+  .split {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "art heading" "art controls";
+    gap: clamp(8px, 2vmin, 24px);
+  }
+  .controls { align-self: stretch; align-content: space-evenly; }
+  .choice img { max-width: min(155px, 27vh); }
+  .home .controls, .complete .controls, .admire .controls { align-content: center; }
+}
+@media (max-height: 590px) and (orientation: landscape) {
+  .split { gap: 8px; }
+  .heading { gap: 2px; }
+  .ornament { display: none; }
+  h1 { font-size: 1.6rem; }
+  .controls { gap: 5px; }
+  .choice img { max-width: min(155px, 24vh); }
+  .subtitle { font-size: .82rem; }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .ornament { display: none; }
+  .controls { gap: 5px; }
+  .choice img { max-width: 95px; }
+  .heading { gap: 2px; }
+}

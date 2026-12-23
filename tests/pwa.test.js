@@ -63,3 +63,11 @@ test("Lake and Laurel is a complete independent offline game", async () => {
   assert.ok(pack.files.every(file => file[0].startsWith("games/lake-and-laurel/")));
   assert.ok(pack.files.reduce((n, file) => n + file[2], 0) < 2500000);
 });
+test("Moonlit Glass has all sixty art files in its own offline package", async () => {
+  const pack = JSON.parse(await readFile(inventory.games["moonlit-glass"].manifest, "utf8"));
+  for (const [folder, expected] of [["windows", 12], ["boards", 12], ["pieces", 36]]) {
+    assert.equal(pack.files.filter(file => file[0].includes("/art/" + folder + "/")).length, expected);
+  }
+  assert.ok(pack.files.every(file => file[0].startsWith("games/moonlit-glass/")));
+  assert.ok(pack.files.reduce((total, file) => total + file[2], 0) < 6000000);
+});

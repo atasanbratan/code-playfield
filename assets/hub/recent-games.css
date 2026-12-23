@@ -23,6 +23,7 @@
   --recent-accent: #ffbd78;
 }
 .recent-card.lake { background: linear-gradient(115deg, #203a2d, #0d1c27); --recent-accent: #cbe6aa; }
+.recent-card.moon { background: linear-gradient(115deg, #252041, #0d1c27); --recent-accent: #ffcf73; }
 .recent-card:hover { border-color: var(--recent-accent); }
 .recent-card img { flex: none; width: 48px; height: 48px; border-radius: 11px; }
 .recent-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }

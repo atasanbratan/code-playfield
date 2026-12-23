@@ -1,0 +1,31 @@
+.window {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #c29b55, 0 12px 36px #0009;
+}
+.fragment, .trace { position: absolute; pointer-events: none; object-fit: contain; z-index: 2; }
+.trace svg { width: 100%; height: 100%; fill: none; stroke: #fff1ad; stroke-width: 7; }
+.trace { filter: drop-shadow(0 0 7px #ffbb32); animation: trace .9s ease-out both; }
+@keyframes trace {
+  0%, 45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.painting.glint { overflow: hidden; }
+.painting.glint::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #fff2b535 46%, #fff4d998 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: gleam .85s ease-out .08s both;
+}
+@keyframes gleam { to { transform: translateX(110%); } }
+:root.reduced *, :root.reduced *::after { animation: none !important; transition: none !important; }
+:root.reduced .trace { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}

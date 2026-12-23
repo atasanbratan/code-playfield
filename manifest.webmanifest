@@ -9,7 +9,10 @@
   "orientation": "any",
   "background_color": "#071218",
   "theme_color": "#071218",
-  "categories": ["games", "education"],
+  "categories": [
+    "games",
+    "education"
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
@@ -42,6 +45,10 @@
     {
       "name": "Lake & Laurel",
       "url": "games/lake-and-laurel/"
+    },
+    {
+      "name": "Moonlit Glass",
+      "url": "games/moonlit-glass/"
     }
   ]
 }

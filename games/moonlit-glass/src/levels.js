@@ -1,0 +1,43 @@
+// Source positions are in the original 627-pixel square artwork.
+export const levels = [
+  { id: "peacock", title: "Royal Blue",
+    shapes: ["circle", "triangle", "diamond"], answer: "circle",
+    x: 183, y: 190 },
+  { id: "butterfly", title: "Lavender Sky",
+    shapes: ["diamond", "circle", "triangle"], answer: "triangle",
+    x: 180, y: 165 },
+  { id: "swan", title: "Moonlit Swan",
+    shapes: ["triangle", "diamond", "circle"], answer: "diamond",
+    x: 180, y: 365 },
+  { id: "lighthouse", title: "Beacon Bay",
+    shapes: ["square", "circle", "triangle"], answer: "circle",
+    x: 96, y: 354 },
+  { id: "cat", title: "At Dusk",
+    shapes: ["diamond", "square", "circle"], answer: "diamond",
+    x: 184, y: 300 },
+  { id: "balloon", title: "Up and Away",
+    shapes: ["triangle", "circle", "hexagon"], answer: "hexagon",
+    x: 185, y: 148 },
+  { id: "yacht", title: "Last Light",
+    shapes: ["hexagon", "triangle", "square"], answer: "triangle",
+    x: 160, y: 352 },
+  { id: "sunflower", title: "Sunflower",
+    shapes: ["circle", "diamond", "hexagon"], answer: "circle",
+    x: 180, y: 170 },
+  { id: "owl", title: "Night Watch",
+    shapes: ["diamond", "hexagon", "square"], answer: "square",
+    x: 160, y: 239 },
+  { id: "koi", title: "Koi Garden",
+    shapes: ["square", "triangle", "circle"], answer: "square",
+    x: 207, y: 190 },
+  { id: "chalet", title: "Northern Lights",
+    shapes: ["circle", "hexagon", "diamond"], answer: "diamond",
+    x: 192, y: 340 },
+  { id: "tree", title: "Tree of Life",
+    shapes: ["hexagon", "square", "triangle"], answer: "square",
+    x: 185, y: 150 },
+];
+
+export const byId = id => levels.find(level => level.id === id);
+export const artwork = (level, complete) => `./art/${complete ? "windows" : "boards"}/${level.id}.webp`;
+export const piece = (level, shape) => `./art/pieces/${level.id}-${shape}.webp`;
