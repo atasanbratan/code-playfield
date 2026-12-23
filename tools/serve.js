@@ -12,6 +12,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webmanifest": "application/manifest+json",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 const server = createServer(async (request, response) => {

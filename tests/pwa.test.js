@@ -31,14 +31,26 @@ test("the manifest has correctly sized icons including a maskable icon", async (
   assert.ok(manifest.icons.some(icon => icon.sizes === "512x512"));
 });
 
-test("offline inventory includes both pages, their 3D dependencies and app icons", () => {
-  const needed = [
-    "./", "games/gravity-shift/", "games/orbital-shield/",
-    "games/gravity-shift/src/main.js", "games/orbital-shield/src/main.js",
-    "games/orbital-shield/vendor/three.core.js", "games/orbital-shield/vendor/three.module.js",
-    "pwa/install.js", "pwa/offline.html", "assets/icons/icon-512.png",
-  ];
-  for (const path of needed) assert.ok(inventory.files.includes(path), path);
-  assert.match(inventory.version, /^[0-9a-f]{16}$/);
-  assert.equal(new Set(inventory.files).size, inventory.files.length);
+test("a fresh install contains the hub but no game assets", () => {
+  const hub = inventory.hub.files.map(file => file[0]);
+  for (const path of ["index.html", "pwa/register.js", "pwa/offline.html", "assets/icons/icon-512.png"]) {
+    assert.ok(hub.includes(path), path);
+  }
+  assert.ok(hub.every(path => !path.startsWith("games/") && !path.startsWith("shared/")));
+  assert.ok(inventory.hub.files.reduce((n, file) => n + file[2], 0) < 500000);
+});
+
+test("each game is independently versioned and includes its dependencies", async () => {
+  const gravity = JSON.parse(await readFile(inventory.games["gravity-shift"].manifest, "utf8"));
+  const orbital = JSON.parse(await readFile(inventory.games["orbital-shield"].manifest, "utf8"));
+  assert.ok(gravity.files.some(file => file[0] === "games/gravity-shift/index.html"));
+  assert.ok(orbital.files.some(file => file[0] === "games/orbital-shield/index.html"));
+  assert.ok(orbital.files.some(file => file[0] === "shared/vendor/three-0.188.0/three.core.js"));
+  assert.ok(orbital.files.some(file => file[0] === "shared/vendor/three-0.188.0/three.module.js"));
+  assert.ok(gravity.files.every(file => !file[0].startsWith("shared/")));
+  for (const pack of [gravity, orbital, inventory.hub]) {
+    assert.match(pack.version, /^[0-9a-f]{32}$/);
+    assert.equal(new Set(pack.files.map(file => file[0])).size, pack.files.length);
+    assert.ok(pack.files.every(([, hash, bytes]) => /^[0-9a-f]{32}$/.test(hash) && bytes > 0));
+  }
 });

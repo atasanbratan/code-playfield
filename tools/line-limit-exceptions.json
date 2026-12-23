@@ -1,6 +1,10 @@
 {
   "pwa/precache.js": {
-    "maxLines": 160,
-    "reason": "Generated offline inventory. One URL per line; exact content verified by generator."
+    "maxLines": 1000,
+    "reason": "Generated small catalog plus hub inventory; exact bytes verified by generator."
+  },
+  "index.html": {
+    "maxLines": 125,
+    "reason": "Cohesive hub markup with accessible offline controls and two distinct game cards."
   }
 }

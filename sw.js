@@ -1,51 +1,37 @@
-/* Code Playfield: one application, one versioned cache for all games. */
-importScripts("./pwa/precache.js");
-
-const scope = self.registration.scope;
-const cachePrefix = "code-playfield-pwa-";
-const cacheName = cachePrefix + self.CODE_PLAYFIELD_PRECACHE.version;
-const offlineUrl = new URL("pwa/offline.html", scope).href;
-const urls = self.CODE_PLAYFIELD_PRECACHE.files.map(path => new URL(path, scope).href);
+/* Lightweight shell; game packages are downloaded independently. */
+importScripts("./pwa/precache.js", "./pwa/worker/storage.js",
+  "./pwa/worker/packages.js", "./pwa/worker/routes.js");
 
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(cacheName);
-    // Fetch a complete, coherent release before activating the new worker.
-    await cache.addAll(urls.map(url => new Request(url, { cache: "reload" })));
-    await self.skipWaiting();
-  })());
+  event.waitUntil(installHub().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names
-      .filter(name => name.startsWith(cachePrefix) && name !== cacheName)
-      .map(name => caches.delete(name)));
-    await self.clients.claim();
-  })());
+  event.waitUntil(activateHub());
 });
-
-function belongsToApp(request) {
-  return request.method === "GET" && request.url.startsWith(scope);
-}
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (!belongsToApp(request)) return;
+  if (request.method === "GET" && request.url.startsWith(appScope)) {
+    event.respondWith(serve(request));
+  }
+});
 
-  event.respondWith((async () => {
-    const cache = await caches.open(cacheName);
-    // All cached paths come from our static, same-origin release inventory.
-    // Query parameters do not change game code or assets.
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
-
+self.addEventListener("message", event => {
+  const { action, id } = event.data || {};
+  const port = event.ports[0];
+  if (!port || !Object.hasOwn(inventory.games, id)) return;
+  event.waitUntil(serialize(async () => {
     try {
-      return await fetch(request);
-    } catch {
-      if (request.mode === "navigate") return cache.match(offlineUrl);
-      return Response.error();
+      let result;
+      if (action === "status") result = await packageStatus(id);
+      else if (action === "remove") result = await removePackage(id);
+      else if (action === "save" || action === "auto") {
+        result = await savePackage(id, progress => port.postMessage({ progress }), null, action === "auto");
+      } else throw new Error("Unknown package action");
+      port.postMessage({ result });
+    } catch (error) {
+      port.postMessage({ error: error.message });
     }
-  })());
+  }));
 });

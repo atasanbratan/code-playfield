@@ -81,13 +81,11 @@ checksum-verified; the project's authored source still follows the line limits.
 
 Visit the [hub](https://atasanbratan.github.io/code-playfield/) on your phone and
 tap **Install Code Playfield**. In browsers that do not provide an install
-prompt, follow the displayed Add to Home Screen instructions. One installation
-contains both games. The offline service worker downloads a versioned static
-release after the first online visit. Later releases update on subsequent visits.
+prompt, follow the displayed Add to Home Screen instructions. One installation contains the lightweight hub. Playing or selecting Save offline downloads only that game. Remove offline frees its files without deleting scores. Updates are offered per game.
 
 Run `npm run precache` after adding or changing runtime assets, then
 `npm run check`. The generated inventory includes every game entry, code, style,
-icon and local library, and the checks reject a stale inventory.
+icon and local library, and the checks reject a stale inventory. See [offline packages](docs/OFFLINE-PACKAGES.md).
 
 ## Gravity Shift: campaign
 

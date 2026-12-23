@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./assets/hub/hero.css">
   <link rel="stylesheet" href="./assets/hub/game-card.css">
   <link rel="stylesheet" href="./assets/hub/install.css">
+  <link rel="stylesheet" href="./assets/hub/offline-games.css">
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +35,7 @@
         <div class="install-copy">
           <span class="install-kicker">YOUR POCKET ARCADE</span>
           <strong>Play anywhere.</strong>
-          <p id="offline-status" aria-live="polite">Preparing games for offline play...</p>
+          <p id="offline-status" aria-live="polite">Preparing the lightweight hub...</p>
         </div>
         <button id="install-app" type="button" class="install-button">
           <span aria-hidden="true">&#8595;</span> Install app
@@ -48,7 +49,7 @@
         <span class="collection-count">02 GAMES</span>
       </div>
       <div class="game-grid">
-        <article class="game-card gravity">
+        <article class="game-card gravity" data-game="gravity-shift">
           <div class="cover">
             <img src="./assets/hub/gravity-shift.svg" alt="A neon gravity rover among crystals and mechanical hazards">
             <span class="cover-tag">01 / PHYSICS</span>
@@ -60,11 +61,17 @@
               <div><p class="genre">GRAVITY &amp; REACTION</p><h3>Gravity Shift</h3></div>
             </div>
             <p class="game-description">Four gravity-defying levels, plus an endless high-score challenge.</p>
-            <div class="tags"><span>ONE-TAP</span><span>LANDSCAPE</span><span>OFFLINE</span></div>
+            <div class="tags"><span>ONE-TAP</span><span>LANDSCAPE</span><span>4 LEVELS + ENDLESS</span></div>
             <a class="play" href="./games/gravity-shift/">Play Gravity Shift <span aria-hidden="true">&#8594;</span></a>
+            <div class="package-controls">
+              <p class="package-status" aria-live="polite">Checking offline storage...</p>
+              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
+              <button type="button" class="package-save" disabled>Save offline</button>
+              <button type="button" class="package-remove" hidden>Remove offline</button>
+            </div>
           </div>
         </article>
-        <article class="game-card orbital">
+        <article class="game-card orbital" data-game="orbital-shield">
           <div class="cover">
             <img src="./assets/hub/orbital-shield.svg" alt="A flaming meteor above a lunar defense station">
             <span class="cover-tag">02 / MOTION</span><span class="cover-badge">3 WAVES</span>
@@ -78,6 +85,12 @@
             <div class="tags"><span>GYROSCOPE</span><span>3D</span><span>SMARTPHONE</span></div>
             <a class="play" href="./games/orbital-shield/">Play Orbital Shield
               <span aria-hidden="true">&#8594;</span></a>
+            <div class="package-controls">
+              <p class="package-status" aria-live="polite">Checking offline storage...</p>
+              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
+              <button type="button" class="package-save" disabled>Save offline</button>
+              <button type="button" class="package-remove" hidden>Remove offline</button>
+            </div>
           </div>
         </article>
       </div>
@@ -88,5 +101,6 @@
     </footer>
   </main>
   <script type="module" src="./pwa/install.js"></script>
+  <script type="module" src="./pwa/game-cards.js"></script>
 </body>
 </html>

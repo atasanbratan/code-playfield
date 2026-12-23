@@ -1,10 +1,10 @@
 {
-  "games/orbital-shield/vendor/three.core.js": {
+  "shared/vendor/three-0.188.0/three.core.js": {
     "version": "three@0.188.0",
     "reason": "Unmodified MIT-licensed upstream browser distribution; excluded from authored-code formatting only.",
     "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
   },
-  "games/orbital-shield/vendor/three.module.js": {
+  "shared/vendor/three-0.188.0/three.module.js": {
     "version": "three@0.188.0",
     "reason": "Unmodified MIT-licensed upstream browser distribution; excluded from authored-code formatting only.",
     "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
