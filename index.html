@@ -6,6 +6,10 @@
   <meta name="description" content="Play real games and discover the code behind them.">
   <meta name="theme-color" content="#071218">
   <title>Code Playfield | Play the code</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/hub/install.css">
   <link rel="stylesheet" href="./assets/hub/layout.css">
   <link rel="stylesheet" href="./assets/hub/game-card.css">
 </head>
@@ -18,6 +22,14 @@
     <p class="lead">
       Explore the programming, algorithms and physics behind games by playing them yourself.
     </p>
+    <section id="install-panel" class="install-panel" aria-label="Install Code Playfield" hidden>
+      <div class="install-copy">
+        <strong>Take the game hub with you</strong>
+        <p id="offline-status" aria-live="polite">Preparing games for offline play...</p>
+      </div>
+      <button id="install-app" type="button" class="install-button">Install Code Playfield</button>
+      <p id="install-help" class="install-help" aria-live="polite" hidden></p>
+    </section>
     <section class="card" aria-label="Gravity Shift game">
       <div class="art" aria-hidden="true">
         <img src="./assets/hub/gravity-shift.svg" alt="">
@@ -50,5 +62,6 @@
       <a href="https://www.tiktok.com/@atasan568">Code Playfield on TikTok</a>.
     </p>
   </main>
+  <script type="module" src="./pwa/install.js"></script>
 </body>
 </html>

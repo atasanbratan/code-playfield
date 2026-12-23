@@ -76,3 +76,15 @@ The browser uses WebGL 3D when available, with a Canvas fallback.
 See [the game README](games/orbital-shield/README.md) for controls and design.
 The locally vendored Three.js browser distribution is MIT-licensed and
 checksum-verified; the project's authored source still follows the line limits.
+
+## Install Code Playfield
+
+Visit the [hub](https://atasanbratan.github.io/code-playfield/) on your phone and
+tap **Install Code Playfield**. In browsers that do not provide an install
+prompt, follow the displayed Add to Home Screen instructions. One installation
+contains both games. The offline service worker downloads a versioned static
+release after the first online visit. Later releases update on subsequent visits.
+
+Run `npm run precache` after adding or changing runtime assets, then
+`npm run check`. The generated inventory includes every game entry, code, style,
+icon and local library, and the checks reject a stale inventory.

@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname, join, sep } from "node:path";
 import { createVendorCheck } from "./vendor-check.js";
 
-const codeExtensions = new Set([".js", ".html", ".css", ".json", ".svg", ".yml", ".yaml"]);
+const codeExtensions = new Set([".js", ".html", ".css", ".json", ".svg", ".yml", ".yaml", ".webmanifest"]);
 const ignoredDirectories = new Set([".git", "node_modules"]);
 const defaultFileLines = 100;
 const maxLineWidth = 120;

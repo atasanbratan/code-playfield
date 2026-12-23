@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gravity Shift | Code Playfield</title>
   <link rel="stylesheet" href="./game.css">
+  <meta name="theme-color" content="#071218">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 </head>
 <body>
   <canvas id="game" width="1080" height="1920"
     aria-label="Gravity Shift. Press Space or tap to reverse gravity. R to restart."></canvas>
+  <a class="hub-link" href="../../" aria-label="Return to game hub">Games</a>
   <div id="help">SPACE / TAP: FLIP GRAVITY | R: RESTART | M: MUTE</div>
   <script type="module" src="./src/main.js"></script>
+  <script type="module" src="../../pwa/register.js"></script>
 </body>
 </html>

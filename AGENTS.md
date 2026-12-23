@@ -17,3 +17,6 @@
 - Keep any upstream browser library byte-for-byte in a dedicated vendor folder.
   Record its version, license and SHA-256 in tools/vendor-manifest.json.
   Only these exact files are exempt from authored-code formatting checks.
+
+- After modifying browser assets or adding a game, run npm run precache.
+  It generates a content-versioned offline inventory; npm run check rejects stale versions.

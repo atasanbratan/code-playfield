@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node tools/serve.js",
     "test": "node --test tests/*.test.js",
-    "check": "node tools/check-style.js && npm test"
+    "precache": "node tools/generate-precache.js",
+    "check": "node tools/generate-precache.js --check && node tools/check-style.js && npm test"
   }
 }

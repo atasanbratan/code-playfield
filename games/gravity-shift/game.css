@@ -37,3 +37,20 @@ canvas {
 body.capture #help {
   display: none;
 }
+
+.hub-link {
+  position: fixed;
+  top: max(9px, env(safe-area-inset-top));
+  right: 9px;
+  padding: 8px 11px;
+  border: 1px solid #42736e;
+  border-radius: 8px;
+  background: #0b202bbb;
+  color: #c2e8e6;
+  text-decoration: none;
+  font: 700 12px system-ui;
+}
+
+body.capture .hub-link {
+  display: none;
+}
