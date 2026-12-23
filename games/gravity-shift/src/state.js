@@ -1,8 +1,10 @@
-import { FLOOR, PLAYER_RADIUS, DOWN, STATUS } from "./config.js";
+import { FLOOR, PLAYER_RADIUS, DOWN, STATUS, RUN_SPEED } from "./config.js";
 
 export function initialGameState() {
   return {
     x: 0,
+    speed: RUN_SPEED,
+    speedStage: 0,
     y: FLOOR - PLAYER_RADIUS,
     velocityY: 0,
     gravity: DOWN,

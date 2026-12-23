@@ -1,5 +1,6 @@
 import { STEP_SECONDS, FLIP_COOLDOWN, STATUS, RESTART_RUN_UP } from "./config.js";
 import { LEVEL_ONE } from "./level/level-one.js";
+import { createEndlessLevel, updateEndlessCourse } from "./level/endless.js";
 import { initialGameState } from "./state.js";
 import { movePlayer } from "./physics/movement.js";
 import { checkObstacles, collectCrystals, checkExit } from "./physics/level-events.js";
@@ -15,7 +16,9 @@ export class Game {
   }
 
   reset() {
+    if (this.level.mode === "endless") this.level = createEndlessLevel(this.level.seed);
     Object.assign(this, initialGameState());
+    updateEndlessCourse(this);
   }
 
   loadLevel(level) {
@@ -32,6 +35,7 @@ export class Game {
       ...details,
     };
     this.events.push(event);
+    if (this.level.mode === "endless" && this.events.length > 500) this.events.shift();
     this.onEvent(event);
   }
 
@@ -74,6 +78,7 @@ export class Game {
 
     this.time += STEP_SECONDS;
     this.frame++;
+    updateEndlessCourse(this);
     movePlayer(this);
     checkObstacles(this);
     collectCrystals(this);

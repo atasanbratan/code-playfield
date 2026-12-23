@@ -19,7 +19,7 @@ const WORLD_TOP_IN_LANDSCAPE = 420;
 
 // The video capture stays pixel-compatible with the original 9:16 layout.
 export function createRenderer(canvas, capture = false) {
-  const width = capture ? WIDTH : LANDSCAPE_WIDTH;
+  let width = capture ? WIDTH : LANDSCAPE_WIDTH;
   const height = capture ? HEIGHT : LANDSCAPE_HEIGHT;
   canvas.width = width;
   canvas.height = height;
@@ -27,6 +27,15 @@ export function createRenderer(canvas, capture = false) {
   const draw = createDrawing(context);
 
   return function render(player, time = player.time) {
+    if (!capture) {
+      // A wider phone gets more horizontal camera space, not distorted art.
+      const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+      const nextWidth = Math.max(1, Math.round(height * aspect));
+      if (nextWidth !== width) {
+        width = nextWidth;
+        canvas.width = width;
+      }
+    }
     const frame = {
       player,
       time,

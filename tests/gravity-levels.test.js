@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { levels } from "../games/gravity-shift/src/level/levels.js";
+import { campaignLevels as levels } from "../games/gravity-shift/src/level/levels.js";
 import { obstacleAtTime, cutterArms } from "../games/gravity-shift/src/level/geometry.js";
 import { hitsCutter } from "../games/gravity-shift/src/physics/cutters.js";
 import { runLevelRoute } from "../games/gravity-shift/src/replay/level-routes.js";

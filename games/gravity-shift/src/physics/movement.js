@@ -5,7 +5,7 @@ import { landOnPlatforms } from "./platforms.js";
 // Integrate velocity first, then position (semi-implicit Euler).
 export function movePlayer(game) {
   const oldY = game.y;
-  game.x += RUN_SPEED * STEP_SECONDS;
+  game.x += game.speed * STEP_SECONDS;
   game.velocityY += game.gravity * GRAVITY * STEP_SECONDS;
   game.y += game.velocityY * STEP_SECONDS;
   landOnPlatforms(game, oldY);

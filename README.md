@@ -91,7 +91,7 @@ icon and local library, and the checks reject a stale inventory.
 
 ## Gravity Shift: campaign
 
-The live game is a native 16:9 landscape experience. On a smartphone, rotate
+The live game is a native full-width landscape experience. On a smartphone, rotate
 the phone sideways before selecting a level. Turning it upright pauses
 the simulation until landscape returns. The original vertical capture mode
 (`?capture=1`) is still available for Film Lab production.
@@ -107,3 +107,12 @@ All maps can be selected immediately; completed scores are stored locally.
 New mechanics generate distinct synthesized sound cues and motion-linked
 particles. Each map has a verified deterministic all-crystals solution
 in `src/replay/level-routes.js` and `tests/gravity-levels.test.js`.
+
+### Infinity Mode
+
+A fifth node introduces seeded, endless, random obstacle courses. It starts
+at the original 478 px/s, accelerates by 9 px/s each second and stops increasing
+at 820 px/s. The route generator checks every new obstacle against a
+conservative spacing and collision certificate. Retrying keeps the same seed;
+choosing the mode again generates a fresh course. Best crystal scores persist
+locally. See [the proof and test results](docs/INFINITY-PROOF.md).

@@ -1,7 +1,7 @@
-/* Live games use a native 1920x1080 playfield. Capture keeps 9:16. */
+/* Keep the world aspect correct at all landscape screen widths. Capture keeps 9:16. */
 body:not(.capture) canvas {
-  width: min(100vw, 177.778vh);
-  height: min(56.25vw, 100vh);
+  width: 100vw;
+  height: 100vh;
 }
 
 body:not(.capture) #help {
@@ -14,7 +14,11 @@ body:not(.capture) #help {
   z-index: 3;
   top: auto;
   bottom: 8px;
-  min-height: 34px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
   padding: 6px 11px;
   border: 1px solid #42736e;
   border-radius: 8px;
@@ -24,7 +28,10 @@ body:not(.capture) #help {
   font: 700 12px system-ui;
 }
 
-.hub-link { right: max(8px, env(safe-area-inset-right)); }
+.hub-link {
+  right: auto;
+  left: calc(max(8px, env(safe-area-inset-left)) + 66px);
+}
 .level-link { left: max(8px, env(safe-area-inset-left)); }
 
 body.capture .level-link {
@@ -80,4 +87,10 @@ body.capture .rotate-screen {
   .level-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .level-card { min-height: 78px; padding: 9px; }
   .map-panel a { margin-top: 9px; }
+}
+
+@media (orientation: landscape) and (min-width: 700px) {
+  .level-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .level-5 { grid-column: span 2; }
+  .level-card { min-height: 96px; }
 }

@@ -11,6 +11,8 @@ export function createDiagnostics(game, render, canvas) {
         state: game.status,
         score: game.score,
         level: game.level.id,
+        speed: game.speed,
+        seed: game.level.seed,
         totalCrystals: game.level.crystals.length,
         time: game.time,
         x: game.x,

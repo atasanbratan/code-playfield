@@ -1,21 +1,11 @@
 import { levels, levelById } from "../level/levels.js";
-
-const storageKey = "code-playfield-gravity-levels";
-
-function readProgress() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
-    return stored && typeof stored === "object" ? stored : {};
-  } catch {
-    return {};
-  }
-}
+import { createProgress } from "./progress.js";
 
 export function createLevelMap(game, audio) {
   const panel = document.getElementById("level-map");
   const cards = document.getElementById("level-cards");
   const openButton = document.getElementById("show-levels");
-  let progress = readProgress();
+  const progress = createProgress();
 
   function renderCards() {
     cards.replaceChildren();
@@ -28,7 +18,7 @@ export function createLevelMap(game, audio) {
 
       const marker = document.createElement("span");
       marker.className = "level-number";
-      marker.textContent = String(level.id).padStart(2, "0");
+      marker.textContent = level.mode === "endless" ? String.fromCharCode(8734) : String(level.id).padStart(2, "0");
       const info = document.createElement("span");
       info.className = "level-info";
       const title = document.createElement("strong");
@@ -37,9 +27,7 @@ export function createLevelMap(game, audio) {
       description.textContent = level.description;
       const score = document.createElement("span");
       score.className = "level-score";
-      score.textContent = progress[level.id] !== undefined
-        ? "Completed: " + progress[level.id] + "/" + level.crystals.length + " crystals"
-        : level.crystals.length + " crystals";
+      score.textContent = progress.label(level);
 
       info.append(title, description, score);
       button.append(marker, info);
@@ -54,26 +42,17 @@ export function createLevelMap(game, audio) {
   }
 
   function open() {
+    if (game.level.mode === "endless" && game.score > 0) progress.record(game);
     game.reset();
     renderCards();
     panel.hidden = false;
-  }
-
-  function complete() {
-    const id = game.level.id;
-    progress[id] = Math.max(progress[id] ?? 0, game.score);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(progress));
-    } catch {
-      // If local storage is blocked, keep progress for the current page session.
-    }
   }
 
   openButton.addEventListener("click", open);
 
   return {
     open,
-    complete,
+    complete() { progress.record(game); },
     get isOpen() { return !panel.hidden; },
   };
 }

@@ -20,6 +20,9 @@ export function bindInput(canvas, game, audio, levels, rotation) {
     if (event.code === "KeyM") audio.toggleMute();
     if (levels.isOpen || rotation.blocked) return;
     if (flipKeys.includes(event.code)) flip(event);
-    if (event.code === "KeyR") game.restart();
+    if (event.code === "KeyR") {
+      if (game.level.mode === "endless") levels.complete();
+      game.restart();
+    }
   });
 }

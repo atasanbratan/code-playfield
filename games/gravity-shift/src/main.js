@@ -13,7 +13,9 @@ const audio = createGameAudio(capture);
 let levelMap;
 const game = new Game(event => {
   audio.play(event);
-  if (event.type === "win") levelMap?.complete();
+  if (event.type === "win" || (game.level.mode === "endless" && event.type === "hit")) {
+    levelMap?.complete();
+  }
 });
 const render = createRenderer(canvas, capture);
 
