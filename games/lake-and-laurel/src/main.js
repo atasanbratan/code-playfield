@@ -3,7 +3,9 @@ import { openDaily } from "./model/daily.js";
 import { complete } from "./model/round.js";
 import { createAudio } from "./audio.js";
 import { homeView, gardenView, showDecorations } from "./ui/home.js";
-import { settingsView, levelsView, applySettings } from "./ui/settings.js";
+import { settingsView, applySettings } from "./ui/settings.js";
+import { levelsView } from "./ui/levels.js";
+import { setupFullscreen, refreshFullscreen } from "./ui/fullscreen.js";
 import { albumView } from "./ui/album.js";
 import { rewardView, dailyView } from "./ui/reward.js";
 import { createBoardController } from "./ui/board-controller.js";
@@ -24,6 +26,7 @@ function show(view, decorations = false) {
   board = null;
   app.classList.remove("game-layout");
   app.replaceChildren(view);
+  refreshFullscreen();
   showDecorations(state, decorations);
   window.scrollTo(0, 0);
 }
@@ -52,8 +55,9 @@ const actions = {
   home: () => show(homeView(state, actions), true),
   garden: () => show(gardenView(state, actions), true),
   album: (page = 0) => show(albumView(state, actions, typeof page === "number" ? page : 0)),
-  settings: () => show(settingsView(state, actions)),
-  levels: (mode = "classic") => show(levelsView(state, actions, typeof mode === "string" ? mode : "classic")),
+  settings: (page = 0) => show(settingsView(state, actions, typeof page === "number" ? page : 0)),
+  levels: (mode = "classic", page) => show(levelsView(state, actions,
+    typeof mode === "string" ? mode : "classic", page)),
   daily: () => show(dailyView(state, actions)),
   settingsChanged() { applySettings(state.settings); save(); },
   play(mode, level, replay = false) {
@@ -78,3 +82,4 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) board
 document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 document.addEventListener("keydown", () => audio.unlock(), { once: true });
 actions.home();
+setupFullscreen();

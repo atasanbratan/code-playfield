@@ -2,6 +2,7 @@ import { MODES, REWARDS } from "../model/catalog.js";
 import { nextLevel } from "../model/progress.js";
 import { complete } from "../model/round.js";
 import { el, button, title, divider } from "./dom.js";
+import { fullscreenButton } from "./fullscreen.js";
 
 export function showDecorations(state, visible) {
   for (const reward of REWARDS) {
@@ -30,7 +31,7 @@ export function homeView(state, actions) {
   const foot = el("div", "home-foot");
   const hub = el("a", "", "‹ All games");
   hub.href = "../../";
-  foot.append(hub, button("Levels", actions.levels, "link-button"));
+  foot.append(hub, button("Levels", actions.levels, "link-button"), fullscreenButton());
   menu.append(foot);
   screen.append(menu);
   return screen;
@@ -46,7 +47,7 @@ export function gardenView(state, actions) {
   const next = REWARDS.find(reward => !state.rewards.includes(reward.id));
   panel.append(el("h2", "", next ? "Next: " + next.title : "Your garden is blooming!"));
   panel.append(el("p", "", next ? "Complete level " + next.level + " in either mode."
-    : "All four garden treasures restored. Keep discovering new illustrations."));
+    : "All four garden treasures restored."));
   panel.append(el("p", "", "★ " + state.stars + " stars · " + state.discoveries.length + " illustrations"));
   panel.append(button("Play a puzzle", () => actions.play("classic"), "gold"));
   screen.append(panel);

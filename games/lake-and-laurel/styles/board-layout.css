@@ -1,6 +1,6 @@
-/* Fit all cards on one screen; the rest of the garden UI may scroll normally. */
+/* Fit all cards on one screen. */
 #app.game-layout {
-  display: flex; height: 100dvh; min-height: 100dvh; overflow-y: auto;
+  display: flex; height: 100dvh; min-height: 100dvh; overflow: hidden;
   padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
     max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
 }

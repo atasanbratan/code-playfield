@@ -34,7 +34,7 @@ export function rewardView(round, earned, state, actions, date) {
 }
 
 export function dailyView(state, actions) {
-  const screen = el("section", "settings-view");
+  const screen = el("section", "settings-view daily-view");
   screen.append(title("Daily Puzzle", button("Home", actions.home)));
   const panel = el("div", "cream settings-panel");
   const today = localDate();
@@ -43,8 +43,7 @@ export function dailyView(state, actions) {
   input.value = today;
   input.max = today;
   panel.append(el("h2", "", "A little joy every day"));
-  panel.append(el("p", "", "A new seeded four-pair puzzle each day. Revisit any missed date, "
-    + "with no timer or streak penalty."));
+  panel.append(el("p", "", "Four pairs. A new puzzle every day. Play any past date."));
   const label = el("label", "daily-label", "Choose a date");
   label.append(input);
   panel.append(label, button("Play daily puzzle", () => {

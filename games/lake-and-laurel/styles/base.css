@@ -60,6 +60,11 @@ h2 { font-size: 1.4rem; }
 .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .small-note { font-size: 1em; color: #39575a; }
 .sr-only { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+.fullscreen-notice {
+  position: fixed; z-index: 3; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); width: min(90%, 430px); background: var(--teal);
+  color: var(--ivory); border: 2px solid var(--brass); border-radius: 14px; padding: 12px; text-align: center;
+}
 @media (min-width: 780px) and (orientation: landscape) {
   #app { padding: max(25px, env(safe-area-inset-top)) 3.4vw max(24px, env(safe-area-inset-bottom)); }
   .view-header { padding: 10px 0 35px; }

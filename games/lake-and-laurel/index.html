@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./styles/board.css">
   <link rel="stylesheet" href="./styles/board-layout.css">
   <link rel="stylesheet" href="./styles/panels.css">
+  <link rel="stylesheet" href="./styles/screen-fit.css">
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -30,7 +31,9 @@
     <p>Your progress is saved.</p>
     <button id="resume" class="gold">Resume</button>
     <button id="visit-garden">Visit garden</button>
+    <button id="pause-fullscreen" class="fullscreen-toggle" hidden>Full screen</button>
   </dialog>
+  <div id="fullscreen-notice" class="fullscreen-notice" hidden></div>
   <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
   <script type="module" src="./src/main.js"></script>
   <script type="module" src="../../pwa/register.js"></script>

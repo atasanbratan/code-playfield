@@ -12,10 +12,11 @@ mode progress, no countdown or hint cost.
 - Hint reveals a pair for two seconds and never scores. A new tap can dismiss it or a mismatch.
 - Pause, visit your garden, then resume exactly where you left off.
 - Finish levels 1, 3, 4 and 5 to restore roses, bench, companion and fountain.
-- Collect all twenty illustrations in the three-page album.
+- Collect all twenty illustrations in the five-page album.
 - Daily Puzzle uses a deterministic date seed, with past puzzles available.
   Rewards are awarded once per mode/level or daily date.
-- The live puzzle grid fits the viewport, including a compact 4 × 4 layout for eight pairs.
+- All views fit the viewport. Settings, album and levels use pages; eight pairs use a 4 × 4 grid.
+- On supported browsers enter Full screen from home and leave it from pause to hide Android system bars.
 - Settings cover text and tile size, reduced motion, original synthesized
   music and sound, optional device speech, and difficulty for new boards.
 - The broader multi-destination, additional garden-upgrade, hidden-object
