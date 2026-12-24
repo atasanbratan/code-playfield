@@ -32,9 +32,9 @@
 @keyframes hint-light { to { opacity: .4; } }
 .gem {
   width: 100%; height: 100%; object-fit: contain; pointer-events: none;
-  transition: filter .16s ease-out;
+  transition: filter .065s ease-out, transform .065s ease-out;
 }
-.tile.selected .gem { filter: drop-shadow(0 0 6px #ffdb85); transform: scale(1.055); z-index: 1; }
+.tile.selected .gem { filter: drop-shadow(0 0 6px #ffdb85); transform: translateY(-3.5%) scale(1.08); z-index: 1; }
 .tile.cracked .gem { filter: brightness(.8) sepia(.18); }
 .tile.cracked::before {
   content: ""; position: absolute; inset: 22% 30%; background: #f7b966; clip-path:
@@ -58,3 +58,16 @@
 .shard-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none;
 }
+.tile.dragging { z-index: 2; }
+.tile.dragging .gem { transition: none; }
+.tile.turn-hidden > * { opacity: 0 !important; }
+.tile.turn-match::after { border: 1px solid #ffdf9cab; box-shadow: inset 0 0 7px #ffcc73a0; }
+.turn-layer { position: absolute; inset: 0; overflow: hidden; z-index: 2; pointer-events: none; }
+.motion-gem { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.motion-gem .gem { width: 100%; height: 100%; object-fit: contain; transition: none; }
+.motion-segment { position: absolute; width: 12.5%; overflow: hidden; pointer-events: none; }
+.portal-link {
+  position: absolute; height: 3px; transform-origin: left center; pointer-events: none;
+  background: #e2b6ff; box-shadow: 0 0 9px 2px #bb6fff; border-radius: 2px;
+}
+.tile:focus-visible::after { border: 1px solid #8ecddf; }

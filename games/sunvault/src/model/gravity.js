@@ -1,6 +1,11 @@
 import { allCells, fixed, isGem, random, randomGem } from "./board.js";
 import { matches, legalMoves } from "./matches.js";
 
+function drop(index, sourceIndex, segmentTop, segmentBottom, fresh, value) {
+  return { index, rows: (index - sourceIndex) / 8, fromIndex: fresh ? null : sourceIndex,
+    sourceIndex, fresh, segmentTop, segmentBottom, value };
+}
+
 export function refill(state) {
   const drops = [];
   for (let col = 0; col < 8; col++) {
@@ -13,13 +18,13 @@ export function refill(state) {
       for (let source = bottom; source >= top; source -= 8) {
         if (!isGem(state.board[source])) continue;
         state.board[target] = state.board[source];
-        if (source !== target) drops.push({ index: target, rows: (target - source) / 8 });
+        if (source !== target) drops.push(drop(target, source, top, bottom, false, state.board[target]));
         target -= 8;
       }
       let source = top - 8;
       while (target >= top) {
         state.board[target] = randomGem(state);
-        drops.push({ index: target, rows: (target - source) / 8 });
+        drops.push(drop(target, source, top, bottom, true, state.board[target]));
         source -= 8;
         target -= 8;
       }

@@ -1,99 +1,86 @@
 import { renderMatchFeedback } from "./match-message.js";
 import { el, screen } from "./dom.js";
-import { tileBoard, installSwipes } from "./tiles.js";
+import { tileBoard } from "./tiles.js";
+import { installSwipes } from "./swipes.js";
+import { selectionInput } from "./selection-input.js";
 import { hud } from "./hud.js";
 import { animator } from "./animation.js";
-import { canSwap, isGem, portalDestination, allCells } from "../model/board.js";
-import { legalMoves } from "../model/matches.js";
+import { turnFeedback } from "./turn-feedback.js";
+import { canSwap } from "../model/board.js";
 import { playMove } from "../model/game.js";
 import { activateEclipse } from "../model/magic.js";
 import { useGift } from "../model/progression.js";
-import { touchCue, cue } from "./audio.js";
+import { cue, stopAudio } from "./audio.js";
+
 export function mountPlay(profile, actions) {
-  const game = profile.active;
-  const settings = profile.settings;
-  let selected = -1;
+  const game = profile.active, settings = profile.settings;
   let resultTimer;
-  const view = tileBoard(select, attempt);
-  const controls = hud(game, { hint, pause, eclipse, gift }, profile);
-  const area = el("div", "board-space");
-  const frame = el("div", "board-frame");
-  frame.append(view.board);
-  area.append(frame);
+  const view = tileBoard(i => input.select(i), attempt);
+  const controls = hud(game, { hint: () => input.hint(), pause, eclipse, gift }, profile);
+  const area = el("div", "board-space"), frame = el("div", "board-frame");
+  frame.append(view.board); area.append(frame);
   screen("game", controls.side, area, controls.magic);
   view.paint(game.board, game.damage);
-  installSwipes(view, attempt, select);
   const animation = animator(view, settings);
-  function settle(result) {
-    view.paint(game.board, game.damage);
-    view.highlight(-1); controls.update();
-    if (!result) return;
-    renderMatchFeedback(controls, result);
+  const feedback = turnFeedback(view, controls, settings);
+  const input = selectionInput(game, view, controls, prepareInput, attempt, settings, feedback);
+  installSwipes(view, attempt, input.select, prepareInput, settings);
+
+  function prepareInput() {
+    if (actions.paused() || game.status !== "playing") return false;
+    // A new gesture interrupts only presentation. The saved final board is authoritative.
+    animation.finishTurn();
+    feedback.clearHint();
+    controls.update();
+    return true;
   }
   function finish() {
     clearTimeout(resultTimer);
-    animation.stop();
-    selected = -1;
-    settle();
+    animation.stop(); feedback.stop(); stopAudio(); input.reset();
+    view.paint(game.board, game.damage); controls.update();
     if (game.status !== "playing" && !actions.paused()) actions.result();
   }
   function pause() { if (game.status === "playing") actions.pause(finish); }
-  function select(index) {
-    if (actions.paused() || game.status !== "playing") return;
-    if (!isGem(game.board[index])) {
-      controls.message.textContent = game.board[index] === "P" ? "Twin portals link distant neighboring gems."
-        : "Match gems beside the obstacle to break it.";
-      return;
-    }
-    touchCue(settings);
-    if (selected >= 0 && canSwap(game.board, selected, index)) { attempt(selected, index); return; }
-    selected = selected === index ? -1 : index;
-    const offered = selected < 0 ? [] : allCells.filter(i => isGem(game.board[i])
-      && portalDestination(game.board, selected, i));
-    view.highlight(selected, offered);
-  }
   function attempt(a, b) {
-    if (actions.paused() || game.status !== "playing" || !canSwap(game.board, a, b)) return;
-    selected = -1;
-    view.highlight(-1);
+    if (!prepareInput() || !canSwap(game.board, a, b)) return;
+    input.reset();
     const result = playMove(game, a, b);
     if (!result) {
-      controls.message.textContent = "No match. Try another pair — no move spent.";
+      controls.message.textContent = "No match. Try another pair - no move spent.";
       animation.rejected(a, b);
       return;
     }
+    if (game.status === "won") game.presentationPending = true;
     actions.changed();
-    settle(result);
-    const effectTime = animation.play(result, a, b);
+    let announced = false;
+    const duration = animation.play(result, a, b, (snapshot, phase, wave) => {
+      controls.update(snapshot || game);
+      if (phase === "anticipation" && wave) feedback.footprint(result, wave);
+      if (phase === "impact" && wave) feedback.fly(result, wave);
+      if (!announced && (phase === "impact" || phase === "final")) {
+        renderMatchFeedback(controls, result); announced = true;
+      }
+    });
     if (game.status !== "playing") {
-      const wait = game.status === "won" ? animation.victory(game.board) : effectTime;
-      resultTimer = setTimeout(actions.result, wait);
+      resultTimer = setTimeout(() => {
+        animation.finishTurn(); controls.update();
+        const wait = game.status === "won" ? animation.victory(game.board) : 0;
+        resultTimer = setTimeout(actions.result, wait);
+      }, duration + (settings.motion && game.status === "won" ? 160 : 0));
     }
   }
-  function hint() {
-    if (actions.paused() || game.status !== "playing") return;
-    const pair = legalMoves(game.board)[0];
-    if (!pair) return;
-    selected = -1;
-    view.highlight(-1, [], pair);
-    controls.message.textContent = "The owl reveals two gems. Swap the highlighted pair.";
-  }
   function eclipse() {
-    if (actions.paused() || game.status !== "playing" || !activateEclipse(game)) return;
-    actions.changed();
-    controls.update();
+    if (!prepareInput() || !activateEclipse(game)) return;
+    actions.changed(); controls.update();
     controls.message.textContent = "Total Eclipse! Five free moves. Double rune charge.";
     cue(settings, "eclipse");
-    document.body.classList.add("eclipse-pop");
-    setTimeout(() => document.body.classList.remove("eclipse-pop"), 1100);
+    feedback.eclipse();
   }
   function gift() {
-    if (actions.paused() || !useGift(profile)) return;
-    selected = -1;
-    actions.changed();
-    settle();
+    if (!prepareInput() || !useGift(profile)) return;
+    input.reset(); actions.changed();
+    view.paint(game.board, game.damage); controls.update();
     controls.message.textContent = "The owl bestowed an enchanted gemstone.";
-    cue(settings, "portal");
   }
   if (game.status !== "playing") actions.result();
   return { finish };

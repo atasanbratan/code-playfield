@@ -59,28 +59,3 @@ export function tileBoard(select, gesture) {
   }
   return { board, tiles, paint, highlight };
 }
-
-export function installSwipes(view, swap, select) {
-  let start = null;
-  view.board.addEventListener("pointerdown", event => {
-    const tile = event.target.closest(".tile");
-    if (!tile || event.button !== 0) return;
-    start = { i: +tile.dataset.cell, x: event.clientX, y: event.clientY };
-    tile.setPointerCapture(event.pointerId);
-  });
-  view.board.addEventListener("pointerup", event => {
-    if (!start) return;
-    const dx = event.clientX - start.x, dy = event.clientY - start.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) > 17) {
-      const delta = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * 8;
-      const end = start.i + delta;
-      if (end >= 0 && end < 64 && (Math.abs(delta) === 8 || row(end) === row(start.i))) swap(start.i, end);
-    } else select(start.i);
-    start = null;
-  });
-  view.board.addEventListener("pointercancel", () => { start = null; });
-  view.board.addEventListener("click", event => {
-    // Pointer taps are handled above; keyboard/assistive click events still work.
-    if (event.detail > 0) { event.stopImmediatePropagation(); event.preventDefault(); }
-  }, true);
-}

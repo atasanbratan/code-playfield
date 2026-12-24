@@ -40,6 +40,7 @@ function damageBlocks(state, clear) {
 
 export function resolveWave(state, groups, extra, a, b, strong, depth) {
   const before = state.board.slice();
+  const beforeDamage = state.damage.slice();
   const create = creations(groups, a, b);
   const clear = new Set([...groups.flatMap(group => group.cells), ...extra]);
   expand(state, clear, create, strong);
@@ -57,11 +58,13 @@ export function resolveWave(state, groups, extra, a, b, strong, depth) {
   for (const [index, value] of create) {
     if (state.board[index] !== null && !isGem(state.board[index])) continue;
     state.board[index] = value;
-    made.push({ index, type: value.slice(1) });
+    made.push({ index, type: value.slice(1), value });
     const label = SPECIAL_NAMES[value[1]];
     if (!state.spells.includes(label)) state.spells.push(label);
   }
+  const beforeFall = state.board.slice();
   const drops = refill(state);
-  return { before, after: state.board.slice(), damage: state.damage.slice(),
+  return { before, beforeDamage, damageBefore: beforeDamage, beforeFall, after: state.board.slice(),
+    damage: state.damage.slice(), groups, targets: [...clear],
     cleared: [...cleared, ...broken], damaged, made, drops, depth };
 }

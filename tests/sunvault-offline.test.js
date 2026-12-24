@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 
 test("SUNVAULT offline package contains the complete compact game", async () => {
   const packageData = JSON.parse(await readFile("pwa/catalog/sunvault.txt", "utf8"));
-  assert.equal(packageData.files.length, 65);
+  assert.equal(packageData.files.length, 79);
   assert.ok(packageData.files.reduce((total, file) => total + file[2], 0) < 1_500_000);
   for (const [path, expected, length] of packageData.files) {
     const file = await readFile(path);
@@ -18,4 +18,6 @@ test("SUNVAULT offline package contains the complete compact game", async () => 
   assert.ok(packageData.files.some(([path]) => path.endsWith("/ui/shatter.js")));
   assert.ok(packageData.files.some(([path]) => path.endsWith("/model/levels-expansion.js")));
   assert.ok(packageData.files.some(([path]) => path.endsWith("/styles/progression.css")));
+  assert.ok(packageData.files.some(([path]) => path.endsWith("/audio/match.bin")));
+  assert.ok(packageData.files.some(([path]) => path.endsWith("/model/turn-trace.js")));
 });

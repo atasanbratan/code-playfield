@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 const output = "pwa/precache.js";
 const extensions = new Set([".html", ".css", ".js", ".svg", ".png", ".webmanifest",
-  ".webp", ".jpg", ".ogg", ".mp3", ".wav", ".woff2", ".glb", ".wasm"]);
+  ".webp", ".jpg", ".ogg", ".mp3", ".wav", ".woff2", ".glb", ".wasm", ".bin"]);
 const textExtensions = new Set([".html", ".css", ".js", ".svg", ".webmanifest"]);
 const hash = bytes => createHash("sha256").update(bytes).digest("hex").slice(0, 32);
 const dependencies = JSON.parse(await readFile("tools/game-dependencies.json", "utf8"));

@@ -1,0 +1,35 @@
+.rune-field {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;
+}
+.spell-target {
+  fill: currentColor; fill-opacity: .16; stroke: currentColor; stroke-width: .045;
+  stroke-dasharray: .15 .06;
+}
+.hint-link {
+  stroke: #96e7fc; stroke-width: .045; stroke-dasharray: .09 .08; stroke-linecap: round;
+}
+.rune-flight {
+  position: fixed; pointer-events: none; z-index: 6; width: 24px; height: 24px;
+  object-fit: contain;
+}
+.empowered-world .temple { filter: brightness(.76); transition: filter .5s ease; }
+#eclipse-flare::after {
+  content: ""; opacity: 0; position: absolute; top: 27%; left: 88%; width: min(28vw, 42vh);
+  aspect-ratio: 1; border: 2px solid #ffd788; border-radius: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 55px #f3a75380, inset 0 0 25px #9a6af550;
+}
+.empowered-world #eclipse-flare::after { opacity: .7; transition: opacity .76s ease; }
+.eclipse-pop #eclipse-flare::after { animation: corona-open 1.05s ease-out both; }
+@keyframes corona-open {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.84); }
+  35% { opacity: .9; }
+  to { opacity: .6; transform: translate(-50%, -50%) scale(1); }
+}
+.empowered-world .rune img { outline: 1px solid #a991d6; border-radius: 50%; }
+@media (orientation: portrait) {
+  #eclipse-flare::after { left: 68%; top: 18%; width: min(52vw, 25vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rune-flight { display: none; }
+  #eclipse-flare::after { animation: none; }
+}

@@ -1,6 +1,5 @@
 import { levels } from "../model/levels.js";
 import { guardianTrial } from "../model/trials.js";
-import { cue } from "./audio.js";
 import { modal, button, image, el } from "./dom.js";
 
 export function showResult(profile, actions, show, retry) {
@@ -18,7 +17,6 @@ export function showResult(profile, actions, show, retry) {
       button(final ? "Return to sanctuary" : "Next chamber",
         final ? actions.home : () => actions.start(game.level + 1), "gold"),
       button("Replay", retry), button("Home", actions.home));
-    cue(profile.settings, "eclipse");
   } else show("The light fades", "No moves left. Try a new route.", "result",
     button("Try again", retry, "gold"), button("Home", actions.home));
 }

@@ -66,30 +66,30 @@ export function hud(game, actions, profile) {
   }
   magic.append(runes, message, eclipse, tools);
 
-  function update() {
+  function update(display = game) {
     gift.disabled = !giftAvailable(profile);
-    gift.textContent = game.guardianUsed ? "Gift used" : "Owl gift";
-    const trial = trialState(game);
+    gift.textContent = display.guardianUsed ? "Gift used" : "Owl gift";
+    const trial = trialState(display);
     if (trial) {
       healthFill.style.width = ((1 - trial.fraction) * 100) + "%";
       health.setAttribute("aria-valuenow", String(Math.round((1 - trial.fraction) * 100)));
       healthLabel.textContent = trial.released ? "Guardian released" : trial.phases[trial.phase];
     }
-    score.number.textContent = game.score.toLocaleString("en-US");
-    goal.number.textContent = Math.min(game.progress, game.target) + "/" + game.target;
-    moves.number.textContent = game.empowered ? game.empowered + " ✦" : String(game.moves);
-    moves.box.classList.toggle("empowered", game.empowered > 0);
+    score.number.textContent = display.score.toLocaleString("en-US");
+    goal.number.textContent = Math.min(display.progress, display.target) + "/" + display.target;
+    moves.number.textContent = display.empowered ? display.empowered + " ✦" : String(display.moves);
+    moves.box.classList.toggle("empowered", display.empowered > 0);
     runeNodes.forEach((node, i) => {
-      node.classList.toggle("active", COLORS[i] === game.rune);
-      node.querySelector(".rune-dot").textContent = COLORS[i] === game.rune ? "✦".repeat(game.streak) : "";
+      node.classList.toggle("active", COLORS[i] === display.rune);
+      node.querySelector(".rune-dot").textContent = COLORS[i] === display.rune ? "✦".repeat(display.streak) : "";
     });
-    fill.style.width = (game.empowered ? game.empowered * 20 : game.energy) + "%";
-    label.textContent = game.empowered ? "Eclipse • " + game.empowered + " FREE MOVES"
-      : "Eclipse • " + game.energy + "%";
+    fill.style.width = (display.empowered ? display.empowered * 20 : display.energy) + "%";
+    label.textContent = display.empowered ? "Eclipse • " + display.empowered + " FREE MOVES"
+      : "Eclipse • " + display.energy + "%";
     eclipse.disabled = game.energy < 100 || game.empowered > 0 || game.status !== "playing";
     eclipse.classList.toggle("charged", !eclipse.disabled);
-    document.body.classList.toggle("empowered-world", game.empowered > 0);
+    document.body.classList.toggle("empowered-world", display.empowered > 0);
   }
   update();
-  return { side, magic, message, update, owl };
+  return { side, magic, message, update, owl, runeNodes, goal: goal.box };
 }

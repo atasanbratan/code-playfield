@@ -4,7 +4,7 @@ import { homeMenu, mapMenu } from "./ui/menus.js";
 import { bookMenu, settingsMenu } from "./ui/book-settings.js";
 import { sanctuaryMenu, museumMenu } from "./ui/progression.js";
 import { mountPlay } from "./ui/play.js";
-import { audioStart, audioSettings } from "./ui/audio.js";
+import { audioStart, audioSettings, stopAudio } from "./ui/audio.js";
 import { app, modal, button, el, notify } from "./ui/dom.js";
 
 const profile = load();
@@ -14,7 +14,7 @@ const persist = () => { if (!save(profile)) notify("Progress could not be saved.
 const actions = {
   changed() { tally(profile); persist(); audioSettings(profile.settings); },
   home() {
-    close();
+    close(); stopAudio();
     document.body.classList.remove("empowered-world");
     homeMenu(profile, actions);
   },
@@ -29,6 +29,7 @@ const actions = {
   },
   start(level) {
     if (!start(profile, level)) return;
+    stopAudio();
     persist();
     begin();
   },
@@ -47,7 +48,12 @@ const actions = {
     }));
     show("Paused", "Your chamber is saved.", "pause", ...nodes);
   },
-  result() { showResult(profile, actions, show, retry); }
+  result() {
+    if (profile.active?.presentationPending) {
+      profile.active.presentationPending = false; persist();
+    }
+    showResult(profile, actions, show, retry);
+  }
 };
 
 function show(heading, detail, type, ...nodes) {
@@ -69,7 +75,8 @@ modal.addEventListener("cancel", event => {
   if (dialogType === "pause") close();
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && app.classList.contains("game") && !modal.open) actions.pause(controller.finish);
+  if (event.key === "Escape" && profile.active?.status === "playing" && app.classList.contains("game") && !modal.open)
+    actions.pause(controller.finish);
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && app.classList.contains("game") && !modal.open) controller?.finish();
@@ -79,4 +86,4 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", persist);
 document.addEventListener("pointerdown", () => audioStart(profile.settings), { once: true });
 document.addEventListener("keydown", () => audioStart(profile.settings), { once: true });
-actions.home();
+if (profile.active?.presentationPending && profile.active.status === "won") begin(); else actions.home();

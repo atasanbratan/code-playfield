@@ -62,8 +62,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
     "manifest": "pwa/catalog/orbital-shield.txt"
   },
   "sunvault": {
-    "version": "2e2d931d90fe84433794ca1de0207264",
-    "bytes": 1355228,
+    "version": "16787c2ec3ef1e978efeb902ecc1eadd",
+    "bytes": 1467608,
     "manifest": "pwa/catalog/sunvault.txt"
   }
 }

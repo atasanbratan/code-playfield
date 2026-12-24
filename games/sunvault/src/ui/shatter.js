@@ -45,7 +45,9 @@ export function shatter(board) {
     if (!sprite?.naturalWidth) return;
     if (!textures.has(sprite)) textures.set(sprite, pieces.map(points => raster(sprite, points)));
     const start = performance.now() + delay;
-    if (particles.length > 380) particles.splice(0, particles.length - 380);
+    const low = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
+    const cap = victory ? 380 : low ? 32 : 92;
+    if (particles.length > cap) particles.splice(0, particles.length - cap);
     pieces.forEach((points, piece) => {
       const x = points.reduce((sum, p) => sum + p[0], 0) / points.length;
       const y = points.reduce((sum, p) => sum + p[1], 0) / points.length;

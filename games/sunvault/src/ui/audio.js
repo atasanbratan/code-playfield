@@ -1,83 +1,83 @@
-let voice;
-let ambient;
-let interval;
-const scale = [196, 246.94, 293.66, 329.63, 392, 293.66];
-let step = 0;
+import { CLIPS, HAPTIC_GAP, MATCH_GAP, hapticDuration } from "./audio-policy.js";
+import { createVoicePool } from "./audio-voices.js";
 
-function tone(hz, volume, duration, delay = 0, type = "sine", endHz = hz) {
-  if (!voice || voice.state !== "running") return;
-  const oscillator = voice.createOscillator();
-  const gain = voice.createGain();
-  oscillator.type = type;
-  const t = voice.currentTime + delay;
-  oscillator.frequency.setValueAtTime(hz, t);
-  oscillator.frequency.exponentialRampToValueAtTime(endHz, t + duration);
-  gain.gain.setValueAtTime(.0001, t);
-  gain.gain.exponentialRampToValueAtTime(volume, t + Math.min(.025, duration / 3));
-  gain.gain.exponentialRampToValueAtTime(.0001, t + duration);
-  oscillator.connect(gain).connect(ambient);
-  oscillator.start(t);
-  oscillator.stop(t + duration + .03);
+let context;
+let pool;
+let lastPulse = -Infinity;
+let lastMatch = -Infinity;
+let decoding;
+const buffers = new Map();
+const names = Object.keys(CLIPS);
+
+async function readClip(kind) {
+  const url = new URL("../../assets/audio/" + kind + ".bin", import.meta.url);
+  try {
+    const response = await fetch(url);
+    if (!response.ok || response.status === 204) return null;
+    const bytes = await response.arrayBuffer();
+    return bytes.byteLength ? bytes : null;
+  } catch { return null; }
+}
+
+// The .bin files hold the supplied compressed recordings; decode verified byte buffers on gesture.
+const recordings = typeof window === "undefined" ? new Map()
+  : new Map(names.map(kind => [kind, readClip(kind)]));
+
+function decode() {
+  if (decoding) return;
+  decoding = Promise.all(names.map(async kind => {
+    if (buffers.has(kind)) return;
+    const bytes = await recordings.get(kind) || await readClip(kind);
+    if (!bytes) return;
+    try { buffers.set(kind, await context.decodeAudioData(bytes.slice(0))); }
+    catch {}
+  })).finally(() => { decoding = null; });
 }
 
 export function audioStart(settings) {
-  const Context = window.AudioContext || window.webkitAudioContext;
-  if (!Context) return;
-  if (!voice) {
-    voice = new Context();
-    ambient = voice.createGain();
-    ambient.connect(voice.destination);
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  if (!context) {
+    try {
+      context = new Audio();
+      pool = createVoicePool(context);
+    } catch { return; }
   }
-  voice.resume().catch(() => {});
+  context.resume().catch(() => {});
+  decode();
   audioSettings(settings);
 }
 
+export function stopAudio() {
+  pool?.stop();
+  navigator.vibrate?.(0);
+  lastMatch = -Infinity;
+}
+
 export function audioSettings(settings) {
-  if (!voice) return;
-  clearInterval(interval);
-  const enabled = settings.sound && !document.hidden;
-  ambient.gain.setTargetAtTime(enabled ? 1 : 0, voice.currentTime, .08);
-  if (enabled) {
-    interval = setInterval(() => {
-      const note = scale[step++ % scale.length];
-      tone(note, .015, 2.8);
-      tone(note * 1.5, .007, 2.1, .12);
-    }, 3100);
-  }
+  if (!settings.sound || document.hidden) pool?.stop();
+  if (!settings.haptics || document.hidden) navigator.vibrate?.(0);
 }
 
-function match(depth) {
-  const pitch = Math.min(1.6, 1 + (depth - 1) * .08);
-  [523.25, 659.25, 783.99].forEach((hz, index) => {
-    tone(hz * pitch, .055, .22, index * .035);
-    tone(hz * pitch * 2, .012, .13, index * .035, "triangle");
-  });
+function pulse(settings, kind, spell) {
+  const duration = hapticDuration(kind, spell);
+  const time = performance.now();
+  if (!settings.haptics || document.hidden || !duration || time - lastPulse < HAPTIC_GAP) return;
+  lastPulse = time;
+  navigator.vibrate?.(duration);
 }
 
-function portal() {
-  tone(175, .07, .34, 0, "triangle", 680);
-  tone(1046, .025, .26, .08, "sine", 440);
-  tone(784, .03, .45, .22);
-}
-
-function eclipse() {
-  tone(65.41, .08, .85, 0, "triangle", 43.6);
-  [261.63, 329.63, 392, 523.25, 659.25].forEach((hz, index) => {
-    tone(hz, .035, .7, index * .08);
-    tone(hz * 2, .009, .4, index * .08, "triangle");
-  });
-}
-
-export function cue(settings, kind = "match", depth = 1) {
-  if (settings.sound && !document.hidden) {
-    if (kind === "portal") portal();
-    else if (kind === "eclipse") eclipse();
-    else match(depth);
-  }
-  if (settings.haptics) navigator.vibrate?.(kind === "eclipse" ? [22, 45, 36] : Math.min(22, 8 + depth * 2));
+export function cue(settings, kind = "match", depth = 1, options = {}) {
+  if (document.hidden || !(kind in CLIPS)) return;
+  const time = performance.now();
+  pulse(settings, kind, options.spell);
+  if (!settings.sound || !pool) return;
+  // Coalesce invisible instant-mode impacts; spaced visual waves play independently.
+  if (kind === "match" && time - lastMatch < MATCH_GAP) return;
+  if (pool.play(kind, buffers.get(kind), depth, options) && kind === "match") lastMatch = time;
 }
 
 export function touchCue(settings) {
-  if (settings.sound) tone(680, .012, .12);
-  if (settings.haptics) navigator.vibrate?.(6);
+  // No supplied selection recording. Use this gesture only to ensure audio is unlocked.
+  if (settings.sound && context?.state !== "running") audioStart(settings);
 }
