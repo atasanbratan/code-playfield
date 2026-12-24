@@ -42,8 +42,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
   },
   games: {
   "gravity-shift": {
-    "version": "66177e697d0eb81b533ccdda626e6d79",
-    "bytes": 81708,
+    "version": "0f38836b6ad852d0901228bc4e4f1cc3",
+    "bytes": 89273,
     "manifest": "pwa/catalog/gravity-shift.txt"
   },
   "lake-and-laurel": {

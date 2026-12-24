@@ -7,6 +7,17 @@ export function obstacleAtTime(obstacle, time) {
   return { ...obstacle, height: obstacle.height + extension };
 }
 
+export function platformY(platform, time) {
+  if (!platform.motion) return platform.y;
+  const { amplitude, speed, phase } = platform.motion;
+  return platform.y + amplitude * Math.sin(time * speed + phase);
+}
+
+export function crystalY(crystal, time) {
+  if (!crystal.lift) return crystal.y;
+  return platformY(crystal.lift, time) + crystal.offset;
+}
+
 // Three independently rotating tips are the cutter's actual collision geometry.
 export function cutterArms(cutter, time) {
   return Array.from({ length: cutter.arms }, (_, index) => {

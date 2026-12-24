@@ -1,21 +1,21 @@
-import { DOWN, PLAYER_RADIUS } from "../config.js";
+import { DOWN, PLAYER_RADIUS, STEP_SECONDS } from "../config.js";
+import { platformY } from "../level/geometry.js";
 
-// Platforms have solid horizontal faces. They do not block the auto-runner
-// sideways. Either face can catch the player when traveling toward it.
+// Either horizontal face catches a crossing. Compare to the old face too,
+// so a descending lift cannot leave a stationary passenger behind.
 export function landOnPlatforms(game, oldY) {
   let contact = null;
-
   for (const platform of game.level.platforms) {
     if (game.x + PLAYER_RADIUS < platform.x || game.x - PLAYER_RADIUS > platform.x + platform.width) continue;
     const down = game.gravity === DOWN;
-    const surfaceY = down ? platform.y - PLAYER_RADIUS : platform.y + platform.height + PLAYER_RADIUS;
+    const offset = down ? -PLAYER_RADIUS : platform.height + PLAYER_RADIUS;
+    const surface = platformY(platform, game.time) + offset;
+    const previous = platformY(platform, game.time - STEP_SECONDS) + offset;
+    const riding = game.platformContact === platform.id && Math.abs(oldY - previous) < 0.001;
+    const crossed = down ? oldY <= previous && game.y >= surface : oldY >= previous && game.y <= surface;
+    if (!riding && !crossed) continue;
 
-    const crossed = down
-      ? oldY <= surfaceY && game.y >= surfaceY
-      : oldY >= surfaceY && game.y <= surfaceY;
-    if (!crossed) continue;
-
-    game.y = surfaceY;
+    game.y = surface;
     game.velocityY = 0;
     contact = platform.id;
     if (game.platformContact !== contact) {
@@ -25,6 +25,5 @@ export function landOnPlatforms(game, oldY) {
     }
     break;
   }
-
   game.platformContact = contact;
 }

@@ -1,11 +1,31 @@
-// Distance-based difficulty keeps increasing even without increasing the speed cap.
-// Extra spacing never replaces the independently certified minimum safe gap.
+// Wait counts from the previous landing checkpoint to the first allowed
+// flip. A shuffled deck controls rhythm as well as which hazards appear.
 const stages = [
-  { distance: 0, name: "Warm-up", extraMin: 140, extraMax: 250 },
-  { distance: 7000, name: "Pulse", extraMin: 90, extraMax: 170 },
-  { distance: 18000, name: "Rush", extraMin: 45, extraMax: 105 },
-  { distance: 33000, name: "Overdrive", extraMin: 15, extraMax: 55 },
-  { distance: 52000, name: "Expert", extraMin: 0, extraMax: 25 },
+  {
+    distance: 0, name: "Warm-up", wait: [84, 126], height: [405, 470],
+    patterns: ["block", "needles", "block", "piston"],
+    hint: "Follow the crystals to the clear rail.",
+  },
+  {
+    distance: 7000, name: "Pulse", wait: [46, 80], height: [460, 520],
+    patterns: ["piston", "needles", "rotor", "block", "piston needles"],
+    hint: "Watch the pistons and blade tips.",
+  },
+  {
+    distance: 18000, name: "Rush", wait: [23, 48], height: [505, 565],
+    patterns: ["bounce", "piston rotor", "needles", "rotor", "block piston"],
+    hint: "Land on blue, then flip back.",
+  },
+  {
+    distance: 33000, name: "Overdrive", wait: [6, 28], height: [555, 615],
+    patterns: ["drop", "bounce", "rotor needles", "piston bounce", "needles piston", "rotor"],
+    hint: "Follow the arrows off each lift.",
+  },
+  {
+    distance: 52000, name: "Expert", wait: [0, 10], height: [605, 670],
+    patterns: ["kick", "rotor bounce", "drop", "needles piston rotor", "bounce piston", "piston needles", "kick kick"],
+    hint: "Read the next gap before you land.",
+  },
 ];
 
 export function difficultyAtDistance(distance) {
@@ -14,11 +34,21 @@ export function difficultyAtDistance(distance) {
   return { ...stages[index], stage: index + 1 };
 }
 
-export function extraGap(distance, between) {
-  const difficulty = difficultyAtDistance(distance);
-  return between(difficulty.extraMin, difficulty.extraMax);
-}
-
-export function oppositeSide(side) {
-  return side === "bottom" ? "top" : "bottom";
+export function patternDeck(between) {
+  let stage;
+  let previous;
+  let deck = [];
+  return difficulty => {
+    if (!deck.length || stage !== difficulty.stage) {
+      stage = difficulty.stage;
+      deck = [...difficulty.patterns];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = between(0, i);
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (deck[0] === previous) deck.reverse();
+    }
+    previous = deck.shift();
+    return previous;
+  };
 }

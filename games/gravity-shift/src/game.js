@@ -1,7 +1,8 @@
-import { STEP_SECONDS, FLIP_COOLDOWN, STATUS, RESTART_RUN_UP } from "./config.js";
+import { STEP_SECONDS, RUN_SPEED, STATUS, RESTART_RUN_UP } from "./config.js";
 import { LEVEL_ONE } from "./level/level-one.js";
 import { createEndlessLevel, updateEndlessCourse } from "./level/endless.js";
 import { initialGameState } from "./state.js";
+import { flipGravity } from "./physics/flip.js";
 import { movePlayer } from "./physics/movement.js";
 import { checkObstacles, collectCrystals, checkExit } from "./physics/level-events.js";
 import { checkSpecialPasses } from "./physics/special-events.js";
@@ -16,8 +17,11 @@ export class Game {
   }
 
   reset() {
-    if (this.level.mode === "endless") this.level = createEndlessLevel(this.level.seed);
     Object.assign(this, initialGameState());
+    if (this.level.mode === "endless") {
+      this.time = this.level.startTime;
+      this.level = createEndlessLevel(this.level.seed, this.time);
+    }
     updateEndlessCourse(this);
   }
 
@@ -51,6 +55,12 @@ export class Game {
   restart() {
     this.start();
     this.x = -RESTART_RUN_UP;
+    if (this.level.mode === "endless") {
+      // Count the retry approach backwards so the same seed has the same
+      // speed and moving geometry when we reach the original start line.
+      this.frame = -Math.ceil(RESTART_RUN_UP / (RUN_SPEED * STEP_SECONDS));
+      this.time = this.level.startTime + this.frame * STEP_SECONDS;
+    }
   }
 
   input() {
@@ -61,11 +71,7 @@ export class Game {
     if (this.status === STATUS.READY) {
       this.status = STATUS.RUNNING;
     }
-    if (this.time - this.lastFlip < FLIP_COOLDOWN) return;
-
-    this.gravity *= -1;
-    this.velocityY = 0;
-    this.lastFlip = this.time;
+    if (!flipGravity(this)) return;
     this.emit("flip", { gravity: this.gravity });
     this.burst(this.x, this.y, "#73fef0", 18);
   }
@@ -78,8 +84,10 @@ export class Game {
 
     this.time += STEP_SECONDS;
     this.frame++;
+    if (this.frame === 0) this.time = this.level.startTime;
     updateEndlessCourse(this);
     movePlayer(this);
+    if (this.frame === 0) this.x = 0;
     checkObstacles(this);
     collectCrystals(this);
     checkSpecialPasses(this);

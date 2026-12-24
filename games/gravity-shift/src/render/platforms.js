@@ -1,4 +1,4 @@
-import { WIDTH } from "../config.js";
+import { platformY } from "../level/geometry.js";
 
 export function drawPlatforms(context, draw, frame) {
   const { player, cameraX, time } = frame;
@@ -6,7 +6,8 @@ export function drawPlatforms(context, draw, frame) {
 
   for (const platform of player.level.platforms) {
     const x = platform.x - cameraX;
-    const { y, width, height } = platform;
+    const { width, height } = platform;
+    const y = platformY(platform, time);
     if (x + width < -100 || x > frame.width + 100) continue;
 
     const active = player.platformContact === platform.id;
@@ -33,7 +34,15 @@ export function drawPlatforms(context, draw, frame) {
     line(x + 7, y + height - 1, x + width - 7, y + height - 1, color, 3);
     context.globalAlpha = 1;
 
-    // Only the lights and thruster glow move; the collision surface is static.
+    if (platform.direction) {
+      const color = platform.direction > 0 ? "#ffba69" : "#6cf6ec";
+      rect(x + width - 80, y + 3, 74, height - 6, "#091824");
+      for (const inset of [26, 59]) {
+        draw.chevron(x + width - inset, y + height / 2, 15, platform.direction, color);
+      }
+    }
+
+    // Thrusters follow the same surface the player lands on.
     for (const side of [0.15, 0.85]) {
       const center = x + width * side;
       const extent = 20 + energy * 22;

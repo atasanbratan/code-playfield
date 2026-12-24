@@ -1,8 +1,8 @@
-import { STATUS } from "../config.js";
+import { STATUS, PLAYER_RADIUS } from "../config.js";
 import { hitsObstacle, touchesCrystal } from "./collision.js";
 import { hitsCutter } from "./cutters.js";
 import { hitsNeedle } from "./needles.js";
-import { obstacleAtTime } from "../level/geometry.js";
+import { obstacleAtTime, crystalY } from "../level/geometry.js";
 
 function crash(game, event, details) {
   game.status = STATUS.HIT;
@@ -13,6 +13,7 @@ function crash(game, event, details) {
 
 export function checkObstacles(game) {
   for (const obstacle of game.level.obstacles) {
+    if (game.x < obstacle.x - PLAYER_RADIUS || game.x > obstacle.x + obstacle.width + PLAYER_RADIUS) continue;
     if (!hitsObstacle(game, obstacleAtTime(obstacle, game.time))) continue;
     crash(game, "hit", { hazard: obstacle.id });
     return;
@@ -37,7 +38,7 @@ export function collectCrystals(game) {
     game.collected.add(crystal.id);
     game.score++;
     game.emit("gem", { id: crystal.id });
-    game.burst(crystal.x, crystal.y, "#ffe18a", 20);
+    game.burst(crystal.x, crystalY(crystal, game.time), "#ffe18a", 20);
   }
 }
 

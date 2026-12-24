@@ -14,13 +14,14 @@ export function checkSpecialPasses(game) {
   }
 
   for (const section of game.level.segments ?? []) {
-    if (!section.needles.length || game.x < section.end) continue;
+    const last = section.needles.at(-1);
+    if (!last || game.x < last.x + last.width) continue;
     const key = "needle-" + section.id;
     if (game.passed.has(key)) continue;
     game.passed.add(key);
     game.emit("needle_clear", { segment: section.id });
-    const y = section.side === "top" ? CEILING : FLOOR;
-    game.burst(section.end, y, "#e2a4fc", 20);
+    const y = last.side === "top" ? CEILING : FLOOR;
+    game.burst(last.x + last.width, y, "#e2a4fc", 20);
   }
 
   for (const cutter of game.level.cutters) {

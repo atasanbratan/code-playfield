@@ -40,7 +40,7 @@ function drawBottomBar(draw, { player, accent, direction, width, height }) {
   if (player.level.id === 2) hint = "Watch the pistons extend and retract.";
   if (player.level.id === 3) hint = "Land on either face of a floating shelf.";
   if (player.level.id === 4) hint = "Avoid the rotating cutters and their sweep.";
-  if (player.level.mode === "endless") hint = "Alternate rails. Watch for faster transitions.";
+  if (player.level.mode === "endless") hint = difficultyAtDistance(player.x).hint;
   text(hint, width / 2, height - 35, 26, 800, "#dceee9", "center");
   text("SPACE / TAP TO FLIP", width - 185, height - 35, 25, 900, accent, "right");
 }

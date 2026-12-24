@@ -8,7 +8,7 @@ export function drawObstacles(draw, { cameraX, player, width: viewportWidth }) {
   for (const original of player.level.obstacles) {
     const obstacle = obstacleAtTime(original, player.time);
     const x = obstacle.x - cameraX;
-    if (x < -220 || x > viewportWidth + 100) continue;
+    if (x + obstacle.width < -100 || x > viewportWidth + 100) continue;
 
     const y = obstacleBounds(obstacle).top;
     const { width, height } = obstacle;

@@ -5,7 +5,7 @@ import { speedAtTime, LOOKAHEAD, KEEP_BEHIND, SPEED_LIMIT } from "./endless-rule
 export const ENDLESS_CARD = {
   id: 5,
   name: "Infinity Mode",
-  description: "Alternating traps, tighter timing and five rising challenge tiers.",
+  description: "Five tiers of moving lifts, blade sweeps and rapid reversals.",
   mechanic: "PROCEDURAL / 5 DIFFICULTIES",
   accent: "#a0f4bb",
   palette: ["#11332c", "#1b423a", "#12232a"],
@@ -20,10 +20,11 @@ function newSeed() {
   return Math.floor(Math.random() * 4294967296);
 }
 
-export function createEndlessLevel(seed = newSeed()) {
+export function createEndlessLevel(seed = newSeed(), startTime = 0) {
   return {
     ...ENDLESS_CARD,
     seed: seed >>> 0,
+    startTime,
     segments: [],
     obstacles: [],
     needles: [],
@@ -32,7 +33,7 @@ export function createEndlessLevel(seed = newSeed()) {
     platforms: [],
     cutters: [],
     exitX: Infinity,
-    generator: createEndlessGenerator(seed),
+    generator: createEndlessGenerator(seed, startTime),
   };
 }
 
@@ -61,7 +62,7 @@ export function updateEndlessCourse(game) {
   while (!level.segments.length || level.segments.at(-1).end < horizon) {
     const entry = level.generator.next();
     level.segments.push(entry.segment);
-    level.crystals.push(entry.crystal);
+    level.crystals.push(...entry.crystals);
     level.certificates.push(entry.certificate);
     for (const list of shapeLists) level[list].push(...entry.segment[list]);
   }
@@ -69,10 +70,11 @@ export function updateEndlessCourse(game) {
   const cutoff = game.x - KEEP_BEHIND;
   while (level.segments.length && level.segments[0].end < cutoff) {
     const retired = level.segments.shift();
-    level.crystals.shift();
+    for (const crystal of level.crystals.splice(0, retired.gates.length)) game.collected.delete(crystal.id);
     level.certificates.shift();
     for (const list of shapeLists) level[list] = level[list].filter(shape => shape.segmentId !== retired.id);
-    game.collected.delete(retired.id);
-    for (const kind of ["piston", "cutter", "needle"]) game.passed.delete(kind + "-" + retired.id);
+    game.passed.delete("needle-" + retired.id);
+    for (const shape of retired.obstacles) game.passed.delete("piston-" + shape.id);
+    for (const shape of retired.cutters) game.passed.delete("cutter-" + shape.id);
   }
 }

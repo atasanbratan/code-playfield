@@ -1,3 +1,4 @@
+import { crystalY } from "../level/geometry.js";
 import { CEILING, FLOOR, PLAYER_RADIUS, CRYSTAL_RADIUS, clamp } from "../config.js";
 
 export function obstacleBounds(obstacle) {
@@ -13,8 +14,6 @@ export function obstacleBounds(obstacle) {
 // Clamp the player's center to the rectangle to find its nearest point.
 // If that point lies inside the circle, the player hits the obstacle.
 export function hitsObstacle(player, obstacle) {
-  if (Math.abs(obstacle.x - player.x) > 600) return false;
-
   const bounds = obstacleBounds(obstacle);
   const nearestX = clamp(player.x, bounds.left, bounds.right);
   const nearestY = clamp(player.y, bounds.top, bounds.bottom);
@@ -23,6 +22,6 @@ export function hitsObstacle(player, obstacle) {
 }
 
 export function touchesCrystal(player, crystal) {
-  const distanceSquared = (player.x - crystal.x) ** 2 + (player.y - crystal.y) ** 2;
+  const distanceSquared = (player.x - crystal.x) ** 2 + (player.y - crystalY(crystal, player.time)) ** 2;
   return distanceSquared < (PLAYER_RADIUS + CRYSTAL_RADIUS) ** 2;
 }

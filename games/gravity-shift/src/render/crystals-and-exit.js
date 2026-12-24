@@ -1,4 +1,5 @@
-import { WIDTH, CEILING, FLOOR, EXIT_X } from "../config.js";
+import { CEILING, FLOOR } from "../config.js";
+import { crystalY } from "../level/geometry.js";
 
 
 export function drawCrystals(draw, { cameraX, player, time, width: viewportWidth }) {
@@ -11,7 +12,7 @@ export function drawCrystals(draw, { cameraX, player, time, width: viewportWidth
     if (x < -80 || x > viewportWidth + 80) continue;
 
     // Bobbing is visual only: the pickup collision uses crystal.y.
-    const y = crystal.y + Math.sin(time * 7 + crystal.id) * 6;
+    const y = crystalY(crystal, time) + (crystal.lift ? 0 : Math.sin(time * 7 + crystal.id) * 6);
     const width = 25 + Math.cos(time * 4 + crystal.id) * 10;
     glow(x, y, 103, "#ffc76f", 0.45);
     polygon([[x, y - 40], [x + width, y], [x, y + 40], [x - width, y]],
