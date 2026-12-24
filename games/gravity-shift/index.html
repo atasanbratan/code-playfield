@@ -4,14 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gravity Shift | Code Playfield</title>
-  <link rel="stylesheet" href="./game.css">
-  <link rel="stylesheet" href="./level-map.css">
-  <link rel="stylesheet" href="./landscape.css">
+  <link rel="stylesheet" media="print" data-game-style href="./game.css">
+  <link rel="stylesheet" media="print" data-game-style href="./level-map.css">
+  <link rel="stylesheet" media="print" data-game-style href="./landscape.css">
   <meta name="theme-color" content="#071218">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../pwa/game-loading.css">
 </head>
-<body>
+<body data-game-launch aria-busy="true">
+  <section id="game-loading" data-game="gravity-shift" style="--load-accent:#65e1c0" aria-label="Game loading">
+    <div class="cp-load-panel">
+      <img class="cp-load-logo" src="../../assets/games/gravity-shift-logo.svg" alt="">
+      <p class="cp-load-brand">Code Playfield</p>
+      <h1>Gravity Shift</h1>
+      <p role="status" aria-live="polite">Preparing game assets...</p>
+      <progress max="1" aria-label="Game asset progress"></progress>
+      <div class="cp-load-actions">
+        <a class="cp-load-retry" href="">Retry</a>
+        <button class="cp-load-online" type="button" hidden>Play online</button>
+        <a href="../../" aria-label="Return to Code Playfield">Games</a>
+      </div>
+      <noscript><p>JavaScript is required to play. Enable it and reload.</p></noscript>
+    </div>
+  </section>
   <canvas id="game" width="1080" height="1920"
     aria-label="Gravity Shift. Press Space or tap to reverse gravity. R to restart."></canvas>
   <button id="show-levels" class="level-link" type="button">Levels</button>
@@ -31,7 +47,6 @@
   </section>
   <a class="hub-link" href="../../" aria-label="Return to game hub">Games</a>
   <div id="help">SPACE / TAP: FLIP GRAVITY | R: RESTART | M: MUTE</div>
-  <script type="module" src="./src/main.js"></script>
-  <script type="module" src="../../pwa/register.js"></script>
+  <script type="module" src="../../pwa/game-loading.js"></script>
 </body>
 </html>

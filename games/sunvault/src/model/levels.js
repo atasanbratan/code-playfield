@@ -1,3 +1,5 @@
+import { sanctuaryExpansion } from "./levels-expansion.js";
+
 // Ten original hand-authored chamber layouts.
 export const levels = [
   { id: 1, name: "First Light", budget: 14,
@@ -40,4 +42,5 @@ export const levels = [
     goal: "C", count: 5, example: [2, 3],
     rows: ["WWFWLWSW", "SPFSLMLM", "MWWCVSWS", "WMCFCWFF",
       "LSSCSSLF", "SFMVCWWL", "WWSSLSSF", "LWMSFSMP"] },
+  ...sanctuaryExpansion,
 ];

@@ -1,8 +1,11 @@
+import { showResult } from "./ui/results.js";
 import { load, save, start, tally } from "./model/progress.js";
-import { homeMenu, mapMenu, bookMenu, settingsMenu } from "./ui/menus.js";
+import { homeMenu, mapMenu } from "./ui/menus.js";
+import { bookMenu, settingsMenu } from "./ui/book-settings.js";
+import { sanctuaryMenu, museumMenu } from "./ui/progression.js";
 import { mountPlay } from "./ui/play.js";
-import { audioStart, audioSettings, cue } from "./ui/audio.js";
-import { app, modal, button, el, notify, image } from "./ui/dom.js";
+import { audioStart, audioSettings } from "./ui/audio.js";
+import { app, modal, button, el, notify } from "./ui/dom.js";
 
 const profile = load();
 let controller;
@@ -15,7 +18,9 @@ const actions = {
     document.body.classList.remove("empowered-world");
     homeMenu(profile, actions);
   },
-  levels: () => mapMenu(profile, actions),
+  levels: page => mapMenu(profile, actions, page),
+  sanctuary: page => sanctuaryMenu(profile, page, actions),
+  museum: page => museumMenu(profile, page, actions),
   book: page => bookMenu(profile, page, actions),
   settings: () => settingsMenu(profile, actions),
   continue() {
@@ -42,22 +47,7 @@ const actions = {
     }));
     show("Paused", "Your chamber is saved.", "pause", ...nodes);
   },
-  result() {
-    if (modal.open) return;
-    const game = profile.active;
-    const won = game.status === "won";
-    if (won) {
-      const final = game.level === 10;
-      show(final ? "The Owl's Oath" : "Chamber restored", game.score.toLocaleString() + " points",
-        "result", image("icons/" + (final ? "chest" : "star"), "", "reward-icon"),
-        el("p", "story", final ? "All ten chambers restored. The first fountain flows." : "An ancient seal awakens."),
-        button(final ? "Return to sanctuary" : "Next chamber",
-          final ? actions.home : () => actions.start(game.level + 1), "gold"),
-        button("Replay", retry), button("Home", actions.home));
-      cue(profile.settings, "eclipse");
-    } else show("The light fades", "No moves left. Try a new route.", "result",
-      button("Try again", retry, "gold"), button("Home", actions.home));
-  }
+  result() { showResult(profile, actions, show, retry); }
 };
 
 function show(heading, detail, type, ...nodes) {

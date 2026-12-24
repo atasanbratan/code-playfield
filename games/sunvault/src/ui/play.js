@@ -1,3 +1,4 @@
+import { renderMatchFeedback } from "./match-message.js";
 import { el, screen } from "./dom.js";
 import { tileBoard, installSwipes } from "./tiles.js";
 import { hud } from "./hud.js";
@@ -6,6 +7,7 @@ import { canSwap, isGem, portalDestination, allCells } from "../model/board.js";
 import { legalMoves } from "../model/matches.js";
 import { playMove } from "../model/game.js";
 import { activateEclipse } from "../model/magic.js";
+import { useGift } from "../model/progression.js";
 import { touchCue, cue } from "./audio.js";
 export function mountPlay(profile, actions) {
   const game = profile.active;
@@ -13,7 +15,7 @@ export function mountPlay(profile, actions) {
   let selected = -1;
   let resultTimer;
   const view = tileBoard(select, attempt);
-  const controls = hud(game, { hint, pause, eclipse });
+  const controls = hud(game, { hint, pause, eclipse, gift }, profile);
   const area = el("div", "board-space");
   const frame = el("div", "board-frame");
   frame.append(view.board);
@@ -26,17 +28,7 @@ export function mountPlay(profile, actions) {
     view.paint(game.board, game.damage);
     view.highlight(-1); controls.update();
     if (!result) return;
-    const words = [];
-    if (result.magic) words.push(result.magic);
-    if (result.fusion) words.push("Spell fusion!");
-    if (result.waves.length > 1) words.push(result.waves.length + "x cascade");
-    if (result.last) words.push("Eclipse finale!");
-    if (result.shuffled) words.push("Free reshuffle");
-    controls.message.textContent = words.join(" / ") || "Well done. Match the same rune again!";
-    if (result.magic || result.fusion) {
-      controls.owl.classList.remove("react");
-      requestAnimationFrame(() => controls.owl.classList.add("react"));
-    }
+    renderMatchFeedback(controls, result);
   }
   function finish() {
     clearTimeout(resultTimer);
@@ -94,6 +86,14 @@ export function mountPlay(profile, actions) {
     cue(settings, "eclipse");
     document.body.classList.add("eclipse-pop");
     setTimeout(() => document.body.classList.remove("eclipse-pop"), 1100);
+  }
+  function gift() {
+    if (actions.paused() || !useGift(profile)) return;
+    selected = -1;
+    actions.changed();
+    settle();
+    controls.message.textContent = "The owl bestowed an enchanted gemstone.";
+    cue(settings, "portal");
   }
   if (game.status !== "playing") actions.result();
   return { finish };

@@ -19,6 +19,29 @@ async function packageStatus(id) {
   };
 }
 
+async function downloadAssets(files, objects, legacy, progress) {
+  const total = files.reduce((n, file) => n + file[2], 0);
+  const pending = new Map();
+  let cursor = 0, done = 0, failure;
+  async function worker() {
+    while (!failure && cursor < files.length) {
+      const file = files[cursor++];
+      const key = objectKey(file);
+      try {
+        if (!pending.has(key)) pending.set(key, (async () => {
+          if (!await objects.match(key)) await objects.put(key, await loadFile(file, legacy));
+        })());
+        await pending.get(key);
+        done += file[2];
+        progress?.({ done, total });
+      } catch (error) { failure ??= error; }
+    }
+  }
+  // Four simultaneous verified requests keep mobile connections busy without overwhelming them.
+  await Promise.all(Array.from({ length: Math.min(files.length, 4) }, worker));
+  if (failure) throw failure;
+}
+
 async function savePackage(id, progress, legacy, automatic = false) {
   const old = await readPackage(id);
   const version = inventory.games[id].version;
@@ -26,15 +49,8 @@ async function savePackage(id, progress, legacy, automatic = false) {
   const target = await getTarget(id);
 
   const objects = await caches.open(blobCacheName);
-  const total = target.files.reduce((n, file) => n + file[2], 0);
-  let done = 0;
   try {
-    for (const file of target.files) {
-      const key = objectKey(file);
-      if (!await objects.match(key)) await objects.put(key, await loadFile(file, legacy));
-      done += file[2];
-      progress?.({ done, total });
-    }
+    await downloadAssets(target.files, objects, legacy, progress);
     if (!await complete(target)) throw new Error("Incomplete offline game");
     // Publish the new manifest only after all required assets exist.
     await writePackage(id, target);

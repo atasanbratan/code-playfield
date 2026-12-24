@@ -6,7 +6,7 @@ import { legalMoves, matches } from "./matches.js";
 export const KEY = "code-playfield-sunvault-v1";
 export const defaults = { sound: true, motion: true, haptics: true, fast: false };
 export function fresh() {
-  return { unlocked: 1, wins: {}, spells: [], settings: { ...defaults }, active: null };
+  return { unlocked: 1, wins: {}, spells: [], styles: {}, settings: { ...defaults }, active: null };
 }
 
 function validGame(game) {
@@ -35,6 +35,9 @@ export function load(storage) {
       if (typeof raw.settings?.[key] === "boolean") profile.settings[key] = raw.settings[key];
     }
     profile.spells = Array.isArray(raw.spells) ? raw.spells.filter(x => typeof x === "string") : [];
+    for (const [id, style] of Object.entries(raw.styles ?? {})) {
+      if (style === "gold" || style === "azure") profile.styles[id] = style;
+    }
     if (validGame(raw.active)) profile.active = raw.active;
     return profile;
   } catch { return fresh(); }
@@ -58,6 +61,7 @@ export function tally(profile) {
     if (!profile.spells.includes(spell)) profile.spells.push(spell);
   }
   if (game.status === "won") {
+    game.firstClear ??= !profile.wins[game.level];
     profile.wins[game.level] = Math.max(profile.wins[game.level] ?? 0, game.score);
     profile.unlocked = Math.max(profile.unlocked, Math.min(levels.length, game.level + 1));
   }

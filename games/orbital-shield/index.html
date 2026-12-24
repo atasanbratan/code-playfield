@@ -5,13 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <title>Orbital Shield | Code Playfield</title>
-  <link rel="stylesheet" href="./screen.css">
-  <link rel="stylesheet" href="./rotation-and-settings.css">
+  <link rel="stylesheet" media="print" data-game-style href="./screen.css">
+  <link rel="stylesheet" media="print" data-game-style href="./rotation-and-settings.css">
   <meta name="theme-color" content="#071218">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../pwa/game-loading.css">
 </head>
-<body>
+<body data-game-launch aria-busy="true">
+  <section id="game-loading" data-game="orbital-shield" style="--load-accent:#64c8fa" aria-label="Game loading">
+    <div class="cp-load-panel">
+      <img class="cp-load-logo" src="../../assets/games/orbital-shield-logo.svg" alt="">
+      <p class="cp-load-brand">Code Playfield</p>
+      <h1>Orbital Shield</h1>
+      <p role="status" aria-live="polite">Preparing game assets...</p>
+      <progress max="1" aria-label="Game asset progress"></progress>
+      <div class="cp-load-actions">
+        <a class="cp-load-retry" href="">Retry</a>
+        <button class="cp-load-online" type="button" hidden>Play online</button>
+        <a href="../../" aria-label="Return to Code Playfield">Games</a>
+      </div>
+      <noscript><p>JavaScript is required to play. Enable it and reload.</p></noscript>
+    </div>
+  </section>
   <canvas id="world" aria-hidden="true"></canvas>
   <canvas id="view" aria-label="First-person view from a lunar defense station"></canvas>
   <section id="overlay" class="overlay">
@@ -36,7 +52,6 @@
       <a href="../../">Return to Code Playfield</a>
     </div>
   </section>
-  <script type="module" src="./src/main.js"></script>
-  <script type="module" src="../../pwa/register.js"></script>
+  <script type="module" src="../../pwa/game-loading.js"></script>
 </body>
 </html>

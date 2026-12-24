@@ -8,14 +8,30 @@
   <title>Lake &amp; Laurel | Match. Relax. Bloom.</title>
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/games/lake-and-laurel-logo.svg">
-  <link rel="stylesheet" href="./styles/base.css">
-  <link rel="stylesheet" href="./styles/garden.css">
-  <link rel="stylesheet" href="./styles/board.css">
-  <link rel="stylesheet" href="./styles/board-layout.css">
-  <link rel="stylesheet" href="./styles/panels.css">
-  <link rel="stylesheet" href="./styles/screen-fit.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/base.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/garden.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/board.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/board-layout.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/panels.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/screen-fit.css">
+  <link rel="stylesheet" href="../../pwa/game-loading.css">
 </head>
-<body>
+<body data-game-launch aria-busy="true">
+  <section id="game-loading" data-game="lake-and-laurel" style="--load-accent:#8bd0af" aria-label="Game loading">
+    <div class="cp-load-panel">
+      <img class="cp-load-logo" src="../../assets/games/lake-and-laurel-logo.svg" alt="">
+      <p class="cp-load-brand">Code Playfield</p>
+      <h1>Lake &amp; Laurel</h1>
+      <p role="status" aria-live="polite">Preparing game assets...</p>
+      <progress max="1" aria-label="Game asset progress"></progress>
+      <div class="cp-load-actions">
+        <a class="cp-load-retry" href="">Retry</a>
+        <button class="cp-load-online" type="button" hidden>Play online</button>
+        <a href="../../" aria-label="Return to Code Playfield">Games</a>
+      </div>
+      <noscript><p>JavaScript is required to play. Enable it and reload.</p></noscript>
+    </div>
+  </section>
   <div class="scene" aria-hidden="true">
     <div class="scene-world">
       <div class="sunlight"></div>
@@ -35,7 +51,6 @@
   </dialog>
   <div id="fullscreen-notice" class="fullscreen-notice" hidden></div>
   <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/main.js"></script>
-  <script type="module" src="../../pwa/register.js"></script>
+  <script type="module" src="../../pwa/game-loading.js"></script>
 </body>
 </html>

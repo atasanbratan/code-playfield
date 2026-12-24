@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <defs>
+    <radialGradient id="a"><stop stop-color="#18566c"/><stop offset="1" stop-color="#07111f"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f3d289"/><stop offset=".45" stop-color="#758b83"/><stop offset="1" stop-color="#174b60"/>
+    </linearGradient>
+    <filter id="g"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <circle cx="160" cy="160" r="145" fill="url(#a)" stroke="#ac8b57" stroke-width="2"/>
+  <circle cx="160" cy="160" r="131" fill="none" stroke="#77959a" stroke-width="2" stroke-dasharray="2 9"/>
+  <path d="M219 219C83 298 45 185 111 150S240 171 249 108S149 20 99 80"
+    fill="none" stroke="#071319" stroke-width="41" stroke-linecap="round"/>
+  <path d="M219 219C83 298 45 185 111 150S240 171 249 108S149 20 99 80"
+    fill="none" stroke="url(#b)" stroke-width="33" stroke-linecap="round"/>
+  <path d="M219 219C83 298 45 185 111 150S240 171 249 108S149 20 99 80"
+    fill="none" stroke="#e5c984" stroke-width="1.8" stroke-dasharray="6 10"/>
+  <path d="M99 50L72 68 67 94 94 113 129 98 135 74 119 56Z" fill="#385c6d"
+    stroke="#f2d48a" stroke-width="3"/>
+  <path d="M72 68L99 84 135 74M99 84L94 113M99 50L99 84" fill="none" stroke="#b9af80" stroke-width="2"/>
+  <path d="M83 80L94 84 83 92ZM108 83L124 77 119 91Z" fill="#94fbff" filter="url(#g)"/>
+  <path d="M83 80L94 84 83 92ZM108 83L124 77 119 91Z" fill="#acfaff"/>
+  <path d="M94 108L92 126 96 121 101 127 100 108" fill="#d4a56b"/>
+  <circle cx="160" cy="160" r="11" fill="#d0f7ed" opacity=".8"/>
+  <path d="M160 139L180 160 160 181 140 160Z" fill="none" stroke="#e5bd72" stroke-width="2"/>
+</svg>

@@ -8,12 +8,28 @@
   <title>Moonlit Glass | Restore the light</title>
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/games/moonlit-glass-logo.svg">
-  <link rel="stylesheet" href="./styles/base.css">
-  <link rel="stylesheet" href="./styles/layout.css">
-  <link rel="stylesheet" href="./styles/painting.css">
-  <link rel="stylesheet" href="./styles/panels.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/base.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/layout.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/painting.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/panels.css">
+  <link rel="stylesheet" href="../../pwa/game-loading.css">
 </head>
-<body>
+<body data-game-launch aria-busy="true">
+  <section id="game-loading" data-game="moonlit-glass" style="--load-accent:#c4a5fd" aria-label="Game loading">
+    <div class="cp-load-panel">
+      <img class="cp-load-logo" src="../../assets/games/moonlit-glass-logo.svg" alt="">
+      <p class="cp-load-brand">Code Playfield</p>
+      <h1>Moonlit Glass</h1>
+      <p role="status" aria-live="polite">Preparing game assets...</p>
+      <progress max="1" aria-label="Game asset progress"></progress>
+      <div class="cp-load-actions">
+        <a class="cp-load-retry" href="">Retry</a>
+        <button class="cp-load-online" type="button" hidden>Play online</button>
+        <a href="../../" aria-label="Return to Code Playfield">Games</a>
+      </div>
+      <noscript><p>JavaScript is required to play. Enable it and reload.</p></noscript>
+    </div>
+  </section>
   <main id="app" aria-label="Moonlit Glass"></main>
   <dialog id="pause" aria-labelledby="pause-title">
     <h2 id="pause-title">Paused</h2>
@@ -23,7 +39,6 @@
     <button id="pause-fullscreen" hidden>Exit full screen</button>
   </dialog>
   <p id="notice" role="status" class="notice" hidden></p>
-  <script type="module" src="./src/main.js"></script>
-  <script type="module" src="../../pwa/register.js"></script>
+  <script type="module" src="../../pwa/game-loading.js"></script>
 </body>
 </html>

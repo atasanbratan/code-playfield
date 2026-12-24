@@ -18,14 +18,23 @@ async function setupWorker() {
   return registration;
 }
 
-export const workerReady = setupWorker().catch(error => {
+function connectWorker() {
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Offline service is taking too long.")), 20000);
+  });
+  return Promise.race([setupWorker(), deadline]).finally(() => clearTimeout(timer));
+}
+
+export const workerReady = connectWorker().catch(error => {
   if (status) status.textContent = "Offline downloads unavailable. You can still play online.";
   console.warn("Code Playfield offline setup:", error.message);
   return null;
 });
 
 export async function packageRequest(action, id, onProgress) {
-  const registration = await workerReady;
+  const registration = navigator.serviceWorker?.controller
+    ? { active: navigator.serviceWorker.controller } : await workerReady;
   if (!registration?.active) throw new Error("Offline service unavailable");
   return new Promise((resolve, reject) => {
     const channel = new MessageChannel();
@@ -53,7 +62,7 @@ export async function packageRequest(action, id, onProgress) {
 
 const game = location.pathname.match(/\/games\/([^/]+)\//)?.[1];
 if (game && !new URLSearchParams(location.search).has("capture")) recordRecent(game);
-if (game && navigator.onLine) {
+if (game && navigator.onLine && !document.getElementById("game-loading")) {
   // A direct link or the Play button both save the complete game in the background.
   packageRequest("auto", game).catch(error => console.warn("Offline game:", error.message));
 }

@@ -9,7 +9,7 @@
   width: min(100cqw, 100cqh); aspect-ratio: 1; padding: 1.7%;
   position: relative; isolation: isolate;
   background: url("../assets/ui/frame.webp") center/100% 100%;
-  filter: drop-shadow(0 6px 20px #000a);
+  box-shadow: 0 6px 20px #000a; border-radius: 6px;
 }
 .board {
   width: 100%; height: 100%; display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
@@ -32,7 +32,7 @@
 @keyframes hint-light { to { opacity: .4; } }
 .gem {
   width: 100%; height: 100%; object-fit: contain; pointer-events: none;
-  filter: drop-shadow(0 1px 3px #000b); transition: filter .1s;
+  transition: filter .16s ease-out;
 }
 .tile.selected .gem { filter: drop-shadow(0 0 6px #ffdb85); transform: scale(1.055); z-index: 1; }
 .tile.cracked .gem { filter: brightness(.8) sepia(.18); }
@@ -52,9 +52,9 @@
 }
 .match-burst {
   position: absolute; width: 12.5%; height: 12.5%; object-fit: contain;
-  pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  pointer-events: none; opacity: 0;
 }
-.rune-burst { filter: saturate(1.6) brightness(1.3); }
+.rune-burst { opacity: 0; }
 .shard-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none;
 }

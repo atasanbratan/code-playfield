@@ -1,6 +1,8 @@
 import { el, image, button, row } from "./dom.js";
 import { COLORS, NAMES } from "../model/board.js";
 import { levels } from "../model/levels.js";
+import { guardianStage, giftAvailable, stars } from "../model/progression.js";
+import { trialState } from "../model/trials.js";
 
 const runeIcons = { F: "fire", W: "water", L: "life", M: "moon", S: "sun" };
 const spellNames = { F: "Eye of Fire", W: "Spiral of Water", L: "Seed of Life",
@@ -13,14 +15,28 @@ function stat(label) {
   return { box, number };
 }
 
-export function hud(game, actions) {
+export function hud(game, actions, profile) {
   const level = levels[game.level - 1];
   const side = el("section", "side");
-  const owl = image("guardian/owl", "", "owl");
+  const owl = image("guardian/owl", "", "owl " + guardianStage(profile).name.toLowerCase());
+  if (game.level === 20 || game.level === 30) {
+    owl.src = "./assets/guardian/" + (game.level === 20 ? "serpent" : "colossus") + ".svg";
+    owl.alt = trialState(game).name;
+  }
   const heading = el("div", "chamber");
   const name = el("h1", "", level.name);
   name.tabIndex = -1;
-  heading.append(el("span", "kicker", "CHAMBER " + game.level + " / 10"), name);
+  heading.append(el("span", "kicker", "CHAMBER " + game.level + " / " + levels.length), name);
+  const initialTrial = trialState(game);
+  const health = el("div", "guardian-health " + (initialTrial?.color || ""));
+  const healthFill = el("span");
+  const healthLabel = el("span");
+  if (initialTrial) {
+    health.setAttribute("role", "progressbar");
+    health.setAttribute("aria-label", initialTrial.name + " seals remaining");
+    health.append(healthFill, healthLabel);
+    heading.append(health);
+  }
   const score = stat("SCORE"), goal = stat(game.goal === "any" ? "GEMS" : NAMES[game.goal].toUpperCase());
   const moves = stat("MOVES");
   const stats = el("div", "stats");
@@ -43,9 +59,22 @@ export function hud(game, actions) {
   const label = el("span", "eclipse-label");
   eclipse.replaceChildren(fill, label);
   const tools = row(button("Hint", actions.hint), button("Pause", actions.pause));
+  const gift = button("Owl gift", actions.gift, "guardian-gift");
+  if (stars(profile) >= 10) {
+    tools.classList.add("gift-row");
+    tools.append(gift);
+  }
   magic.append(runes, message, eclipse, tools);
 
   function update() {
+    gift.disabled = !giftAvailable(profile);
+    gift.textContent = game.guardianUsed ? "Gift used" : "Owl gift";
+    const trial = trialState(game);
+    if (trial) {
+      healthFill.style.width = ((1 - trial.fraction) * 100) + "%";
+      health.setAttribute("aria-valuenow", String(Math.round((1 - trial.fraction) * 100)));
+      healthLabel.textContent = trial.released ? "Guardian released" : trial.phases[trial.phase];
+    }
     score.number.textContent = game.score.toLocaleString("en-US");
     goal.number.textContent = Math.min(game.progress, game.target) + "/" + game.target;
     moves.number.textContent = game.empowered ? game.empowered + " ✦" : String(game.moves);
