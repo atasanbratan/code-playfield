@@ -20,3 +20,6 @@
 
 - After modifying browser assets or adding a game, run npm run precache.
   It generates a content-versioned offline inventory; npm run check rejects stale versions.
+
+- Every game must load pwa/game-interaction.css to disable accidental text
+  selection and long-press callouts. Keep real editable fields usable.
