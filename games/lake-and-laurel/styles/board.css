@@ -36,8 +36,9 @@
   content: "✦"; position: absolute; color: #ffcf73; font-size: 2.8rem;
   text-shadow: 0 0 14px #fff; animation: sparkle .35s ease-out forwards;
 }
-.tile { animation: deal .42s cubic-bezier(.2, .9, .3, 1.12) calc(var(--index) * 26ms) backwards; }
-.tile.incorrect { animation: gentle-shake .42s ease-in-out; }
+/* The shake keeps the deal in its list; dropping it would deal the card in again afterwards. */
+.tile { --deal: deal .42s cubic-bezier(.2, .9, .3, 1.12) calc(var(--index) * 26ms) backwards; animation: var(--deal); }
+.tile.incorrect { animation: var(--deal), gentle-shake .42s ease-in-out; }
 .tile.matched { visibility: hidden; opacity: 0; pointer-events: none; }
 .tile.matched.celebrating {
   visibility: visible; pointer-events: none; animation: match-away .42s ease-out both;

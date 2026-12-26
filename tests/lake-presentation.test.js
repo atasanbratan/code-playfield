@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { SONGS, pitch, puzzleTune } from "../games/lake-and-laurel/src/audio/songs.js";
 import { FACE_IDS, LEVELS } from "../games/lake-and-laurel/src/model/catalog.js";
 import { PROJECTS, REWARDS } from "../games/lake-and-laurel/src/model/garden.js";
@@ -58,4 +59,9 @@ test("every particle ends, so the celebration layer always goes idle", () => {
     while (step(item, 1 / 60) && frames < 2000) frames++;
     assert.ok(frames < 700);
   }
+});
+
+test("a wrong pair shakes without being dealt in a second time", () => {
+  const css = readFileSync(new URL("../games/lake-and-laurel/styles/board.css", import.meta.url), "utf8");
+  assert.match(css, /\.tile\.incorrect \{ animation: var\(--deal\), gentle-shake/);
 });
