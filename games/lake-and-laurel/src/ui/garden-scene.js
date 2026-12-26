@@ -59,17 +59,20 @@ export function createGardenScene(state, { audio, effects, openGift }) {
   }
 
   // Plant a new upgrade in front of the player.
-  function reveal(id) {
+  function reveal(id, delay) {
     const nodes = groups.get(id) ?? [];
     for (const node of nodes) {
+      node.style.setProperty("--wait", delay + "ms");
       node.classList.add("planted");
-      setTimeout(() => node.classList.remove("planted"), 2200);
+      setTimeout(() => node.classList.remove("planted"), delay + 1700);
     }
-    const box = nodes[0]?.getBoundingClientRect();
-    if (!box?.width) return;
-    audio.play("unlock");
-    effects.burst(box.left + box.width / 2, box.top + box.height / 2, 26);
-    effects.butterflies(4);
+    setTimeout(() => {
+      const box = nodes[0]?.getBoundingClientRect();
+      if (!box?.width) return;
+      audio.play("unlock");
+      effects.burst(box.left + box.width / 2, box.top + box.height / 2, 26);
+      effects.butterflies(4);
+    }, delay);
   }
 
   function celebrate(id) {

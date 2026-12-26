@@ -65,6 +65,7 @@ async function open(size, big, difficulty = "auto") {
 
 async function tour(size, big, problems) {
   const { frame, click, view } = await open(size, big);
+  view.addEventListener("error", event => problems.push("ERROR " + event.message + " at " + size));
   const check = name => inspect(view, (big ? "large " : "") + name, size, problems);
   const steps = [["home"], ["garden", "My garden"], ["cat", "Name your cat"], ["fountain", "Next"], ["light", "Next"],
     ["tune", "Next"], ["roses", "Next"], ["", "Done"], ["", "Home"], ["daily", "Daily"], ["", "Home"],

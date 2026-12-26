@@ -28,7 +28,7 @@ export function createEffects(settings) {
       add(count, () => petal(x, y));
       add(Math.ceil(count / 2), () => spark(x, y));
     },
-    petalRain: (count = 46) => add(count, () => falling(window.innerWidth, Math.random() * 1.6)),
+    petalRain: (count = 32) => add(count, () => falling(window.innerWidth, Math.random() * 1.6)),
     butterflies: (count = 5) => add(count, i => butterfly(window.innerWidth, window.innerHeight, i * 0.22)),
     hearts: (x, y) => add(5, () => heart(x, y)),
   };

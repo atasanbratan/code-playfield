@@ -8,15 +8,15 @@ import { levelsView } from "./ui/levels.js";
 import { albumView } from "./ui/album.js";
 import { dailyView } from "./ui/daily-view.js";
 
-// Buttons pass their click event, so only a real number counts as a page.
+// Buttons pass their click event, so arguments are only used when they have the right type.
 const pageOf = value => typeof value === "number" ? value : 0;
 
 export function createActions({ state, show, playRound, save, audio, scene }) {
   const actions = {
     home: () => show(homeView(state, actions), true, false),
-    garden(planted = []) {
+    garden(planted) {
       show(gardenView(state, actions), true);
-      planted.forEach((id, i) => setTimeout(() => scene.reveal(id), 350 + i * 900));
+      if (Array.isArray(planted)) planted.forEach((id, i) => scene.reveal(id, 400 + i * 1000));
     },
     decorate: id => show(decorateView(state, actions, id), true),
     decorated(id) {

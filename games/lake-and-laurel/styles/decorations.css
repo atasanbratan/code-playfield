@@ -23,7 +23,7 @@ button.decoration:active:not(:disabled) { box-shadow: none; }
 .butterflies { animation: flutter 11s ease-in-out calc(var(--index) * -3.6s) infinite; filter: none; }
 .ladybug { animation: crawl 34s linear infinite; }
 .decoration.poked { animation: poked .7s ease-out; }
-.decoration.planted { animation: planted 1.5s cubic-bezier(.22, 1.3, .4, 1) both; }
+.decoration.planted { animation: planted 1.5s cubic-bezier(.22, 1.3, .4, 1) var(--wait, 0s) both; }
 
 .cat { transition: left 2.6s ease-in-out, bottom 2.6s ease-in-out, width 2.6s ease-in-out; }
 .cat img { display: block; width: 100%; transform-origin: 50% 100%; }
