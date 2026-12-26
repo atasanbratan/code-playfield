@@ -78,8 +78,10 @@ h2 { font-size: 1.4rem; }
   .view-header h1 { font-size: clamp(2rem, 9.2vw, 2.5rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
-  animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+  animation-delay: 0s !important; transition-duration: 0.01ms !important;
 }
