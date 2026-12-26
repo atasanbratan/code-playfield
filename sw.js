@@ -21,6 +21,8 @@ self.addEventListener("message", event => {
   const { action, id } = event.data || {};
   const port = event.ports[0];
   if (!port || !Object.hasOwn(inventory.games, id)) return;
+  // Tells the page this worker is still running, even while one large file downloads.
+  const pulse = setInterval(() => port.postMessage({ alive: true }), 2000);
   event.waitUntil(serialize(async () => {
     try {
       let result;
@@ -32,6 +34,8 @@ self.addEventListener("message", event => {
       port.postMessage({ result });
     } catch (error) {
       port.postMessage({ error: error.message });
+    } finally {
+      clearInterval(pulse);
     }
   }));
 });

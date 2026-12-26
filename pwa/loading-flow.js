@@ -30,3 +30,42 @@ export async function waitForControl(workers, timeout = 1500) {
     if (workers.controller) ready();
   });
 }
+
+// Browsers may stop a worker in the middle of a download without telling the page.
+// When it goes silent, ask again: that restarts it, and files already saved are kept.
+export function askWorker(post, onProgress, { silence = 8000, stalled = 120000 } = {}) {
+  return new Promise((resolve, reject) => {
+    let channel, quiet, stuck;
+    function finish(callback, value) {
+      clearTimeout(quiet);
+      clearTimeout(stuck);
+      channel.port1.close();
+      callback(value);
+    }
+    function moving() {
+      clearTimeout(stuck);
+      stuck = setTimeout(() => finish(reject, new Error("Download timed out. Try again.")), stalled);
+    }
+    function listen() {
+      clearTimeout(quiet);
+      quiet = setTimeout(ask, silence);
+    }
+    function ask() {
+      channel?.port1.close();
+      channel = new MessageChannel();
+      channel.port1.onmessage = ({ data }) => {
+        listen();
+        if (data.alive) return;
+        if (data.progress) {
+          moving();
+          onProgress?.(data.progress);
+        } else if (data.error) finish(reject, new Error(data.error));
+        else finish(resolve, data.result);
+      };
+      listen();
+      try { post(channel.port2); } catch (error) { finish(reject, error); }
+    }
+    moving();
+    ask();
+  });
+}

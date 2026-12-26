@@ -22,3 +22,22 @@ test("parallel verified downloads report monotonic bytes and reuse identical ass
   assert.equal(f.fetches.filter(path => path === alias[0] || path === shared[0]).length, 1);
   assert.equal((await f.run('packageStatus("one")')).ready, true);
 });
+
+test("the hub installs over parallel connections, so a slow first visit is not cut off", async () => {
+  const files = Array.from({ length: 12 }, (_, i) => file("hub/" + i + ".js", "part " + i));
+  const responses = new Map(files.map((entry, i) => [entry[0], "part " + i]));
+  const f = await workerFixture({ hub: { version: "hub", files }, games: {} }, responses);
+  const peak = await f.run(`(async () => {
+    const load = fetch; let open = 0, peak = 0;
+    fetch = async url => {
+      peak = Math.max(peak, ++open);
+      for (let i = 0; i < 20; i++) await null;
+      open--;
+      return load(url);
+    };
+    await installHub();
+    return peak;
+  })()`);
+  assert.equal(peak, 4);
+  assert.equal(f.fetches.length, files.length);
+});

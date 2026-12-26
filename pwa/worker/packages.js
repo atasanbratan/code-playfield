@@ -19,27 +19,31 @@ async function packageStatus(id) {
   };
 }
 
+// Four simultaneous verified requests keep mobile connections busy without overwhelming them.
+async function inParallel(files, action) {
+  let cursor = 0, failure;
+  async function worker() {
+    while (!failure && cursor < files.length) {
+      try { await action(files[cursor++]); } catch (error) { failure ??= error; }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(files.length, 4) }, worker));
+  if (failure) throw failure;
+}
+
 async function downloadAssets(files, objects, legacy, progress) {
   const total = files.reduce((n, file) => n + file[2], 0);
   const pending = new Map();
-  let cursor = 0, done = 0, failure;
-  async function worker() {
-    while (!failure && cursor < files.length) {
-      const file = files[cursor++];
-      const key = objectKey(file);
-      try {
-        if (!pending.has(key)) pending.set(key, (async () => {
-          if (!await objects.match(key)) await objects.put(key, await loadFile(file, legacy));
-        })());
-        await pending.get(key);
-        done += file[2];
-        progress?.({ done, total });
-      } catch (error) { failure ??= error; }
-    }
-  }
-  // Four simultaneous verified requests keep mobile connections busy without overwhelming them.
-  await Promise.all(Array.from({ length: Math.min(files.length, 4) }, worker));
-  if (failure) throw failure;
+  let done = 0;
+  await inParallel(files, async file => {
+    const key = objectKey(file);
+    if (!pending.has(key)) pending.set(key, (async () => {
+      if (!await objects.match(key)) await objects.put(key, await loadFile(file, legacy));
+    })());
+    await pending.get(key);
+    done += file[2];
+    progress?.({ done, total });
+  });
 }
 
 async function savePackage(id, progress, legacy, automatic = false) {
@@ -72,9 +76,9 @@ async function installHub() {
   const names = await caches.keys();
   const oldName = names.find(name => name.startsWith("code-playfield-pwa-"));
   const legacy = oldName ? await caches.open(oldName) : null;
-  for (const file of inventory.hub.files) {
+  await inParallel(inventory.hub.files, async file => {
     if (!await cache.match(urlFor(file[0]))) await cache.put(urlFor(file[0]), await loadFile(file, legacy));
-  }
+  });
   // Users of the original all-games PWA keep both games. A new install saves none.
   if (legacy) {
     for (const id of Object.keys(inventory.games)) {

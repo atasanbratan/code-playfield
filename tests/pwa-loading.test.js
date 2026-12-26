@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { prepareGame, progressDetails } from "../pwa/loading-flow.js";
+import { askWorker, prepareGame, progressDetails } from "../pwa/loading-flow.js";
 
 const ids = ["gravity-shift", "orbital-shield", "lake-and-laurel", "moonlit-glass", "sunvault"];
 
@@ -67,4 +67,27 @@ test("progress labels report verified bytes and do not invent progress", () => {
   assert.equal(progressDetails({ done: 0, total: 0 }), undefined);
   assert.equal(progressDetails({ done: -1, total: 100 }), undefined);
   assert.equal(progressDetails({ done: 130, total: 100 }).fraction, 1);
+});
+
+test("a worker stopped mid-download is asked again, while a slow but living one is left alone", async () => {
+  const timing = { silence: 600, stalled: 9000 };
+  let asked = 0;
+  const seen = [];
+  const revived = await askWorker(port => {
+    asked++;
+    port.postMessage({ progress: { done: asked, total: 2 } });
+    if (asked === 2) port.postMessage({ result: "saved" });
+  }, value => seen.push(value.done), timing);
+  assert.equal(revived, "saved");
+  assert.deepEqual(seen, [1, 2]);
+
+  asked = 0;
+  const slow = await askWorker(port => {
+    asked++;
+    const pulse = setInterval(() => port.postMessage({ alive: true }), 20);
+    setTimeout(() => { clearInterval(pulse); port.postMessage({ result: "slow" }); }, 1300);
+  }, null, timing);
+  assert.equal(slow, "slow");
+  assert.equal(asked, 1);
+  await assert.rejects(askWorker(() => {}, null, { silence: 40, stalled: 200 }), /timed out/);
 });

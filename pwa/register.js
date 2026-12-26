@@ -1,4 +1,5 @@
 import { recordRecent } from "./recent-history.js";
+import { askWorker } from "./loading-flow.js";
 
 const status = document.getElementById("offline-status");
 
@@ -20,8 +21,9 @@ async function setupWorker() {
 
 function connectWorker() {
   let timer;
+  // The first visit saves the whole hub before this resolves; slow phone connections need the time.
   const deadline = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error("Offline service is taking too long.")), 20000);
+    timer = setTimeout(() => reject(new Error("Offline service is taking too long.")), 60000);
   });
   return Promise.race([setupWorker(), deadline]).finally(() => clearTimeout(timer));
 }
@@ -36,28 +38,9 @@ export async function packageRequest(action, id, onProgress) {
   const registration = navigator.serviceWorker?.controller
     ? { active: navigator.serviceWorker.controller } : await workerReady;
   if (!registration?.active) throw new Error("Offline service unavailable");
-  return new Promise((resolve, reject) => {
-    const channel = new MessageChannel();
-    let timeout;
-    function finish(callback, value) {
-      clearTimeout(timeout);
-      channel.port1.close();
-      callback(value);
-    }
-    function resetTimeout() {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => finish(reject, new Error("Download timed out. Try again.")), 120000);
-    }
-    resetTimeout();
-    channel.port1.onmessage = ({ data }) => {
-      if (data.progress) {
-        resetTimeout();
-        onProgress?.(data.progress);
-      } else if (data.error) finish(reject, new Error(data.error));
-      else finish(resolve, data.result);
-    };
-    registration.active.postMessage({ action, id }, [channel.port2]);
-  });
+  return askWorker(port => {
+    (navigator.serviceWorker.controller ?? registration.active).postMessage({ action, id }, [port]);
+  }, onProgress);
 }
 
 const game = location.pathname.match(/\/games\/([^/]+)\//)?.[1];
