@@ -98,10 +98,23 @@ async function tour(size, big, problems) {
   frame.remove();
 }
 
+async function expert(size, big, problems) {
+  const { frame, click, view } = await open(size, big, "expert");
+  await click("Classic");
+  inspect(view, (big ? "large " : "") + "24 cards", size, problems);
+  view.history.back();
+  await wait(80);
+  inspect(view, (big ? "large " : "") + "home to resume", size, problems);
+  frame.remove();
+}
+
 export async function audit(sizes = SIZES, modes = [false, true]) {
   const before = localStorage.getItem(KEY), problems = [];
   try {
-    for (const big of modes) for (const size of sizes) await tour(size, big, problems);
+    for (const big of modes) for (const size of sizes) {
+      await tour(size, big, problems);
+      await expert(size, big, problems);
+    }
   } finally {
     if (before === null) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, before);

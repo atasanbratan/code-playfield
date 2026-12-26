@@ -48,8 +48,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
     "manifest": "pwa/catalog/gravity-shift.txt"
   },
   "lake-and-laurel": {
-    "version": "c14616ed1e6362f5b8961c46fb4e20b6",
-    "bytes": 2390313,
+    "version": "6e5252f03d4b7faccc77958dc7ec7b5a",
+    "bytes": 2390481,
     "manifest": "pwa/catalog/lake-and-laurel.txt"
   },
   "moonlit-glass": {

@@ -6,6 +6,7 @@ export function rememberView() {
 export function setupLifecycle({ board, home, save, audio }) {
   const dialog = document.getElementById("pause-dialog");
   function leaveBoard() {
+    for (const open of document.querySelectorAll("dialog[open]")) open.close();
     board()?.saveStable();
     home();
   }
