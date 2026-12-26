@@ -21,7 +21,13 @@ function save() {
   if (!saveState(state)) announce("Progress could not be saved on this device.");
 }
 
-function show(view, decorations = false) {
+// Let the phone's Back button return to the garden instead of leaving the game.
+function enterView(inside = true) {
+  if (inside && !history.state?.inside) history.pushState({ inside: true }, "");
+}
+
+function show(view, decorations = false, inside = true) {
+  enterView(inside);
   board?.dispose();
   board = null;
   app.classList.remove("game-layout");
@@ -32,6 +38,7 @@ function show(view, decorations = false) {
 }
 
 function playRound(round) {
+  enterView();
   save();
   board?.dispose();
   const controller = createBoardController(round, state, { save, finish }, audio);
@@ -48,11 +55,12 @@ function finish(round) {
   save();
   // Save completion now, while the final pair finishes its visual celebration.
   const reward = rewardView(round, earned, state, actions, dailyDate);
-  setTimeout(() => show(reward, false), state.settings.reducedMotion ? 0 : 350);
+  const finished = board;
+  setTimeout(() => { if (board === finished) show(reward, false); }, state.settings.reducedMotion ? 0 : 350);
 }
 
 const actions = {
-  home: () => show(homeView(state, actions), true),
+  home: () => show(homeView(state, actions), true, false),
   garden: () => show(gardenView(state, actions), true),
   album: (page = 0) => show(albumView(state, actions, typeof page === "number" ? page : 0)),
   settings: (page = 0) => show(settingsView(state, actions, typeof page === "number" ? page : 0)),
@@ -74,6 +82,10 @@ const actions = {
 const dialog = document.getElementById("pause-dialog");
 document.getElementById("resume").addEventListener("click", () => dialog.close());
 document.getElementById("visit-garden").addEventListener("click", () => {
+  board?.saveStable();
+  actions.home();
+});
+window.addEventListener("popstate", () => {
   board?.saveStable();
   actions.home();
 });
