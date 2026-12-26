@@ -17,7 +17,7 @@ export function albumView(state, actions, page = 0) {
       tile.tabIndex = 0;
       tile.setAttribute("role", "button");
       tile.addEventListener("click", () => showNote(face));
-      tile.addEventListener("keydown", event => { if (event.key === "Enter") showNote(face); });
+      tile.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") showNote(face); });
     }
     tile.append(image(faceUrl(face)), el("figcaption", "", known ? nameOf(face) : "Undiscovered"));
     if (!known) tile.setAttribute("aria-label", "An undiscovered illustration");

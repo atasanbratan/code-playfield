@@ -50,7 +50,7 @@ export function createBoardController(round, state, actions, audio, ui = {}) {
     const turn = select(round, tile);
     if (!turn) return;
     if (turn.kind === "select") {
-      audio.play("select");
+      audio.play(round.mode === "memory" ? "flip" : "select");
       actions.save();
       render();
     } else if (turn.kind === "match") {

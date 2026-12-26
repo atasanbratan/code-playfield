@@ -2,10 +2,11 @@ import { noise } from "./instruments.js";
 
 // Music, effects and nature have their own faders and share one soft room.
 export function createMixer(context) {
-  const master = context.createDynamicsCompressor();
-  master.threshold.value = -16;
-  master.ratio.value = 4;
-  master.connect(context.destination);
+  // Quiet sounds pass untouched; loud moments round off softly and can never distort.
+  const master = context.createGain(), curve = context.createWaveShaper();
+  master.gain.value = 0.5;
+  curve.curve = Float32Array.from({ length: 1025 }, (_, i) => 0.95 * Math.tanh((i / 512 - 1) * 2.4));
+  master.connect(curve).connect(context.destination);
   const room = context.createConvolver();
   room.buffer = noise(context, 2.1, t => (1 - t) ** 3.2, 2);
   const wet = context.createGain();

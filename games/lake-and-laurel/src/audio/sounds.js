@@ -30,10 +30,10 @@ export function createSounds(context, mixer, strike) {
   return {
     // Porcelain: a tiny tick and a clear, short ring.
     select() {
-      strike("bell", 96 + Math.floor(Math.random() * 3), now(), 0.05, out);
+      strike("bell", 96 + Math.floor(Math.random() * 3), now(), 0.09, out);
       breath(now(), 0.03, 5200, 0.05);
     },
-    flip() { breath(now(), 0.09, 1700, 0.07); },
+    flip() { breath(now(), 0.12, 1500, 0.35); },
     miss() {
       strike("wood", 58, now(), 0.24, out);
       strike("wood", 53, now() + 0.12, 0.17, out);
@@ -46,6 +46,7 @@ export function createSounds(context, mixer, strike) {
       nextNote = when + 0.11;
       mixer.duck();
       strike("piano", note, when, 0.3, out);
+      if (when > now() + 0.2) return;
       strike("harp", note - 12, when + 0.02, 0.12, out);
       if (streak > 1) strike("bell", note + 12, when + 0.09, Math.min(0.08, 0.03 + streak * 0.01), out);
     },
