@@ -1,0 +1,23 @@
+// One kind, true sentence for each illustration.
+export const NOTES = {
+  poppy: "Poppy seeds can sleep in the soil for years before they bloom.",
+  butterfly: "Butterflies taste with their feet.",
+  lemon: "A lemon tree can carry flowers and fruit at the same time.",
+  sailboat: "Lake Como's winds have names: the Tivano in the morning, the Breva after noon.",
+  cherries: "People have been enjoying cherries for thousands of years.",
+  iris: "The iris is named after the Greek goddess of the rainbow.",
+  goldfish: "A goldfish can learn to know the person who feeds it.",
+  teapot: "The first teapots were made in China, about five hundred years ago.",
+  bicycle: "A bicycle turns more of your effort into travel than almost any other vehicle.",
+  grapes: "A single bunch can hold more than a hundred grapes.",
+  honey: "Kept sealed, honey can stay good for many years.",
+  ladybug: "Gardeners love ladybugs. They eat the insects that harm roses.",
+  lighthouse: "Lighthouses blink in their own rhythm, so sailors know which one they see.",
+  "oak-leaf": "An oak can live for hundreds of years, and begins as one small acorn.",
+  robin: "Robins often sing in winter, when many birds are quiet.",
+  shell: "Scallops can swim by clapping their shells together.",
+  strawberry: "The tiny seeds on a strawberry are really its fruits.",
+  sunflower: "Young sunflowers turn to follow the sun across the sky.",
+  violin: "A violin is built from around seventy separate pieces.",
+  "watering-can": "Early morning is a kind time to water a garden.",
+};

@@ -5,21 +5,17 @@ export const FACE_IDS = [
 ];
 
 export const MODES = { classic: "Classic Match", memory: "Memory Garden", daily: "Daily Puzzle" };
-export const LEVELS = 30;
-export const REWARDS = [
-  { level: 1, id: "roses", title: "First roses", message: "You grew your first roses." },
-  { level: 3, id: "bench", title: "Garden bench", message: "A peaceful place to sit by the lake." },
-  { level: 4, id: "cat", title: "Garden companion", message: "A new little friend has come to stay." },
-  { level: 5, id: "fountain", title: "Marble fountain", message: "Water is flowing in your garden again." },
-];
+export const LEVELS = 50;
+export const MIN_PAIRS = 3;
+export const MAX_PAIRS = 12;
 
-export const DIFFICULTIES = { auto: 0, easy: 3, relaxed: 4, moderate: 6, challenge: 8 };
+export const DIFFICULTIES = { auto: 0, easy: 3, relaxed: 4, moderate: 6, challenge: 8, expert: 12 };
 export const nameOf = id => id.split("-").map(word => word[0].toUpperCase() + word.slice(1)).join(" ");
 export const artUrl = id => "./art/" + id + ".webp";
 export const faceUrl = id => "./matching-pairs/" + id + ".webp";
 
 export function pairCount(level, difficulty = "auto") {
-  return DIFFICULTIES[difficulty] || (level <= 3 ? 3 : level <= 10 ? 4 : level <= 20 ? 6 : 8);
+  return DIFFICULTIES[difficulty] || (level <= 3 ? 3 : level <= 10 ? 4 : level <= 20 ? 6 : level <= 40 ? 8 : 10);
 }
 
 export function faceSet(level, count) {

@@ -1,4 +1,6 @@
-import { FACE_IDS, LEVELS, REWARDS, DIFFICULTIES } from "./catalog.js";
+import { FACE_IDS, LEVELS } from "./catalog.js";
+import { REWARDS, defaultChoices } from "./garden.js";
+import { isDate, restoreGarden, restoreSettings } from "./garden-save.js";
 import { createRound, complete, validRound } from "./round.js";
 
 const KEY = "code-playfield-lake-and-laurel-v1";
@@ -10,18 +12,14 @@ const emptyMode = () => ({ completed: [], active: null, boards: {} });
 
 export function newState() {
   return { settings: { ...DEFAULT_SETTINGS }, classic: emptyMode(), memory: emptyMode(),
-    daily: {}, discoveries: [], rewards: [], stars: 0 };
+    daily: {}, discoveries: [], rewards: [], stars: 0,
+    puzzles: 0, visits: [], choices: defaultChoices(), catName: "" };
 }
 
 export function restore(raw) {
   const state = newState();
   if (!raw || typeof raw !== "object") return state;
-  for (const key of Object.keys(DEFAULT_SETTINGS)) {
-    if (typeof DEFAULT_SETTINGS[key] === "boolean" && typeof raw.settings?.[key] === "boolean") {
-      state.settings[key] = raw.settings[key];
-    }
-  }
-  if (Object.hasOwn(DIFFICULTIES, raw.settings?.difficulty)) state.settings.difficulty = raw.settings.difficulty;
+  restoreSettings(state, raw);
   for (const mode of ["classic", "memory"]) {
     if (Array.isArray(raw[mode]?.completed)) {
       const completed = raw[mode].completed.filter(n => Number.isInteger(n) && n >= 1 && n <= LEVELS);
@@ -37,16 +35,19 @@ export function restore(raw) {
     }
   }
   for (const [date, entry] of Object.entries(raw.daily || {})) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && validRound(entry?.round, "daily")) {
+    if (isDate(date) && validRound(entry?.round, "daily")) {
       state.daily[date] = { round: entry.round, completed: entry.completed === true };
     }
   }
   if (Array.isArray(raw.discoveries)) {
     state.discoveries = [...new Set(raw.discoveries.filter(id => FACE_IDS.includes(id)))];
   }
-  if (Array.isArray(raw.rewards)) state.rewards = REWARDS.filter(r => raw.rewards.includes(r.id)).map(r => r.id);
+  // Levels finished before an upgrade existed still earn it.
+  state.rewards = REWARDS.filter(({ id, level }) => raw.rewards?.includes?.(id)
+    || state.classic.completed.includes(level) || state.memory.completed.includes(level)).map(r => r.id);
   state.stars = state.classic.completed.length + state.memory.completed.length
     + Object.values(state.daily).filter(entry => entry.completed).length;
+  restoreGarden(state, raw);
   return state;
 }
 
@@ -62,7 +63,8 @@ export function saveState(state, storage) {
 
 export function nextLevel(state, mode) {
   for (let level = 1; level <= LEVELS; level++) if (!state[mode].completed.includes(level)) return level;
-  return LEVELS;
+  // The chapter is finished: keep strolling through its levels.
+  return state.puzzles % LEVELS + 1;
 }
 
 export function openRound(state, mode, level = nextLevel(state, mode), replay = false) {
@@ -83,6 +85,7 @@ export function recordDiscovery(state, face) {
 
 export function finishRound(state, round, dailyDate) {
   if (!complete(round)) return null;
+  state.puzzles++;
   const previous = round.mode === "daily" ? state.daily[dailyDate].completed
     : state[round.mode].completed.includes(round.level);
   if (previous) return null;

@@ -4,7 +4,7 @@ import { createBoardView } from "./board-view.js";
 import { announce } from "./dom.js";
 
 export function createBoardController(round, state, actions, audio, ui = {}) {
-  let pending = null, hinted = [], timer = 0, disposed = false, completed = false;
+  let pending = null, hinted = [], timer = 0, streak = 0, disposed = false, completed = false;
   const dialog = ui.dialog ?? document.getElementById("pause-dialog");
   const notify = ui.announce ?? announce;
   const createView = ui.createView ?? createBoardView;
@@ -17,14 +17,16 @@ export function createBoardController(round, state, actions, audio, ui = {}) {
     if (!face) return;
     // Commit immediately; only the matched tiles own their visual animation.
     recordDiscovery(state, face);
-    view.celebrate(turn.tiles);
-    audio.play("match", round.matched.length / 2 - 1);
+    streak++;
+    view.celebrate(turn.tiles, streak);
+    const pairs = round.order.length / 2;
+    audio.play("match", { index: round.matched.length / 2 - 1, pairs, level: round.level, streak });
     notify("Match! " + round.matched.length / 2 + " pairs found.");
     actions.save();
     render();
     if (complete(round) && !completed) {
       completed = true;
-      audio.play("complete");
+      audio.play("complete", { pairs, level: round.level });
       actions.finish(round);
     }
   }
@@ -55,6 +57,7 @@ export function createBoardController(round, state, actions, audio, ui = {}) {
       match(turn);
     } else {
       pending = turn;
+      streak = 0;
       audio.play("miss");
       notify("Not a pair. Try again.");
       render();

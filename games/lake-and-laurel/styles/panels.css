@@ -32,20 +32,19 @@ select, input[type="date"] {
 .reward-panel h1 { font-size: clamp(2.1rem, 5vw, 3.7rem); }
 .reward-panel h2 { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1.2em; }
 .reward-reveal { position: relative; display: grid; place-items: center; }
-.reward-petal {
-  position: absolute; top: 55%; left: 50%; color: #b9751f; font-size: 23px; opacity: 0;
-  animation: fly-petal 1.35s ease-out both; animation-delay: calc(var(--index) * 70ms);
+.reward-rays {
+  position: absolute; width: min(70vw, 340px); aspect-ratio: 1; border-radius: 50%; opacity: .6;
+  background: repeating-conic-gradient(#ffd98a 0 9deg, transparent 9deg 24deg);
+  mask-image: radial-gradient(circle, #000 20%, transparent 68%); animation: turn 60s linear infinite;
 }
-@keyframes fly-petal {
-  0% { opacity: 0; transform: translate(-50%,0) scale(.3); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(calc((var(--index) - 2) * 35deg)) translateY(-130px) scale(1.1); }
-}
+@keyframes turn { to { transform: rotate(1turn); } }
+.reward-lamps { position: static; height: auto !important; aspect-ratio: auto !important; width: 100% !important; }
 .reward-art {
+  position: relative;
   width: min(100%, 280px); max-height: 35dvh; aspect-ratio: 1; object-fit: contain; justify-self: center;
-  animation: reveal .8s ease-out both;
+  animation: reveal .9s cubic-bezier(.2, 1.2, .4, 1) both;
 }
-@keyframes reveal { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes reveal { from { opacity: 0; transform: scale(.6) translateY(14%); } to { opacity: 1; transform: scale(1); } }
 dialog {
   width: min(calc(100% - 34px), 540px); background: var(--ivory); color: var(--teal);
   border: 3px solid var(--brass); border-radius: 24px; text-align: center; padding: 28px;

@@ -10,10 +10,13 @@
   <link rel="icon" href="../../assets/games/lake-and-laurel-logo.svg">
   <link rel="stylesheet" media="print" data-game-style href="./styles/base.css">
   <link rel="stylesheet" media="print" data-game-style href="./styles/garden.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/decorations.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/light.css">
   <link rel="stylesheet" media="print" data-game-style href="./styles/board.css">
   <link rel="stylesheet" media="print" data-game-style href="./styles/board-layout.css">
   <link rel="stylesheet" media="print" data-game-style href="./styles/panels.css">
   <link rel="stylesheet" media="print" data-game-style href="./styles/screen-fit.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/views.css">
   <link rel="stylesheet" href="../../pwa/game-loading.css">
   <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -33,14 +36,13 @@
       <noscript><p>JavaScript is required to play. Enable it and reload.</p></noscript>
     </div>
   </section>
-  <div class="scene" aria-hidden="true">
+  <div class="scene">
     <div class="scene-world">
       <div class="sunlight"></div>
-      <img class="decoration bench" src="./art/bench.webp" alt="" hidden>
-      <img class="decoration fountain" src="./art/fountain.webp" alt="" hidden>
-      <img class="decoration roses" src="./art/roses.webp" alt="" hidden>
-      <img class="decoration cat" src="./art/cat.webp" alt="" hidden>
+      <div class="evening-shade"></div>
+      <div class="villa-windows"></div>
     </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
   </div>
   <main id="app" aria-label="Lake and Laurel"></main>
   <dialog id="pause-dialog" aria-labelledby="pause-title">
@@ -50,6 +52,14 @@
     <button id="visit-garden">Visit garden</button>
     <button id="pause-fullscreen" class="fullscreen-toggle" hidden>Full screen</button>
   </dialog>
+  <dialog id="note-dialog" aria-labelledby="note-title">
+    <img src="data:," alt="">
+    <h2 id="note-title"></h2>
+    <p class="note-text"></p>
+    <p class="note-foot small-note"></p>
+    <button class="gold" type="button">Lovely</button>
+  </dialog>
+  <canvas id="effects" aria-hidden="true"></canvas>
   <div id="fullscreen-notice" class="fullscreen-notice" hidden></div>
   <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
   <script type="module" src="../../pwa/game-loading.js"></script>

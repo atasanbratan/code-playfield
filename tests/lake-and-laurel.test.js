@@ -15,7 +15,7 @@ function solve(state, round) {
   }
 }
 
-test("all thirty levels per mode use unique instance ids and an exact partner", () => {
+test("all levels per mode use unique instance ids and an exact partner", () => {
   for (const mode of ["classic", "memory"]) {
     for (let level = 1; level <= LEVELS; level++) {
       const state = newState();

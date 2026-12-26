@@ -1,4 +1,5 @@
 import { LEVELS, MODES } from "../model/catalog.js";
+import { REWARDS } from "../model/garden.js";
 import { nextLevel } from "../model/progress.js";
 import { el, button, title } from "./dom.js";
 
@@ -22,10 +23,12 @@ export function levelsView(state, actions, mode = "classic", requestedPage) {
   const grid = el("div", "level-grid");
   for (let level = first; level <= last; level++) {
     const done = state[mode].completed.includes(level);
-    const tile = button(String(level) + (done ? " ★" : ""), () => actions.play(mode, level, done));
+    const gift = REWARDS.find(reward => reward.level === level && !state.rewards.includes(reward.id));
+    const tile = button(String(level) + (done ? " ★" : gift ? " ✿" : ""), () => actions.play(mode, level, done));
     tile.disabled = !done && level > next;
     tile.classList.toggle("gold", !done && !tile.disabled);
-    tile.setAttribute("aria-label", "Level " + level + (done ? ", completed, replay" : ""));
+    tile.setAttribute("aria-label", "Level " + level
+      + (done ? ", completed, replay" : gift ? ", grows " + gift.title : ""));
     grid.append(tile);
   }
   const nav = el("div", "button-row page-nav");

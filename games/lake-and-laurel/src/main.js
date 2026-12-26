@@ -1,19 +1,26 @@
-import { loadState, saveState, openRound, nextLevel, finishRound } from "./model/progress.js";
-import { openDaily } from "./model/daily.js";
-import { complete } from "./model/round.js";
-import { createAudio } from "./audio.js";
-import { homeView, gardenView, showDecorations } from "./ui/home.js";
-import { settingsView, applySettings } from "./ui/settings.js";
-import { levelsView } from "./ui/levels.js";
+import { loadState, saveState, finishRound } from "./model/progress.js";
+import { localDate, openGift } from "./model/daily.js";
+import { createActions } from "./navigation.js";
+import { rememberView, setupLifecycle } from "./lifecycle.js";
+import { createAudio } from "./audio/audio.js";
+import { applySettings } from "./ui/settings.js";
 import { setupFullscreen, refreshFullscreen } from "./ui/fullscreen.js";
-import { albumView } from "./ui/album.js";
-import { rewardView, dailyView } from "./ui/reward.js";
+import { rewardView } from "./ui/reward.js";
 import { createBoardController } from "./ui/board-controller.js";
+import { createBoardView } from "./ui/board-view.js";
+import { createEffects } from "./ui/effects.js";
+import { createGardenScene } from "./ui/garden-scene.js";
+import { createSky } from "./ui/sky.js";
+import { setupNote, showNote } from "./ui/note-dialog.js";
 import { announce } from "./ui/dom.js";
 
+const FINALE = 1000;
 const app = document.getElementById("app");
 const state = loadState();
-const audio = createAudio(state.settings);
+const audio = createAudio(state);
+const effects = createEffects(state.settings);
+const sky = createSky(state.settings);
+const scene = createGardenScene(state, { audio, effects, openGift: receiveGift });
 let board = null, dailyDate = null;
 applySettings(state.settings);
 
@@ -21,77 +28,60 @@ function save() {
   if (!saveState(state)) announce("Progress could not be saved on this device.");
 }
 
-// Let the phone's Back button return to the garden instead of leaving the game.
-function enterView(inside = true) {
-  if (inside && !history.state?.inside) history.pushState({ inside: true }, "");
+function setScene(outdoors) {
+  scene.refresh(outdoors);
+  sky.show(outdoors);
+  audio.setOutdoors(outdoors);
 }
 
-function show(view, decorations = false, inside = true) {
-  enterView(inside);
+function show(view, outdoors = false, inside = true) {
+  if (inside) rememberView();
   board?.dispose();
   board = null;
   app.classList.remove("game-layout");
   app.replaceChildren(view);
   refreshFullscreen();
-  showDecorations(state, decorations);
-  window.scrollTo(0, 0);
+  setScene(outdoors);
 }
 
-function playRound(round) {
-  enterView();
+function playRound(round, date = null) {
+  dailyDate = date;
+  rememberView();
   save();
   board?.dispose();
-  const controller = createBoardController(round, state, { save, finish }, audio);
-  board = controller;
+  const createView = (item, callbacks) => createBoardView(item, callbacks, effects);
+  board = createBoardController(round, state, { save, finish }, audio, { createView });
+  board.screen.classList.toggle("first-puzzle", state.puzzles === 0);
   app.classList.add("game-layout");
-  app.replaceChildren(controller.screen);
-  showDecorations(state, false);
-  window.scrollTo(0, 0);
+  app.replaceChildren(board.screen);
+  setScene(false);
   audio.speak(round.mode === "memory" ? "Turn over two cards to find a matching pair." : "Find the matching pairs.");
 }
 
 function finish(round) {
   const earned = finishRound(state, round, dailyDate);
   save();
-  // Save completion now, while the final pair finishes its visual celebration.
+  effects.petalRain();
+  effects.butterflies(earned?.reward ? 7 : 4);
+  // Completion is already saved; the pause only lets the last pair celebrate.
   const reward = rewardView(round, earned, state, actions, dailyDate);
   const finished = board;
-  setTimeout(() => { if (board === finished) show(reward, false); }, state.settings.reducedMotion ? 0 : 350);
+  setTimeout(() => { if (board === finished) show(reward); }, state.settings.reducedMotion ? 0 : FINALE);
 }
 
-const actions = {
-  home: () => show(homeView(state, actions), true, false),
-  garden: () => show(gardenView(state, actions), true),
-  album: (page = 0) => show(albumView(state, actions, typeof page === "number" ? page : 0)),
-  settings: (page = 0) => show(settingsView(state, actions, typeof page === "number" ? page : 0)),
-  levels: (mode = "classic", page) => show(levelsView(state, actions,
-    typeof mode === "string" ? mode : "classic", page)),
-  daily: () => show(dailyView(state, actions)),
-  settingsChanged() { applySettings(state.settings); save(); },
-  play(mode, level, replay = false) {
-    const current = state[mode].active;
-    const target = level ?? (current && !complete(current) ? current.level : nextLevel(state, mode));
-    playRound(openRound(state, mode, target, replay));
-  },
-  playDaily(date, replay = false) {
-    dailyDate = date;
-    playRound(openDaily(state, date, replay));
-  },
-};
+function receiveGift() {
+  const face = openGift(state, localDate());
+  if (!face) return;
+  save();
+  audio.play("gift");
+  effects.burst(innerWidth / 2, innerHeight * 0.4, 22);
+  const days = state.visits.length;
+  showNote(face, days === 1 ? "Your first gift. Another waits tomorrow." : days + " gifts from your garden");
+  setScene(true);
+}
 
-const dialog = document.getElementById("pause-dialog");
-document.getElementById("resume").addEventListener("click", () => dialog.close());
-document.getElementById("visit-garden").addEventListener("click", () => {
-  board?.saveStable();
-  actions.home();
-});
-window.addEventListener("popstate", () => {
-  board?.saveStable();
-  actions.home();
-});
-window.addEventListener("pagehide", () => { board?.saveStable(); save(); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) board?.saveStable(); });
-document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
-document.addEventListener("keydown", () => audio.unlock(), { once: true });
+const actions = createActions({ state, show, playRound, save, audio, scene });
+setupLifecycle({ board: () => board, home: actions.home, save, audio });
+setupNote();
 actions.home();
 setupFullscreen();

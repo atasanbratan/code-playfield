@@ -8,7 +8,7 @@ const pages = [
   { name: "Difficulty", toggles: [] },
 ];
 const choices = { auto: "Automatic by level", easy: "Very easy · 3 pairs", relaxed: "Relaxed · 4 pairs",
-  moderate: "Moderate · 6 pairs", challenge: "Challenging · 8 pairs" };
+  moderate: "Moderate · 6 pairs", challenge: "Challenging · 8 pairs", expert: "Expert · 12 pairs" };
 
 export function applySettings(settings) {
   document.body.classList.toggle("large-text", settings.largeText);

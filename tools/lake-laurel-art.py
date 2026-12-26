@@ -21,11 +21,11 @@ def pic(a):
     return Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8), "RGBA")
 
 
-def save(im, name, width, quality=84):
+def save(im, name, width, quality=76):
     im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    POOL.submit(im.save, OUT / f"{name}.webp", quality=quality, method=4)
+    POOL.submit(im.save, OUT / f"{name}.webp", quality=quality, alpha_quality=60, method=4)
 
 
 GAPS = {"robin": [(221, 289), (228, 296)], "teapot": [(375, 217), (380, 190)]}

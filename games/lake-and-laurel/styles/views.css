@@ -1,0 +1,72 @@
+/* Garden panel, choices, daily archive and notes. */
+.garden-open #app { pointer-events: none; }
+.garden-open #app :is(button, a, input, .cream) { pointer-events: auto; }
+.home-menu.first-visit { grid-template-columns: 1fr; width: min(100%, 430px); }
+.first-visit .gold { padding-block: 14px; animation: invite 2.8s ease-in-out infinite; }
+.first-puzzle .top-actions button:last-child { animation: invite 1.6s ease-in-out 9s infinite; }
+@keyframes invite { 50% { transform: scale(1.025); box-shadow: 0 4px 0 #805925, 0 0 0 9px #ffcf7355; } }
+.garden-progress {
+  grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 10px; width: min(100%, 470px); margin-bottom: 0;
+}
+.garden-progress h2 { font-size: 1.25rem; }
+.garden-progress .button-row { flex-wrap: nowrap; gap: 10px; }
+.garden-progress .button-row button { flex: 1; min-width: 0; padding: 8px 10px; }
+.project-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px;
+  font-weight: 650; }
+.project-flowers { display: inline-flex; gap: 5px; font-size: 1.25em; line-height: 1; }
+.project-flowers span { width: 1em; text-align: center; color: #b99b6a; }
+.project-flowers .open { color: #cf3f63; }
+.project-flowers .newest { animation: open-flower 1s cubic-bezier(.2, 1.6, .4, 1) .5s both; }
+@keyframes open-flower { from { transform: scale(0) rotate(-120deg); } }
+
+.choice-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.choice {
+  display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 4px; border-radius: 16px;
+  color: var(--teal); background: #fffaf0; font-size: clamp(.8em, 3.7vw, .95em); line-height: 1.15; box-shadow: none;
+}
+.choice img { height: clamp(50px, 9dvh, 92px); max-width: 100%; object-fit: contain; }
+.choice[aria-pressed="true"] { background: var(--gold); outline: 3px solid var(--teal); outline-offset: -5px; }
+.cat-name { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.cat-name input {
+  flex: 1; min-width: 0; min-height: 48px; border: 2px solid var(--brass); border-radius: 12px; padding: 6px 12px;
+  background: #fffaf0; color: var(--teal);
+}
+
+.daily-panel { width: min(100%, 720px); margin: 0 auto; padding: clamp(10px, 2vw, 22px); display: grid;
+  gap: clamp(7px, 1.4vh, 14px); text-align: center; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.daily-panel.paged-panel { max-height: 700px; }
+.day-grid { display: grid; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.day-card {
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; min-height: 48px;
+  padding: 5px 2px; border-radius: 14px; color: var(--teal); background: #fffaf0; font-size: .86em; box-shadow: none;
+}
+.day-card img { height: 100%; min-height: 0; max-width: 100%; object-fit: contain; border-radius: 10px;
+  filter: grayscale(1) opacity(.32); }
+.day-card.done img { filter: none; }
+.day-star { position: absolute; top: 1px; right: 7px; color: #b9751f; }
+
+#note-dialog img { width: min(46vw, 190px); border-radius: 18px; border: 2px solid var(--brass); justify-self: center; }
+#note-dialog { width: min(calc(100% - 34px), 400px); }
+dialog[open] { animation: rise .32s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@media (max-height: 620px) and (orientation: portrait) {
+  .reward-panel .divider { display: none; }
+  .reward-panel { gap: 6px; padding: 12px; grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; }
+  .reward-panel .button-row button { padding-block: 6px; }
+  .reward-panel h1 { font-size: 1.6rem; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .levels-panel { gap: 4px; padding-block: 6px 9px; }
+  .home-menu.first-visit { grid-template-columns: 1fr; }
+  .garden-progress { padding: 8px 12px; gap: 5px; }
+  .garden-progress h2 { font-size: 1.1rem; }
+  .decorate-view .garden-progress { width: min(100%, 560px); }
+  .choice { grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  .choice img { height: 40px; }
+  .daily-panel { gap: 6px; padding: 8px; }
+  .daily-panel .small-note { display: none; }
+  .day-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #note-dialog[open] { grid-template-columns: auto 1fr; width: min(calc(100% - 34px), 560px); }
+  #note-dialog img { grid-row: 1 / 5; width: 34dvh; }
+}

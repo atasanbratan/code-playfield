@@ -6,5 +6,9 @@
   "index.html": {
     "maxLines": 205,
     "reason": "Cohesive accessible game hub markup with five game cards and offline controls."
+  },
+  "tools/lake-layout-audit.js": {
+    "maxLines": 125,
+    "reason": "One cohesive browser walk-through of every Lake & Laurel view and size."
   }
 }

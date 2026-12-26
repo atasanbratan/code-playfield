@@ -1,4 +1,4 @@
-import { FACE_IDS, faceSet, pairCount } from "./catalog.js";
+import { FACE_IDS, LEVELS, MIN_PAIRS, MAX_PAIRS, faceSet, pairCount } from "./catalog.js";
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -55,9 +55,10 @@ export function hintPair(round) {
 }
 
 export function validRound(round, mode) {
-  if (round?.mode !== mode || !Number.isInteger(round.level) || round.level < 1 || round.level > 30) return false;
+  if (round?.mode !== mode || !Number.isInteger(round.level) || round.level < 1 || round.level > LEVELS) return false;
   const { order, matched, selected } = round;
-  if (!Array.isArray(order) || !Array.isArray(matched) || order.length < 6 || order.length > 16) return false;
+  if (!Array.isArray(order) || !Array.isArray(matched)) return false;
+  if (order.length < MIN_PAIRS * 2 || order.length > MAX_PAIRS * 2) return false;
   if (new Set(order).size !== order.length || new Set(matched).size !== matched.length) return false;
   if (!order.every(id => typeof id === "string" && /:[01]$/.test(id) && FACE_IDS.includes(faceOf(id)))) return false;
   if (!order.every(id => order.includes(faceOf(id) + (id.endsWith(":0") ? ":1" : ":0")))) return false;

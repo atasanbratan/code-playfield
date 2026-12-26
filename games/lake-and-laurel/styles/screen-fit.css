@@ -30,11 +30,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: n
 .album-grid figure { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; gap: 5px; }
 .album-grid img { width: 100%; height: 100%; max-width: none; max-height: 138px; }
 .album-grid figcaption { font-size: .95em; line-height: 1.15; }
-.daily-view .settings-panel { align-content: center; margin: auto; }
 .reward-view { display: grid; place-items: center; }
 .reward-panel {
   width: min(100%, 720px); padding: clamp(16px, 3vw, 35px);
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto auto;
   max-height: 100%; gap: clamp(7px, 1.5vh, 16px);
 }
 .reward-reveal { min-height: 0; }
@@ -60,7 +59,6 @@ dialog[open] { gap: 12px; }
   .home-view .view-header { padding: 3px 0 6px; }
   .view-header h1 { margin-top: 6px; }
   .home-menu button { min-height: 48px; }
-  .garden-progress { gap: 8px; padding: 16px; }
   .reward-art { max-height: 24dvh; }
   .album-grid img { max-height: 120px; }
 }
@@ -75,24 +73,20 @@ dialog[open] { gap: 12px; }
   .home-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .home-menu button { font-size: .95em; min-height: 48px; padding: 6px; }
   .home-menu button small { font-size: 15px; }
-  .garden-progress { padding: 12px; gap: 6px; }
   .settings-panel, .levels-panel, .album-panel { padding: 10px 14px; gap: 8px; }
   .setting-row { padding: 2px 0 4px; }
   .settings-panel.paged-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .settings-panel.paged-panel .page-heading, .settings-panel.paged-panel .page-nav,
   .settings-panel.paged-panel .difficulty-row, .settings-panel.paged-panel .small-note { grid-column: 1 / -1; }
   .garden-view .home-intro .divider { display: none; }
-  .garden-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; margin-bottom: 0; }
-  .garden-progress h2, .garden-progress button { grid-column: 1 / -1; }
-  .daily-view .settings-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
-  .daily-view .settings-panel h2, .daily-view .settings-panel p { grid-column: 1 / -1; }
   .album-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .album-grid img { max-height: 100px; }
   .reward-panel { width: min(100%, 900px); grid-template-columns: 30% 1fr;
-    grid-template-rows: auto auto auto auto; align-items: center; padding: 13px; gap: 8px; }
-  .reward-panel h1, .reward-panel h2, .reward-panel p, .reward-panel .button-row { grid-column: 2; }
+    grid-template-rows: repeat(5, auto); align-items: center; padding: 13px; gap: 8px; }
+  .reward-panel h1, .reward-panel h2, .reward-panel p, .reward-panel .project-line,
+  .reward-panel .button-row { grid-column: 2; }
   .reward-panel .divider { display: none; }
-  .reward-reveal { grid-column: 1; grid-row: 1 / 5; align-self: stretch; }
+  .reward-reveal { grid-column: 1; grid-row: 1 / 6; align-self: stretch; }
   .reward-art { max-height: 60dvh; }
   .reward-panel h1 { font-size: 1.8rem; }
   .reward-panel .button-row { gap: 8px; }

@@ -2,12 +2,12 @@
 import math
 import random
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 BLOOMS = [(228, 198, 78), (391, 253, 69), (342, 75, 63), (264, 301, 35), (480, 238, 48)]
 PLAIN = {"butterfly": 200, "watering-can": 240, "sunflower": 260, "robin": 240, "iris": 220, "shell": 150,
          "goldfish": 180, "teapot": 220, "violin": 230, "sailboat": 300, "lighthouse": 260, "poppy": 200,
-         "ladybug": 110, "strawberry": 150, "grapes": 180, "honey": 170, "oak-leaf": 110}
+         "ladybug": 110, "strawberry": 150, "honey": 170}
 
 
 def tint_roses(t, roses, colour, gamma):
@@ -36,7 +36,7 @@ def stamp(canvas, piece, x, y, size, angle=0):
     canvas.alpha_composite(piece, (round(x - piece.width / 2), round(y - piece.height / 2)))
 
 
-def tree(t, roses, fruit, seed):
+def tree(t, roses, fruit, seed, leaves=None):
     """A potted tree: the terracotta pot, a trunk and a round crown of painted sprigs."""
     rng = random.Random(seed)
     canvas = Image.new("RGBA", (640, 960))
@@ -57,7 +57,8 @@ def tree(t, roses, fruit, seed):
     for ring, count, size in ((205, 15, 205), (130, 10, 200), (50, 6, 190)):
         for i in range(count):
             angle = i / count * math.tau + rng.uniform(-.2, .2)
-            stamp(canvas, fruit, 320 + math.cos(angle) * ring, 320 + math.sin(angle) * ring * .98,
+            sprig = rng.choice(leaves) if leaves else fruit
+            stamp(canvas, sprig, 320 + math.cos(angle) * ring, 320 + math.sin(angle) * ring * .98,
                   size * rng.uniform(.88, 1.08), rng.uniform(-50, 50))
     return canvas
 
@@ -103,13 +104,13 @@ def asleep(t, image):
 def build(t):
     roses, fountain = t.prop("roses", haze=0.985), t.prop("fountain", 0.86, 0.97)
     colours = {"gold": ((255, 208, 66), .4), "white": ((255, 250, 240), .45), "lavender": ((204, 166, 240), .8)}
-    t.save(roses, "roses", 460)
+    t.save(roses, "roses", 380)
     for name, (colour, gamma) in colours.items():
-        t.save(tint_roses(t, roses, colour, gamma), "roses-" + name, 460)
-    t.save(t.prop("bench", haze=0.99), "bench", 560)
-    t.save(fountain, "fountain", 560)
+        t.save(tint_roses(t, roses, colour, gamma), "roses-" + name, 380)
+    t.save(t.prop("bench", haze=0.99), "bench", 440)
+    t.save(fountain, "fountain", 440)
     r, g, b = t.channels(fountain)
-    t.save(t.paint(fountain, t.soft((r > b) & (r - b < .5)), (166, 204, 240), .85), "fountain-blue", 560)
+    t.save(t.paint(fountain, t.soft((r > b) & (r - b < .5)), (166, 204, 240), .85), "fountain-blue", 440)
     blooms, leaf = blossoms(t, roses), t.face("oak-leaf")
     flowered = fountain.copy()
     rng = random.Random(3)
@@ -118,13 +119,17 @@ def build(t):
         x, y = 313 + math.cos(angle) * 262, 432 + math.sin(angle) * 62
         stamp(flowered, leaf, x, y + rng.uniform(-8, 12), 44, rng.uniform(0, 360))
         stamp(flowered, rng.choice(blooms), x, y + rng.uniform(-8, 10), rng.uniform(34, 50), rng.uniform(0, 360))
-    t.save(flowered, "fountain-flowers", 560)
+    t.save(flowered, "fountain-flowers", 440)
     for coat, awake, closed in cats(t, t.prop("cat", 0.86, 0.97)):
-        t.save(awake, "cat-" + coat, 400)
-        t.save(closed, "cat-" + coat + "-asleep", 400)
-    t.save(tree(t, roses, t.face("lemon"), 2), "lemon-tree", 380)
-    t.save(tree(t, roses, t.face("cherries", holes=True), 5), "cherry-tree", 380)
-    t.save(garland(blooms, leaf), "garland", 1000)
-    t.save(t.face("bicycle", holes=True), "bicycle", 380)
+        t.save(awake, "cat-" + coat, 300)
+        t.save(closed, "cat-" + coat + "-asleep", 300)
+    t.save(tree(t, roses, t.face("lemon"), 2), "lemon-tree", 300)
+    t.save(tree(t, roses, t.face("cherries", holes=True), 5), "cherry-tree", 300)
+    greens = [ImageEnhance.Brightness(leaf).enhance(light).resize((round(leaf.width * .8), leaf.height))
+              for light in (1.0, 1.25, 1.5, 1.7)]
+    t.save(tree(t, roses, leaf, 4, greens), "oak-tree", 250)
+    t.save(tree(t, roses, t.face("grapes"), 6), "grape-tree", 250)
+    t.save(garland(blooms, leaf), "garland", 860)
+    t.save(t.face("bicycle", holes=True), "bicycle", 340)
     for name, width in PLAIN.items():
         t.save(t.face(name, holes=name == "iris"), "garden-" + name, width)

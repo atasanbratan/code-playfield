@@ -1,56 +1,57 @@
 import { artUrl, faceUrl, nameOf, LEVELS } from "../model/catalog.js";
-import { localDate } from "../model/daily.js";
+import { REWARDS, rewardArt } from "../model/garden.js";
 import { faceOf } from "../model/round.js";
-import { el, button, image, divider, title } from "./dom.js";
+import { el, button, image, divider } from "./dom.js";
+import { lanterns } from "./lanterns.js";
+import { projectJustBuilt, projectLine } from "./project-line.js";
+
+const WARM_WORDS = ["A beautiful little moment, all yours.", "Your garden feels a little brighter.",
+  "Lovely. The lake is smiling back.", "Calm hands, clear eyes. Well done.", "One more flower opens for you."];
+
+function rewardPicture(reward, built, face) {
+  const reveal = el("div", "reward-reveal");
+  const rays = el("div", "reward-rays");
+  rays.setAttribute("aria-hidden", "true");
+  reveal.append(rays);
+  if (reward && !rewardArt(reward)) {
+    const lamps = lanterns();
+    lamps.setAttribute("class", "reward-art reward-lamps lit");
+    reveal.append(lamps);
+  } else {
+    const [source, name] = reward ? [artUrl(rewardArt(reward)), reward.title]
+      : built ? [artUrl(built.art), built.title] : [faceUrl(face), nameOf(face)];
+    reveal.append(image(source, name, "reward-art"));
+  }
+  return reveal;
+}
+
+function rewardButtons(round, planted, actions, date) {
+  const row = el("div", "button-row");
+  const next = round.mode === "daily" ? button("Play again", () => actions.playDaily(date, true))
+    : round.level < LEVELS ? button("Play level " + (round.level + 1), () => actions.play(round.mode, round.level + 1))
+      : button("Choose a level", () => actions.levels(round.mode));
+  const garden = button(planted.length ? "See it in your garden" : "Visit garden", () => actions.garden(planted));
+  // The next thing worth doing is always the golden button, and always first.
+  if (planted.length) row.append(garden, next);
+  else row.append(next, garden);
+  row.firstChild.classList.add("gold");
+  return row;
+}
 
 export function rewardView(round, earned, state, actions, date) {
   const screen = el("section", "reward-view");
   const panel = el("div", "cream reward-panel");
-  const heading = round.mode === "daily" ? "Daily puzzle complete!" : "Level " + round.level + " complete!";
-  const reward = earned?.reward;
+  const reward = earned?.reward, built = projectJustBuilt(state);
   const face = faceOf(round.matched.at(-1) || round.order[0]);
-  const reveal = el("div", "reward-reveal");
-  reveal.append(image(reward ? artUrl(reward.id) : faceUrl(face), reward ? reward.title : nameOf(face), "reward-art"));
-  for (let i = 0; i < 5; i++) {
-    const petal = el("span", "reward-petal", "✦");
-    petal.style.setProperty("--index", i);
-    petal.setAttribute("aria-hidden", "true");
-    reveal.append(petal);
-  }
-  panel.append(el("h1", "", heading), divider(), reveal);
-  panel.append(el("h2", "", reward ? reward.message : "A beautiful little moment, all yours."));
-  panel.append(el("p", "", earned ? "★ One star earned · " + state.stars + " total"
-    : "Puzzle replayed · no duplicate reward"));
-  const actionsRow = el("div", "button-row");
-  if (round.mode === "daily") actionsRow.append(button("Play again", () => actions.playDaily(date, true), "gold"));
-  else if (round.level < LEVELS) {
-    actionsRow.append(button("Play level " + (round.level + 1),
-      () => actions.play(round.mode, round.level + 1), "gold"));
-  } else actionsRow.append(button("Choose a level", () => actions.levels(round.mode), "gold"));
-  actionsRow.append(button("Visit garden", actions.garden));
-  panel.append(actionsRow);
-  screen.append(panel);
-  return screen;
-}
-
-export function dailyView(state, actions) {
-  const screen = el("section", "settings-view daily-view");
-  screen.append(title("Daily Puzzle", button("Home", actions.home)));
-  const panel = el("div", "cream settings-panel");
-  const today = localDate();
-  const input = el("input");
-  input.type = "date";
-  input.value = today;
-  input.max = today;
-  panel.append(el("h2", "", "A little joy every day"));
-  panel.append(el("p", "", "Four pairs. A new puzzle every day. Play any past date."));
-  const label = el("label", "daily-label", "Choose a date");
-  label.append(input);
-  panel.append(label, button("Play daily puzzle", () => {
-    if (input.value && input.validity.valid && input.value <= today) actions.playDaily(input.value);
-  }, "gold"));
-  const completed = Object.values(state.daily).filter(entry => entry.completed).length;
-  panel.append(el("p", "small-note", completed + " daily puzzles complete"));
+  panel.append(el("h1", "", round.mode === "daily" ? "Daily puzzle complete!" : "Level " + round.level + " complete!"),
+    divider(), rewardPicture(reward, built, face));
+  const words = reward?.message ?? (built ? "New in your garden: " + built.title + "."
+    : WARM_WORDS[state.puzzles % WARM_WORDS.length]);
+  panel.append(el("h2", "", words));
+  const next = REWARDS.find(item => !state.rewards.includes(item.id));
+  const ahead = !next ? "" : " · " + next.title + " at level " + next.level;
+  panel.append(el("p", "", "★ " + state.stars + ahead), projectLine(state, true));
+  panel.append(rewardButtons(round, [reward?.id, built?.id].filter(Boolean), actions, date));
   screen.append(panel);
   return screen;
 }
