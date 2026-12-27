@@ -69,3 +69,32 @@ export function askWorker(post, onProgress, { silence = 8000, stalled = 120000 }
     ask();
   });
 }
+
+export function createGameLaunch({ prepare, open, waitForWorker, online, progress, slow, failed, delay = 5000 }) {
+  let started = false, pending = false, timer;
+  function start() {
+    if (started) return;
+    started = true;
+    clearTimeout(timer);
+    return open();
+  }
+  async function prepareThenOpen() {
+    if (started || pending) return;
+    pending = true;
+    timer = setTimeout(() => {
+      if (!started) online() ? slow() : start();
+    }, delay);
+    try {
+      await prepare(data => { if (!started) progress(data); });
+      if (!started) await waitForWorker();
+      await start();
+    } catch (error) {
+      // Online play may already be running while the verified cache finishes.
+      if (started) return;
+      clearTimeout(timer);
+      if (!online()) await start();
+      else failed(error);
+    }
+  }
+  return { start, prepareThenOpen };
+}

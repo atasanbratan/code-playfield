@@ -20,7 +20,11 @@ self.addEventListener("fetch", event => {
 self.addEventListener("message", event => {
   const { action, id } = event.data || {};
   const port = event.ports[0];
-  if (!port || !Object.hasOwn(inventory.games, id)) return;
+  if (!port) return;
+  if (!Object.hasOwn(inventory.games, id)) {
+    port.postMessage({ error: "This game is not in the offline catalog yet. Reload the hub to update." });
+    return;
+  }
   // Tells the page this worker is still running, even while one large file downloads.
   const pulse = setInterval(() => port.postMessage({ alive: true }), 2000);
   event.waitUntil(serialize(async () => {

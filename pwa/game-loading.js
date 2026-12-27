@@ -1,5 +1,5 @@
 import { packageRequest } from "./register.js";
-import { prepareGame, progressDetails, waitForControl } from "./loading-flow.js";
+import { createGameLaunch, prepareGame, progressDetails, waitForControl } from "./loading-flow.js";
 
 const screen = document.getElementById("game-loading");
 const status = screen.querySelector("[role='status']");
@@ -8,7 +8,6 @@ const retry = screen.querySelector(".cp-load-retry");
 const online = screen.querySelector(".cp-load-online");
 const entry = new URL("./src/main.js", location.href);
 const id = screen.dataset.game;
-let starting = false;
 
 function message(text) {
   status.textContent = text;
@@ -23,8 +22,10 @@ function progress(data) {
 
 function showError(error, allowOnline) {
   console.warn("Code Playfield launch:", error.message);
-  message(allowOnline ? "Could not save the game. Check your connection or play online."
-    : "The game could not start. Check your connection and reload.");
+  const offlineIssue = /not in the offline catalog/.test(error.message)
+    ? "This game needs a hub update. Play online or return to Games."
+    : "Could not save the game. Check your connection or play online.";
+  message(allowOnline ? offlineIssue : "The game could not start. Check your connection and reload.");
   bar.hidden = true;
   retry.hidden = false;
   online.hidden = !allowOnline || !navigator.onLine;
@@ -45,8 +46,6 @@ async function enableStyles() {
 }
 
 async function startGame() {
-  if (starting) return;
-  starting = true;
   retry.hidden = online.hidden = bar.hidden = true;
   message("Opening game...");
   try {
@@ -60,31 +59,31 @@ async function startGame() {
   }
 }
 
-async function launch() {
-  retry.hidden = true;
-  if (new URLSearchParams(location.search).has("capture")) {
-    await startGame();
-    return;
-  }
-  try {
-    message("Checking saved assets...");
-    bar.removeAttribute("value");
-    await prepareGame({
-      request: (action, onProgress) => packageRequest(action, id, onProgress),
-      online: () => navigator.onLine,
-      progress
-    });
-    await waitForControl(navigator.serviceWorker);
-    await startGame();
-  } catch (error) {
-    if (!navigator.onLine) {
-      // A previously playable package may still work with offline registration unavailable.
-      await startGame();
-    } else {
-      showError(error, true);
-    }
-  }
+function offerOnline() {
+  online.hidden = false;
+  if (!bar.hasAttribute("value")) message("Still checking saved assets. Wait or play online.");
 }
 
-online.addEventListener("click", startGame);
-launch();
+const launch = createGameLaunch({
+  prepare: notify => prepareGame({
+    request: (action, onProgress) => packageRequest(action, id, onProgress),
+    online: () => navigator.onLine,
+    progress: notify
+  }),
+  open: startGame,
+  waitForWorker: () => waitForControl(navigator.serviceWorker),
+  online: () => navigator.onLine,
+  progress,
+  slow: offerOnline,
+  failed: error => showError(error, true)
+});
+
+online.addEventListener("click", launch.start);
+retry.hidden = true;
+if (new URLSearchParams(location.search).has("capture")) {
+  launch.start();
+} else {
+  message("Checking saved assets...");
+  bar.removeAttribute("value");
+  launch.prepareThenOpen();
+}
