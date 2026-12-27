@@ -1,0 +1,11 @@
+/* An engraved lit ring belongs to the piece, not its board square. */
+.piece:not(.king)::before {
+  inset:16%;
+  border:1px solid #fff6d7;
+  box-shadow:0 0 0 1px #a16b37,0 0 4px #ffe1a0,inset 0 0 4px #fff1be;
+  opacity:1;
+}
+.piece.black:not(.king)::before {
+  border-color:#a5f7df;
+  box-shadow:0 0 0 1px #215a4d,0 0 4px #76eac8,inset 0 0 4px #7fe4c9;
+}

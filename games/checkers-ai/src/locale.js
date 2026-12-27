@@ -6,7 +6,7 @@ const strings = {
     practiceBot:"PRACTICE BOT",practiceBadge:"PRACTICE",practiceDetail:"Random legal moves",
     turn:"Your move",capture:"Capture required",
     continue:"Continue jumping with this piece",won:"You won!",lost:"The AI wins",draw:"Draw — 40-move rule",
-    error:"Engine unavailable. Restart the match.",load:"Preparing neural network…",sound:"Sound",
+    error:"Engine unavailable. Restart the match.",load:"Preparing neural network…",sound:"Sound effects",music:"Music",
     enRules:"Black opens. Men move and capture forward. Kings move one diagonal square. Captures mandatory.",
     ruRules:"White opens. Men capture both ways; kings fly. Promotion during a capture continues the jump.",
     levels:["Beginner","Easy+","Medium","Medium+","Hard","Hard+","Expert","Expert+","Master","Maximum"],
@@ -17,6 +17,7 @@ const strings = {
     setup:"SET UP YOUR MATCH",gameMode:"Game mode",versusAI:"Vs AI",aiDetail:"Trained neural opponent",
     local:"2 players",localDetail:"Share this device",englishDetail:"Short kings · black first",
     russianDetail:"Flying kings · white first",play:"Play",newMatch:"New match",resume:"Resume match",
+    playAgain:"Play again",changeSetup:"Change setup",mainMenu:"Main menu",
     savedMatch:"Resume, or replace with a new match",black:"BLACK",white:"WHITE",blackTurn:"Black to move",
     whiteTurn:"White to move",blackCapture:"Black must capture",whiteCapture:"White must capture",
     blackWon:"Black wins",whiteWon:"White wins",localBadge:"LOCAL"
@@ -28,7 +29,7 @@ const strings = {
     practiceBot:"УЧЕБНЫЙ БОТ",practiceBadge:"ТРЕНИРОВКА",practiceDetail:"Случайные допустимые ходы",
     turn:"Ваш ход",capture:"Взятие обязательно",
     continue:"Продолжите взятие этой шашкой",won:"Вы победили!",lost:"ИИ победил",draw:"Ничья — правило 40 ходов",
-    error:"Ошибка движка. Начните заново.",load:"Загрузка нейросети…",sound:"Звук",
+    error:"Ошибка движка. Начните заново.",load:"Загрузка нейросети…",sound:"Звуковые эффекты",music:"Музыка",
     enRules:"Чёрные начинают. Простые шашки ходят и бьют вперёд. Дамки ходят на одну клетку. Бить обязательно.",
     ruRules:"Белые начинают. Шашки бьют в обе стороны; дамки дальнобойные. При превращении взятие продолжается.",
     levels:["Новичок","Лёгкий+","Средний","Средний+","Сложный","Сложный+","Эксперт","Эксперт+","Мастер","Максимум"],
@@ -39,6 +40,7 @@ const strings = {
     setup:"НАСТРОЙКА ПАРТИИ",gameMode:"Режим игры",versusAI:"Против ИИ",aiDetail:"Обученная нейросеть",
     local:"2 игрока",localDetail:"На одном устройстве",englishDetail:"Короткая дамка · чёрные",
     russianDetail:"Дальняя дамка · белые",play:"Играть",newMatch:"Новая партия",resume:"Продолжить",
+    playAgain:"Играть снова",changeSetup:"Настройки игры",mainMenu:"Главное меню",
     savedMatch:"Продолжите или начните новую партию",black:"ЧЁРНЫЕ",white:"БЕЛЫЕ",blackTurn:"Ход чёрных",
     whiteTurn:"Ход белых",blackCapture:"Чёрные должны взять",whiteCapture:"Белые должны взять",
     blackWon:"Чёрные победили",whiteWon:"Белые победили",localBadge:"ВДВОЁМ"

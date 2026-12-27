@@ -6,12 +6,12 @@ import { nextTurn } from "../games/checkers-ai/src/session.js";
 test("menu options persist, normalize malformed values, and keep match configuration independent",()=>{
   const store=new Map();
   const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
-  const config={mode:"local",variant:"russian",skill:10,sound:false};
+  const config={mode:"local",variant:"russian",skill:10,sound:false,music:false};
   saveSettings(config,storage);
   assert.deepEqual(loadSettings(storage),config);
   assert.deepEqual(matchConfig(config),{mode:"local",variant:"russian",skill:10,human:1});
   assert.deepEqual(normalizeSettings({mode:"oops",variant:"oops",skill:99}),{
-    mode:"ai",variant:"english",skill:5,sound:true
+    mode:"ai",variant:"english",skill:5,sound:true,music:true
   });
 });
 test("two-player never searches, even when the other side moves",()=>{

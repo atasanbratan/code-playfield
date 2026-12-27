@@ -9,9 +9,10 @@ import { restoreLanguage,changeLanguage,showStatus } from "./presentation.js";
 import { settings,isHome,showHome,refreshMenu,setupMenu } from "./menu.js";
 import { nextTurn } from "./session.js";
 import { chooseBotMove } from "./bot-move.js";
+import { announceResult } from "./result-feedback.js";
 
 let game,engine,serial=0;
-const sound=name=>{if(settings.sound&&!isHome())cue(name);};
+const sound=name=>{if(settings.sound&&!isHome()&&!document.hidden)cue(name);};
 function render(){
   if(game){draw(game,select);showStatus(game,game.status);}
   if(isHome())refreshMenu(game);
@@ -43,6 +44,7 @@ async function refresh(token){
   const decision=nextTurn(game,result,isHome());
   Object.assign(game,decision);
   render();
+  void announceResult(game,()=>token===serial,sound);
   if(decision.search)await bot(token);
 }
 async function select(s){
@@ -54,7 +56,7 @@ async function select(s){
     const motion=describeMotion(game,chosen,game.prefix.slice(-2));
     if(move){await apply(move,serial,motion);return;}
     game.status="continue";render();
-    animateMove(motion);sound("capture");return;
+    animateMove(motion,sound);return;
   }
   if(game.prefix.length<2){
     finishMotion();game.prefix=game.moves.some(m=>m.from===s)?[s]:[];
@@ -69,8 +71,7 @@ async function apply(move,token,motion=describeMotion(game,move,move.path)){
     if(token!==serial)return;
     game.board=board;game.last=move;
     render();
-    if(!isHome())animateMove(motion);
-    sound(motion.promoted?"promotion":motion.captures.length?"capture":"move");
+    if(!isHome())animateMove(motion,sound);
     await refresh(token);
   }catch{fail(token);}
 }

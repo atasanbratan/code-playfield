@@ -1,0 +1,7 @@
+/* Independent music and effect switches, with compact phone controls. */
+#music,#menu-music{font-size:10px;padding:4px 6px;flex:none}
+#music[aria-pressed=false],#menu-music[aria-pressed=false]{
+  color:var(--dim);opacity:.65;text-decoration:line-through;
+}
+#music[aria-pressed=true],#menu-music[aria-pressed=true]{color:var(--gold)}
+#music:focus-visible,#menu-music:focus-visible{outline-offset:2px}

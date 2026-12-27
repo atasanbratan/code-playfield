@@ -5,7 +5,8 @@ export function normalizeSettings(value={}){
     mode:value?.mode==="local"?"local":"ai",
     variant:value?.variant==="russian"?"russian":"english",
     skill:Number.isInteger(skill)&&skill>=1&&skill<=10?skill:5,
-    sound:value?.sound!==false
+    sound:value?.sound!==false,
+    music:value?.music!==false
   };
 }
 export function loadSettings(storage){

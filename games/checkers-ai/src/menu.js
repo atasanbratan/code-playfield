@@ -1,8 +1,14 @@
 import { $,t } from "./locale.js";
 import { loadSettings,saveSettings,matchConfig } from "./settings.js";
+import { music } from "./music.js";
 
 export const settings=loadSettings();
 let hooks;
+let activated=false;
+function syncMusic(){
+  if(activated&&!isHome()&&settings.music&&!document.hidden)void music.start();
+  else music.stop();
+}
 export function isHome(){return !$("home").hidden;}
 function update(soundChanged=false){
   for(const item of document.querySelectorAll("[data-pick]")){
@@ -17,6 +23,11 @@ function update(soundChanged=false){
     $(id).setAttribute("aria-pressed",String(settings.sound));
     $(id).setAttribute("aria-label",t("sound"));
   }
+  for(const id of ["music","menu-music"]){
+    $(id).textContent=t("music");
+    $(id).setAttribute("aria-pressed",String(settings.music));
+    $(id).setAttribute("aria-label",t("music"));
+  }
   if(soundChanged)saveSettings(settings);
 }
 export function showHome(game){
@@ -25,6 +36,7 @@ export function showHome(game){
   $("hub").hidden=false;
   $("back-menu").hidden=true;
   refreshMenu(game);
+  syncMusic();
 }
 export function refreshMenu(game){
   update();
@@ -39,6 +51,8 @@ export function showMatch(){
   $("match").hidden=false;
   $("hub").hidden=true;
   $("back-menu").hidden=false;
+  activated=true;
+  syncMusic();
 }
 export function setupMenu(actions){
   hooks=actions;
@@ -55,8 +69,20 @@ export function setupMenu(actions){
   for(const id of ["sound","menu-sound"]){
     $(id).onclick=()=>{settings.sound=!settings.sound;update(true);};
   }
+  for(const id of ["music","menu-music"]){
+    $(id).onclick=()=>{settings.music=!settings.music;update(true);syncMusic();};
+  }
+  document.addEventListener("visibilitychange",syncMusic);
+  window.addEventListener("pagehide",()=>music.stop());
   $("play").onclick=()=>{showMatch();hooks.start(matchConfig(settings));};
   $("resume").onclick=()=>{showMatch();hooks.resume();};
   $("back-menu").onclick=()=>hooks.menu();
+  $("play-again").onclick=()=>$("restart").click();
+  $("main-menu").onclick=()=>hooks.menu();
+  $("change-setup").onclick=()=>{
+    hooks.menu();
+    if(settings.mode==="ai")$("skill").focus();
+    else document.querySelector('[data-pick="mode"][aria-pressed="true"]')?.focus();
+  };
   showHome();
 }

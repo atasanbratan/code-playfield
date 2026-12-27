@@ -9,7 +9,10 @@
 <link rel="icon" href="./logo.svg">
 <link rel="stylesheet" media="print" data-game-style href="./styles/main.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/polish.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/piece-rings.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/menu.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/music.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/result.css">
 <link rel="stylesheet" href="../../pwa/game-loading.css">
 <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -54,6 +57,7 @@
 <select id="skill"></select><small id="skill-detail"></small></div>
 <div class="home-actions"><button id="play" class="primary" data-t="play">Play</button>
 <button id="resume" data-t="resume" hidden>Resume match</button>
+<button id="menu-music" aria-pressed="true">Music</button>
 <button id="menu-sound" aria-label="Sound" aria-pressed="true">♪</button></div>
 <p id="resume-note" class="resume-note" hidden></p>
 </div>
@@ -74,7 +78,13 @@
 <div class="stats" id="search-stats"><div><small data-t="depth">DEPTH</small><b id="depth">-</b></div>
 <div><small data-t="nodes">NODES</small><b id="nodes">-</b></div>
 <div><small data-t="time">TIME</small><b id="time">-</b></div></div>
+<div id="result-actions" hidden>
+<button id="play-again" data-t="playAgain">Play again</button>
+<button id="change-setup" data-t="changeSetup">Change setup</button>
+<button id="main-menu" data-t="mainMenu">Main menu</button>
+</div>
 <div class="actions"><button id="restart" data-t="restart">Restart match</button>
+<button id="music" aria-pressed="true">Music</button>
 <button id="sound" aria-label="Sound" aria-pressed="true">♪</button></div>
 </aside>
 </section></main>

@@ -1,5 +1,5 @@
 import { createPiece } from "./pieces.js";
-import { squareCenter,motionPlan } from "./motion-plan.js";
+import { squareCenter,motionPlan,captureTime } from "./motion-plan.js";
 import { $ } from "./locale.js";
 
 let active=null;
@@ -13,6 +13,7 @@ function settleMotion() {
   if(!active)return;
   const old=active;
   active=null;
+  for(const timer of old.timers)clearTimeout(timer);
   for(const item of old.items){item.animation?.cancel();item.node.remove();}
   $("board").querySelectorAll(".moving-target").forEach(node=>node.classList.remove("moving-target"));
   old.resolve();
@@ -43,14 +44,16 @@ function ripple(square,human,delay){
     {opacity:0,transform:"translate(-50%,-50%) scale(1.5)"}],
     {duration:270,delay,fill:"both",easing:"ease-out"},true);
 }
-export function animateMove({path,value,human,captures=[],promoted=false}){
+export function animateMove({path,value,human,captures=[],promoted=false},cue=()=>{}){
   settleMotion();
-  if(reduce()||path.length<2||!Element.prototype.animate)return;
+  if(reduce()||path.length<2||!Element.prototype.animate){
+    cue(promoted?"promotion":captures.length?"capture":"move");return;
+  }
   const plan=motionPlan(path,human);
   const target=path.at(-1);
   let resolve;
   const done=new Promise(r=>resolve=r);
-  active={target,items:[],done,resolve};
+  active={target,items:[],timers:[],done,resolve};
   const owner=active;
   layer().dataset.motionPath=path.join("-");
   layer().dataset.motionDuration=String(plan.duration);
@@ -63,17 +66,19 @@ export function animateMove({path,value,human,captures=[],promoted=false}){
     victimGhost.classList.add("moving-piece");
     victimGhost.style.left=point.x+"%";
     victimGhost.style.top=point.y+"%";
-    const delay=plan.hopDuration*(victim.hop+.45);
+    const delay=captureTime(path,victim.square,victim.hop,human,plan.hopDuration);
     add(victimGhost,[{opacity:1,transform:"translate(-50%,-50%)"},
       {opacity:0,transform:"translate(-50%,-50%) scale(.5)"}],
       {duration:140,delay,fill:"both",easing:"ease-in"},true);
     ripple(victim.square,human,delay);
+    owner.timers.push(setTimeout(()=>{if(active===owner)cue("capture");},delay));
   }
   $("board").querySelector('[data-square="'+target+'"]')?.classList.add("moving-target");
   animation.finished.then(()=>{
     if(active!==owner)return;
     layer().dataset.completedPath=path.join("-");
     settleMotion();
+    cue(promoted?"promotion":"move");
     if(promoted){
       const piece=$("board").querySelector('[data-square="'+target+'"] .king');
       piece?.animate([{filter:"brightness(2)",scale:"1.2"},{filter:"brightness(1)",scale:"1"}],

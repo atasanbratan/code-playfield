@@ -30,7 +30,11 @@ export function showStatus(game,key){
   const local=game.mode==="local",practice=!local&&game.skill===1;
   $("match-mode").textContent=t(local?"local":"versusAI");
   $("match-rule").textContent=t(game.variant)+(local?"":" · "+game.skill+"/10");
-  $("search-stats").hidden=local;
+  $("search-stats").hidden=local||game.finished;
+  $("rule-note").hidden=Boolean(game.finished);
+  $("restart").hidden=Boolean(game.finished);
+  $("result-actions").hidden=!game.finished;
+  $("match").dataset.result=game.finished?key:"";
   $("human-name").textContent=t(local?(game.human===0?"black":"white"):"you");
   $("rival-name").textContent=t(local?(game.human===0?"white":"black"):practice?"practiceBot":"bot");
   $("opponent-badge").textContent=local?t("localBadge"):practice?t("practiceBadge"):"NNUE";
