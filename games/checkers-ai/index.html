@@ -8,6 +8,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="./logo.svg">
 <link rel="stylesheet" media="print" data-game-style href="./styles/main.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/polish.css">
 <link rel="stylesheet" href="../../pwa/game-loading.css">
 <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -30,7 +31,8 @@
 <div class="table">
 <div class="player"><span class="disc rival"></span><div><b data-t="bot">NEURAL OPPONENT</b>
 <small id="bot-count">12</small></div><span class="badge">NNUE</span></div>
-<div id="board" role="group" aria-label="Checkers board"></div>
+<div class="board-wrap"><div id="board" role="group" aria-label="Checkers board"></div>
+<div id="motion-layer" aria-hidden="true"></div></div>
 <div class="player"><span class="disc human"></span><div><b data-t="you">YOU</b>
 <small id="you-count">12</small></div><span id="turn-chip" class="badge">YOUR TURN</span></div>
 </div>

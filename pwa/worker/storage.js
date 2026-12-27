@@ -8,7 +8,7 @@ const metadataCacheName = prefix + "metadata";
 const urlFor = path => new URL(path, appScope).href;
 const objectKey = file => urlFor("pwa/object/" + file[1] + "/" + file[0].split(".").pop());
 const packageKey = id => urlFor("pwa/package/" + id);
-const textFile = path => /\.(html|css|js|svg|webmanifest)$/.test(path);
+const textFile = path => /\.(html|css|js|svg|webmanifest|txt)$/.test(path);
 
 async function digestBytes(data) {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));

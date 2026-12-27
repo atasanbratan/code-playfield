@@ -65,7 +65,7 @@ aside{max-width:min(94vw,560px);padding:7px}
 }
 @media(max-height:440px) and (min-aspect-ratio:1/1){
 main{gap:2px;padding:3px 8px}header{height:27px}.arena{gap:10px}
-#board{width:min(65vw,calc(100dvh - 100px))}.player .disc{width:17px}
+#board{width:min(65vw,calc(100dvh - 118px))}.player .disc{width:17px}
 aside{padding:7px}.settings{margin-top:4px;gap:4px}#status{padding:4px;min-height:22px}
 #rule-note{margin:5px 0;font-size:10px}.actions{margin-top:5px}#restart,#sound{min-height:27px}
 }

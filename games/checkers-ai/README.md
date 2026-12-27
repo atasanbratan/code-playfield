@@ -24,3 +24,8 @@ Copyright (c) 2026 atasanbratan.
 
 The supplied networks were trained by heuristic bootstrap and iterative self-play, not an
 imported third-party dataset, according to the original trainer and its documentation.
+
+## Game feel
+
+- A bounded, independent overlay animates every hop. Bot search starts while the human piece travels.
+- Valid next input settles current motion; restart cancels overlays and worker. Reduced-motion follows OS preference.
