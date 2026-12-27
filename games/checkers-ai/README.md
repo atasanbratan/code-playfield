@@ -29,3 +29,9 @@ imported third-party dataset, according to the original trainer and its document
 
 - A bounded, independent overlay animates every hop. Bot search starts while the human piece travels.
 - Valid next input settles current motion; restart cancels overlays and worker. Reduced-motion follows OS preference.
+
+## Main menu
+
+- The game starts at a dedicated setup screen. Choose AI or local two-player, then English or Russian rules.
+- AI difficulty, selected modes, language and sound persist on the device. The current match is retained while navigating back to the menu in the current page; choosing New match explicitly replaces it.
+- An AI search already in progress may complete silently while the menu is open. A not-yet-started search waits for Resume; replacing the game cancels the old worker.

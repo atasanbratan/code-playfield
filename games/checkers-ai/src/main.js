@@ -6,34 +6,32 @@ import { cue } from "./audio.js";
 import { animateMove,finishMotion,settled } from "./motion.js";
 import { describeMotion } from "./turn-motion.js";
 import { restoreLanguage,changeLanguage,showStatus } from "./presentation.js";
+import { settings,isHome,showHome,refreshMenu,setupMenu } from "./menu.js";
+import { nextTurn } from "./session.js";
 
-let game,engine,serial=0,enabled=true;
-const sound=name=>{if(enabled)cue(name);};
-function render(){draw(game,select);showStatus(game,game.status);}
-function status(key){showStatus(game,key);}
+let game,engine,serial=0;
+const sound=name=>{if(settings.sound&&!isHome())cue(name);};
+function render(){
+  if(game){draw(game,select);showStatus(game,game.status);}
+  if(isHome())refreshMenu(game);
+}
+function fail(token){if(token===serial){game.failed=true;game.busy=true;game.status="error";render();}}
 restoreLanguage();
-$("language").onchange=()=>{changeLanguage();render();};
-$("sound").onclick=()=>{
-  enabled=!enabled;
-  $("sound").textContent=enabled?"\u266A":"\u00D7";
-  $("sound").setAttribute("aria-pressed",String(enabled));
-};
-async function start(){
+$("language").onchange=()=>{changeLanguage();render();refreshMenu(game);};
+async function start(config){
   const token=++serial;
-  finishMotion();
-  engine?.close();
-  engine=createEngine();
-  const variant=$("rules").value;
-  game={variant,human:variant==="russian"?1:0,prefix:[],moves:[],busy:true,status:"load"};
-  status("load");
-  for(const id of ["depth","nodes","time"]) $(id).textContent="\u2014";
+  finishMotion();engine?.close();engine=createEngine();
+  game={...config,prefix:[],moves:[],busy:true,status:"load"};
+  $("board").replaceChildren();
+  render();
+  for(const id of ["depth","nodes","time"]) $(id).textContent="—";
   try {
-    await engine.call("variant",{name:variant});
+    await engine.call("variant",{name:game.variant});
     if(token!==serial)return;
     const board=await engine.call("start");
     if(token!==serial)return;
     game.board=board;await refresh(token);
-  }catch {if(token===serial)status("error");}
+  }catch{fail(token);}
 }
 async function refresh(token){
   const moves=await engine.call("moves",{board:game.board});
@@ -41,21 +39,15 @@ async function refresh(token){
   game.moves=moves;
   const result=await engine.call("result",{board:game.board});
   if(token!==serial)return;
-  if(result!=="ongoing"){
-    const humanName=game.human===0?"black":"white";
-    game.status=result==="draw"?"draw":result===humanName?"won":"lost";
-    game.busy=true;render();return;
-  }
-  if(game.board.turn!==game.human){await bot(token);return;}
-  game.busy=false;
-  game.status=moves.some(m=>m.captures.length)?"capture":"turn";
+  const decision=nextTurn(game,result,isHome());
+  Object.assign(game,decision);
   render();
+  if(decision.search)await bot(token);
 }
 async function select(s){
-  if(game.busy)return;
+  if(!game||game.busy||isHome())return;
   if(game.prefix.length&&nextHops(game.moves,game.prefix).includes(s)){
-    finishMotion();
-    game.prefix.push(s);
+    finishMotion();game.prefix.push(s);
     const move=matchingMove(game.moves,game.prefix);
     const chosen=move??game.moves.find(m=>game.prefix.every((square,i)=>m.path[i]===square));
     const motion=describeMotion(game,chosen,game.prefix.slice(-2));
@@ -64,8 +56,7 @@ async function select(s){
     animateMove(motion);sound("capture");return;
   }
   if(game.prefix.length<2){
-    finishMotion();
-    game.prefix=game.moves.some(m=>m.from===s)?[s]:[];
+    finishMotion();game.prefix=game.moves.some(m=>m.from===s)?[s]:[];
     if(game.prefix.length)sound("select");
     render();
   }
@@ -76,22 +67,32 @@ async function apply(move,token,motion=describeMotion(game,move,move.path)){
     const board=await engine.call("apply",{board:game.board,move});
     if(token!==serial)return;
     game.board=board;game.last=move;
-    render();animateMove(motion);
+    render();
+    if(!isHome())animateMove(motion);
     sound(motion.promoted?"promotion":motion.captures.length?"capture":"move");
     await refresh(token);
-  }catch{if(token===serial)status("error");}
+  }catch{fail(token);}
 }
 async function bot(token){
-  game.busy=true;game.status="thinking";render();
-  const skill=Number($("skill").value);
-  const info=await engine.call("best",{board:game.board,opts:{skillLevel:skill,maxDepth:24,maxTimeMs:150+skill*55}});
-  await settled();
-  if(token!==serial)return;
-  $("depth").textContent=info.depth;
-  $("nodes").textContent=info.nodes.toLocaleString();
-  $("time").textContent=Math.round(info.elapsed??0)+" ms";
-  await apply(info.move,token);
+  game.busy=true;game.waitingBot=false;game.status="thinking";render();
+  const skill=game.skill;
+  try{
+    const info=await engine.call("best",{board:game.board,opts:{skillLevel:skill,maxDepth:24,maxTimeMs:150+skill*55}});
+    await settled();
+    if(token!==serial)return;
+    $("depth").textContent=info.depth;
+    $("nodes").textContent=info.nodes.toLocaleString();
+    $("time").textContent=Math.round(info.elapsed??0)+" ms";
+    await apply(info.move,token);
+  }catch{fail(token);}
 }
-$("restart").onclick=start;
-$("rules").onchange=start;
-await start();
+function menu(){
+  finishMotion();
+  showHome(game);
+}
+function resume(){
+  render();
+  if(game?.waitingBot)void bot(serial);
+}
+$("restart").onclick=()=>{if(game)start({mode:game.mode,variant:game.variant,skill:game.skill,human:game.human});};
+setupMenu({start,resume,menu});

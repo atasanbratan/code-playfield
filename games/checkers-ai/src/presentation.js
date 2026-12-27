@@ -1,7 +1,7 @@
 import { $,t,localize } from "./locale.js";
 export function restoreLanguage(){
   let saved="en";
-  try { saved=localStorage.getItem("checkers-language"); } catch {}
+  try {saved=localStorage.getItem("checkers-language");} catch {}
   localize(saved==="ru"?"ru":"en");
   $("language").value=document.documentElement.lang;
 }
@@ -9,10 +9,14 @@ export function changeLanguage(){
   try {localStorage.setItem("checkers-language",$("language").value);} catch {}
   localize($("language").value);
 }
+export function matchLabel(game,key){
+  if(game.mode!=="local"||!game.board)return t(key);
+  const side=game.board.turn===0?"black":"white";
+  return t(key==="turn"?side+"Turn":key==="capture"?side+"Capture":key);
+}
 export function showStatus(game,key){
   game.status=key;
-  const status=$("status");
-  const label=t(key);
+  const status=$("status"),label=matchLabel(game,key);
   if(status.textContent!==label){
     status.textContent=label;
     if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -23,4 +27,11 @@ export function showStatus(game,key){
   $("turn-chip").textContent=label;
   $("rule-note").textContent=t(game.variant==="russian"?"ruRules":"enRules");
   $("board").dataset.turn=key==="thinking"?"bot":["turn","capture","continue"].includes(key)?"human":"none";
+  const local=game.mode==="local";
+  $("match-mode").textContent=t(local?"local":"versusAI");
+  $("match-rule").textContent=t(game.variant)+(local?"":" · "+game.skill+"/10");
+  $("search-stats").hidden=local;
+  $("human-name").textContent=t(local?(game.human===0?"black":"white"):"you");
+  $("rival-name").textContent=t(local?(game.human===0?"white":"black"):"bot");
+  $("opponent-badge").textContent=local?t("localBadge"):"NNUE";
 }
