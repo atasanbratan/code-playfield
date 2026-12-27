@@ -8,6 +8,7 @@ import { describeMotion } from "./turn-motion.js";
 import { restoreLanguage,changeLanguage,showStatus } from "./presentation.js";
 import { settings,isHome,showHome,refreshMenu,setupMenu } from "./menu.js";
 import { nextTurn } from "./session.js";
+import { chooseBotMove } from "./bot-move.js";
 
 let game,engine,serial=0;
 const sound=name=>{if(settings.sound&&!isHome())cue(name);};
@@ -75,9 +76,8 @@ async function apply(move,token,motion=describeMotion(game,move,move.path)){
 }
 async function bot(token){
   game.busy=true;game.waitingBot=false;game.status="thinking";render();
-  const skill=game.skill;
   try{
-    const info=await engine.call("best",{board:game.board,opts:{skillLevel:skill,maxDepth:24,maxTimeMs:150+skill*55}});
+    const info=await chooseBotMove(engine,game);
     await settled();
     if(token!==serial)return;
     $("depth").textContent=info.depth;

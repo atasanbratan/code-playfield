@@ -11,6 +11,7 @@ function update(soundChanged=false){
   $("skill").value=String(settings.skill);
   $("difficulty-row").hidden=settings.mode==="local";
   $("skill-detail").textContent=t("skillHints")[settings.skill-1];
+  document.querySelector('[data-t="aiDetail"]').textContent=t(settings.skill===1?"practiceDetail":"aiDetail");
   for(const id of ["sound","menu-sound"]){
     $(id).textContent=settings.sound?"\u266A":"\u00D7";
     $(id).setAttribute("aria-pressed",String(settings.sound));

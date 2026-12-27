@@ -10,7 +10,7 @@ export function changeLanguage(){
   localize($("language").value);
 }
 export function matchLabel(game,key){
-  if(game.mode!=="local"||!game.board)return t(key);
+  if(game.mode!=="local"||!game.board)return t(game.skill===1&&key==="thinking"?"practiceThinking":key);
   const side=game.board.turn===0?"black":"white";
   return t(key==="turn"?side+"Turn":key==="capture"?side+"Capture":key);
 }
@@ -27,11 +27,11 @@ export function showStatus(game,key){
   $("turn-chip").textContent=label;
   $("rule-note").textContent=t(game.variant==="russian"?"ruRules":"enRules");
   $("board").dataset.turn=key==="thinking"?"bot":["turn","capture","continue"].includes(key)?"human":"none";
-  const local=game.mode==="local";
+  const local=game.mode==="local",practice=!local&&game.skill===1;
   $("match-mode").textContent=t(local?"local":"versusAI");
   $("match-rule").textContent=t(game.variant)+(local?"":" · "+game.skill+"/10");
   $("search-stats").hidden=local;
   $("human-name").textContent=t(local?(game.human===0?"black":"white"):"you");
-  $("rival-name").textContent=t(local?(game.human===0?"white":"black"):"bot");
-  $("opponent-badge").textContent=local?t("localBadge"):"NNUE";
+  $("rival-name").textContent=t(local?(game.human===0?"white":"black"):practice?"practiceBot":"bot");
+  $("opponent-badge").textContent=local?t("localBadge"):practice?t("practiceBadge"):"NNUE";
 }

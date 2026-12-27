@@ -45,8 +45,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
   },
   games: {
   "checkers-ai": {
-    "version": "f5946439919549b649ca2733c5042fba",
-    "bytes": 113332,
+    "version": "38ea08a44563ff00047be47395c7c68b",
+    "bytes": 114538,
     "manifest": "pwa/catalog/checkers-ai.txt"
   },
   "gravity-shift": {
