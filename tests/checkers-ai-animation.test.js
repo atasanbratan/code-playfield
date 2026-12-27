@@ -22,11 +22,11 @@ test("each multijump landing appears exactly and duration stays bounded",()=>{
   assert.ok(plan.duration<=680);
 });
 test("Russian mid-jump promotion preserves the king for the next hop",()=>{
-  const cells=new Int8Array(32);cells[21]=1;cells[24]=3;cells[25]=3;
-  const move={from:21,to:12,path:[21,28,12],captures:[24,25],promo:true};
-  const game={board:{cells},human:1,variant:"russian",prefix:[21,28,12]};
-  const next=describeMotion(game,move,[28,12]);
+  const cells=new Int8Array(32);cells[21]=1;cells[25]=3;cells[26]=3;
+  const move={from:21,to:23,path:[21,30,23],captures:[25,26],promo:true};
+  const game={board:{cells},human:1,variant:"russian",prefix:[21,30,23]};
+  const next=describeMotion(game,move,[30,23]);
   assert.equal(next.value,2);
-  assert.deepEqual(next.captures,[{square:25,hop:0,value:3}]);
+  assert.deepEqual(next.captures,[{square:26,hop:0,value:3}]);
   assert.ok(next.promoted);
 });
