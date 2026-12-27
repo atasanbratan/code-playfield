@@ -8,5 +8,25 @@
     "version": "three@0.188.0",
     "reason": "Unmodified MIT-licensed upstream browser distribution; excluded from authored-code formatting only.",
     "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+  },
+  "games/checkers-ai/vendor/checkers-ai.js": {
+    "version": "checkers-ai@6ca6484-local-2026-12-26",
+    "reason": "Unmodified user-provided engine distribution and trained NNUE weights; byte-pinned for parity.",
+    "sha256": "5a6daf91a63c7f57872f0672da55278359e01bb4baae55ccc7545598b4a3bd0b"
+  },
+  "games/checkers-ai/vendor/weights-russian.js": {
+    "version": "checkers-ai@6ca6484-local-2026-12-26",
+    "reason": "Unmodified user-provided engine distribution and trained NNUE weights; byte-pinned for parity.",
+    "sha256": "5e7a5cb4800cc9a2e86deedc4d753882c4f2ecc4f55890ba4bc0a418b464124b"
+  },
+  "games/checkers-ai/vendor/weights.js": {
+    "version": "checkers-ai@6ca6484-local-2026-12-26",
+    "reason": "Unmodified user-provided engine distribution and trained NNUE weights; byte-pinned for parity.",
+    "sha256": "e6ebc58d8481013a87a5afd67fc5c0b87d1bbd80b06fbbdc99b6f993af038cf6"
+  },
+  "games/checkers-ai/vendor/worker.js": {
+    "version": "checkers-ai@6ca6484-local-2026-12-26",
+    "reason": "Unmodified user-provided engine distribution and trained NNUE weights; byte-pinned for parity.",
+    "sha256": "d801e4e9ef7e6b9dda9ab97b38ffaf5941a1a98dfe41ab7503ebc5ae762737f0"
   }
 }

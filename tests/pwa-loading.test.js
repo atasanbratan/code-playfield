@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { askWorker, prepareGame, progressDetails } from "../pwa/loading-flow.js";
 
-const ids = ["gravity-shift", "orbital-shield", "lake-and-laurel", "moonlit-glass", "sunvault"];
+const ids = (await readdir("games", { withFileTypes: true }))
+  .filter(entry => entry.isDirectory()).map(entry => entry.name);
 
-test("all five game entry pages expose a loading panel before the game script", async () => {
+test("all game entry pages expose a loading panel before the game script", async () => {
   for (const id of ids) {
     const html = await readFile("games/" + id + "/index.html", "utf8");
     const panel = html.indexOf('id="game-loading"');

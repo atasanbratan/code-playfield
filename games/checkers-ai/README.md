@@ -1,0 +1,26 @@
+# Checkers AI
+A bilingual mobile checkers game using the user's existing neural network engine, not a replacement bot.
+
+- English and Russian draughts; both original quantized NNUE weights included. Human moves first (black in English, white in Russian).
+- Difficulty 1–10 uses original search skill caps/noise; worker keeps search off the UI thread.
+- Select a legal piece, then each highlighted landing square. Multi-jump paths are distinguished; the Russian preview retains captured blockers until the complete move commits.
+- The existing engine declares a draw after 80 quiet plies. It does not implement every tournament draw rule.
+- Original distribution copied verbatim from the original Checkers AI browser distribution (working tree snapshot 2026-12-26, HEAD 6ca6484). Source parity 400 positions per rule set and seven perft depths passed. No training checkpoint or unrelated files included.
+
+## Licensing
+
+Copyright (c) 2026 atasanbratan.
+
+- The game interface (index.html, src/, styles/, logo.svg) and the two Checkers-specific hub artwork
+  files are covered by [MIT](LICENSE-MIT.txt).
+- The four distributed engine, worker and trained NNUE weight JavaScript files under vendor/
+  are covered separately by [PolyForm Noncommercial 1.0.0](vendor/LICENSE-NONCOMMERCIAL.txt).
+  The AI component is source-available, not OSI open source.
+  Personal and educational use are permitted as specified in that license; separate permission
+  from the rights holder is required for commercial use outside its terms.
+- No repository-wide license is granted by these notices. Third-party dependencies retain
+  their own licenses. All rights not granted are retained by their respective holders.
+- For commercial licensing, contact the rights holder through the atasanbratan GitHub profile.
+
+The supplied networks were trained by heuristic bootstrap and iterative self-play, not an
+imported third-party dataset, according to the original trainer and its documentation.

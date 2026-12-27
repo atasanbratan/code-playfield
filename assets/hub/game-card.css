@@ -18,6 +18,7 @@
 .game-card.lake { --accent: #cbe6aa; }
 .game-card.moon { --accent: #ffcf73; }
 .game-card.sun { --accent: #ecc879; }
+.game-card.checkers { --accent: #d8b66e; }
 @media (hover: hover) {
   .game-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 }

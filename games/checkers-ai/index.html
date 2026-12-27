@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15201f">
+<title>Checkers AI | Code Playfield</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" media="print" data-game-style href="./styles/main.css">
+<link rel="stylesheet" href="../../pwa/game-loading.css">
+<link rel="stylesheet" href="../../pwa/game-interaction.css">
+</head>
+<body data-game-launch aria-busy="true">
+<section id="game-loading" data-game="checkers-ai" style="--load-accent:#d8b66e" aria-label="Game loading">
+<div class="cp-load-panel">
+<img class="cp-load-logo" src="./logo.svg" alt="">
+<p class="cp-load-brand">Code Playfield</p>
+<h1>Checkers AI</h1><p role="status" aria-live="polite">Preparing game assets...</p>
+<progress max="1" aria-label="Game asset progress"></progress>
+<div class="cp-load-actions">
+<a class="cp-load-retry" href="">Retry</a>
+<button class="cp-load-online" type="button" hidden>Play online</button>
+<a href="../../">Games</a></div></div></section>
+<main>
+<header><a href="../../" data-t="games">← Games</a><span class="brand">CHECKERS <b>AI</b></span>
+<select id="language" aria-label="Language">
+<option value="en">EN</option><option value="ru">RU</option></select></header>
+<section class="arena">
+<div class="table">
+<div class="player"><span class="disc rival"></span><div><b data-t="bot">NEURAL OPPONENT</b>
+<small id="bot-count">12</small></div><span class="badge">NNUE</span></div>
+<div id="board" role="group" aria-label="Checkers board"></div>
+<div class="player"><span class="disc human"></span><div><b data-t="you">YOU</b>
+<small id="you-count">12</small></div><span id="turn-chip" class="badge">YOUR TURN</span></div>
+</div>
+<aside>
+<div id="status" role="status" aria-live="polite">Preparing…</div>
+<div class="settings">
+<label><span data-t="rules">Rules</span><select id="rules">
+<option value="english" data-t="english">English</option>
+<option value="russian" data-t="russian">Russian</option></select></label>
+<label><span data-t="difficulty">Difficulty</span><select id="skill"></select></label>
+</div>
+<p id="rule-note"></p>
+<div class="stats"><div><small data-t="depth">DEPTH</small><b id="depth">—</b></div>
+<div><small data-t="nodes">NODES</small><b id="nodes">—</b></div>
+<div><small data-t="time">TIME</small><b id="time">—</b></div></div>
+<div class="actions"><button id="restart" data-t="restart">New game</button>
+<button id="sound" aria-label="Sound" aria-pressed="true">♪</button></div>
+</aside>
+</section></main>
+<script type="module" src="../../pwa/game-loading.js"></script>
+</body></html>
