@@ -1,0 +1,44 @@
+/* Player identity, remaining pieces and actual difficulty stay with the board. */
+#match .player{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;
+  gap:7px;padding:5px 8px;min-height:42px;flex:none;border:1px solid #526b5c;border-radius:9px;
+  background:linear-gradient(145deg,#2b4236,#1b3028);box-shadow:0 3px 9px #0003}
+#match .player[data-active=true]{border-color:#b9a369;background:linear-gradient(145deg,#384b35,#20362b)}
+#match .player .disc{width:26px;justify-self:center}
+#match .player .disc::after{content:"";position:absolute;inset:15%;border:1px solid #95db94;border-radius:50%;
+  box-shadow:0 0 3px #81e3a0}
+#match .player .disc.black::after{border-color:#9ff0df;box-shadow:0 0 3px #71d4c3}
+#match .player-copy{display:grid;gap:3px;min-width:0}
+#match .player-copy b{font-size:12px;font-weight:850;line-height:1;letter-spacing:.03em;
+  color:#f2e6c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#match .player-copy small{font-size:11px;line-height:1;color:#e6c986;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#match .player-count{display:grid;justify-items:center;gap:2px;min-width:30px;padding:0 4px;
+  border-left:1px solid #71806b55}
+#match .player-count strong{color:#f2e4bc;font-size:17px;line-height:1;font-weight:850;
+  font-variant-numeric:tabular-nums}
+#match .player-count span{font-size:8px;line-height:1;color:#afc3b4}
+#match .player .badge{max-width:none;padding:4px 6px;border-color:#5c735e;color:#aabfb1;
+  border-radius:5px;white-space:nowrap;font-size:9px;line-height:1;font-weight:800;background:#182b23}
+#match .player[data-active=true] .badge{color:#ffe2a5;background:#4a5236;border-color:#b49c5f}
+#match.spectator .player,#match.spectator .board-wrap{
+  width:min(100cqw,max(0px,calc(100cqh - 104px)),560px)}
+@media(max-aspect-ratio:1/1){
+  #match:not(.spectator) #board{width:min(94vw,calc(100dvh - 282px),560px)}
+}
+@media(max-height:640px) and (max-aspect-ratio:1/1), (max-height:440px) and (min-aspect-ratio:1/1){
+  #match .player{grid-template-columns:21px minmax(0,1fr) auto auto;min-height:32px;
+    padding:3px 4px;gap:4px}
+  #match .player .disc{width:21px}
+  #match .player-copy{gap:2px}
+  #match .player-copy b{font-size:10px}
+  #match .player-copy small{font-size:10px}
+  #match .player-count{min-width:20px;padding:0 3px}
+  #match .player-count strong{font-size:13px}
+  #match .player-count span{display:none}
+  #match .player .badge{font-size:8px;padding:3px 4px}
+  #match.spectator .player,#match.spectator .board-wrap{
+    width:min(100cqw,max(0px,calc(100cqh - 86px)),560px)}
+}
+@media(max-height:640px) and (max-aspect-ratio:1/1){
+  #match:not(.spectator) #board{width:min(94vw,calc(100dvh - 270px),560px)}
+}

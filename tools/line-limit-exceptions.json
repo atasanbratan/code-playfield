@@ -7,16 +7,16 @@
     "maxLines": 240,
     "reason": "Cohesive accessible game hub markup with six game cards and offline controls."
   },
-  "games/checkers-ai/index.html": {
-    "maxLines": 125,
-    "reason": "Cohesive accessible game setup and board markup; replay controls use a separate module."
-  },
-  "games/checkers-ai/src/main.js": {
-    "maxLines": 120,
-    "reason": "One match lifecycle coordinates worker, motion, human play, and separate spectator controller."
-  },
   "tools/lake-layout-audit.js": {
     "maxLines": 125,
     "reason": "One cohesive browser walk-through of every Lake & Laurel view and size."
+  },
+  "games/checkers-ai/index.html": {
+    "maxLines": 135,
+    "reason": "Cohesive accessible game setup, archive, navigation, board and player-card markup."
+  },
+  "games/checkers-ai/src/main.js": {
+    "maxLines": 160,
+    "reason": "Cohesive match lifecycle coordinates worker, motion, human play, archive commits and resume/replay."
   }
 }

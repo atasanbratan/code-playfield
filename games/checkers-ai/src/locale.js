@@ -1,7 +1,9 @@
 import { spectatorStrings } from "./spectator-locale.js";
+import { archiveStrings } from "./archive-locale.js";
+import { hudStrings } from "./hud-locale.js";
 const strings = {
   en:{
-    games:"\u2190 Games",bot:"NEURAL OPPONENT",you:"YOU",rules:"Rules",english:"English",
+    games:"Games",bot:"NEURAL OPPONENT",you:"YOU",rules:"Rules",english:"English",
     russian:"Russian",difficulty:"Difficulty",depth:"DEPTH",nodes:"NODES",time:"TIME",restart:"Restart match",
     thinking:"The neural network is thinking…",practiceThinking:"Choosing a legal move...",
     practiceBot:"PRACTICE BOT",practiceBadge:"PRACTICE",practiceDetail:"Random legal moves",
@@ -14,7 +16,7 @@ const strings = {
     skillHints:["Random legal moves, no deep search.",
       "Relaxed match","Notice tactics","Develop your game","Challenge yourself",
       "Sharper play","Strong tactics","Deep calculation","Advanced strategy","Strongest search"],
-    menuBack:"\u2190 Menu",eyebrow:"THE STRATEGY CLUB",tagline:"A board, a rival, and your next move.",
+    menuBack:"Menu",eyebrow:"THE STRATEGY CLUB",tagline:"A board, a rival, and your next move.",
     setup:"SET UP YOUR MATCH",gameMode:"Game mode",versusAI:"Vs AI",aiDetail:"Trained neural opponent",
     local:"2 players",localDetail:"Share this device",englishDetail:"Short kings · black first",
     russianDetail:"Flying kings · white first",play:"Play",newMatch:"New match",resume:"Resume match",
@@ -24,7 +26,7 @@ const strings = {
     blackWon:"Black wins",whiteWon:"White wins",localBadge:"LOCAL"
   },
   ru:{
-    games:"\u2190 Игры",bot:"НЕЙРОСЕТЬ",you:"ВЫ",rules:"Правила",english:"Английские",
+    games:"Игры",bot:"НЕЙРОСЕТЬ",you:"ВЫ",rules:"Правила",english:"Английские",
     russian:"Русские",difficulty:"Сложность",depth:"ГЛУБИНА",nodes:"УЗЛЫ",time:"ВРЕМЯ",restart:"Начать заново",
     thinking:"Нейросеть думает…",practiceThinking:"Выбор допустимого хода...",
     practiceBot:"УЧЕБНЫЙ БОТ",practiceBadge:"ТРЕНИРОВКА",practiceDetail:"Случайные допустимые ходы",
@@ -37,7 +39,7 @@ const strings = {
     skillHints:["Случайные допустимые ходы, без глубокого поиска.",
       "Спокойная игра","Учитесь видеть тактику","Развивайте игру","Бросьте себе вызов",
       "Более точная игра","Сильная тактика","Глубокий расчёт","Продвинутая стратегия","Самый сильный поиск"],
-    menuBack:"\u2190 Меню",eyebrow:"КЛУБ СТРАТЕГИИ",tagline:"Доска, соперник и ваш следующий ход.",
+    menuBack:"Меню",eyebrow:"КЛУБ СТРАТЕГИИ",tagline:"Доска, соперник и ваш следующий ход.",
     setup:"НАСТРОЙКА ПАРТИИ",gameMode:"Режим игры",versusAI:"Против ИИ",aiDetail:"Обученная нейросеть",
     local:"2 игрока",localDetail:"На одном устройстве",englishDetail:"Короткая дамка · чёрные",
     russianDetail:"Дальняя дамка · белые",play:"Играть",newMatch:"Новая партия",resume:"Продолжить",
@@ -47,8 +49,8 @@ const strings = {
     blackWon:"Чёрные победили",whiteWon:"Белые победили",localBadge:"ВДВОЁМ"
   }
 };
-export const t=key=>strings[document.documentElement.lang][key]??
-  spectatorStrings[document.documentElement.lang][key];
+export const t=key=>hudStrings[document.documentElement.lang][key]??archiveStrings[document.documentElement.lang][key]??
+  strings[document.documentElement.lang][key]??spectatorStrings[document.documentElement.lang][key];
 export const $=id=>document.getElementById(id);
 export function localize(lang){
   document.documentElement.lang=lang;

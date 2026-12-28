@@ -34,6 +34,19 @@ imported third-party dataset, according to the original trainer and its document
 
 - The game starts at a dedicated setup screen. Choose AI, local two-player, or AI vs AI, then English or Russian rules.
 - AI vs AI lets independently selected levels 1–10 play the same rule set. Both sides use the real search engine (level 1 is random legal moves).
-- Pause at a turn boundary, step backward or forward through the exact played positions, resume, or adjust playback speed (0.5×–4×). The next move at the end of history is calculated by the current bot. Replay does not reroll searched moves. Speed changes the move interval and movement animation; a stronger bot may still take time to calculate. The completed contest remains available from Resume match until a new match replaces it.
-- AI difficulty, selected modes, language and sound persist on the device. The current match is retained while navigating back to the menu in the current page; choosing New match explicitly replaces it.
+- Pause at a turn boundary, step backward or forward through the exact played positions, resume, or adjust playback speed (0.5×–4×). The next move at the end of history is calculated by the current bot. Replay does not reroll searched moves. Speed changes the move interval and movement animation; a stronger bot may still take time to calculate. The completed contest remains available in Saved games.
+- AI difficulty, selected modes, language and sound persist on the device. Every newly started match is stored on this device, with one snapshot per completed turn. Resume match restores the latest incomplete match after a reload. New match starts a separate archive record without deleting the old one.
 - An AI search already in progress may complete silently while the menu is open. A not-yet-started search waits for Resume; replacing the game cancels the old worker.
+
+## Saved games and mandatory-capture guidance
+
+- Required captures show only legal landing markers, without changing the
+  capturing piece's normal finish or its board square. A single eligible piece is automatically
+  selected. Multiple eligible pieces show all legal first-hop landings until one is selected;
+  shared landings require a choice. During a multi-jump, the guidance follows the same piece.
+  Rules remain unchanged.
+- Saved games lists past and current matches across all three modes. Playback starts from the
+  original board, supports previous/next, pause/resume, 0.5x-4x and From start, and never runs AI.
+  A partial match stops at its last saved turn. Multi-jumps are recorded after the complete turn.
+- Games are local to this browser/device and origin. Clearing browser storage erases them; quota
+  failures display a warning. No match history existed in older versions and cannot be reconstructed.

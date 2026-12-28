@@ -1,5 +1,6 @@
 import { nextHops, preview } from "./move-path.js";
-import { $ } from "./locale.js";
+import { $,t } from "./locale.js";
+import { captureSquares,captureHops,landingSources } from "./capture-focus.js";
 import { createPiece } from "./pieces.js";
 import { hiddenSquare } from "./motion.js";
 export function draw(game,onClick) {
@@ -7,6 +8,9 @@ export function draw(game,onClick) {
   if (!board) return;
   const {shown,captured}=preview(board.cells,moves,prefix,variant==="russian");
   const targets=nextHops(moves,prefix);
+  const blocked=game.busy||game.replay||game.mode==="spectator";
+  const focusSquares=captureSquares(moves,prefix,blocked);
+  const hops=captureHops(moves,prefix,blocked);
   const nodes=[];
   const focus=document.activeElement?.dataset.square;
   for(let i=0;i<64;i++) {
@@ -22,12 +26,22 @@ export function draw(game,onClick) {
       sq.dataset.square=n;
       sq.setAttribute("aria-label",String.fromCharCode(97+c)+(8-r));
       if(prefix.at(-1)===n) sq.classList.add("selected");
-      if(prefix.length&&targets.includes(n)) sq.classList.add("target");
-      if(!game.busy&&!prefix.length&&targets.includes(n))sq.classList.add("available");
+      if(!blocked&&prefix.length&&targets.includes(n))sq.classList.add("target");
+      const sources=landingSources(hops,n);
+      if(sources.length){
+        sq.classList.add("target","capture-target");
+        if(sources.length>1)sq.classList.add("capture-shared");
+        sq.setAttribute("aria-label",sq.getAttribute("aria-label")+" - "+t("captureLanding"));
+      }
+      if(!game.busy&&!prefix.length&&targets.includes(n)&&!focusSquares.length)sq.classList.add("available");
+      if(focusSquares.includes(n)){
+        sq.classList.add("capture-required");
+        sq.setAttribute("aria-label",sq.getAttribute("aria-label")+" — "+t("captureFocus"));
+      }
       if(last&&[last.from,last.to].includes(n)) sq.classList.add("last");
       if(hiddenSquare()===n)sq.classList.add("moving-target");
       if(v)sq.append(createPiece(v,captured.includes(n)));
-      sq.disabled=game.mode==="spectator";
+      sq.disabled=game.mode==="spectator"||Boolean(game.replay);
       sq.onclick=()=>onClick(n);
     }
     nodes.push(sq);

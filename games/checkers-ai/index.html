@@ -15,6 +15,8 @@
 <link rel="stylesheet" media="print" data-game-style href="./styles/result.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/spectator.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/control-deck.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/archive.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/player-hud.css">
 <link rel="stylesheet" href="../../pwa/game-loading.css">
 <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -30,8 +32,11 @@
 <button class="cp-load-online" type="button" hidden>Play online</button>
 <a href="../../">Games</a></div></div></section>
 <main>
-<header><a id="hub" href="../../" data-t="games">← Games</a>
-<button id="back-menu" class="plain" data-t="menuBack" hidden>← Menu</button>
+<header><a id="hub" class="nav-back" href="../../">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 5 6 10l5 5M6 10h9"/></svg><span data-t="games">Games</span></a>
+<button id="back-menu" class="nav-back" type="button" hidden>
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 5 6 10l5 5M6 10h9"/></svg>
+<span data-t="menuBack">Menu</span></button>
 <span class="brand">CHECKERS <b>AI</b></span>
 <div id="language" role="group" aria-label="Language">
 <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
@@ -42,6 +47,7 @@
 <div class="hero-copy"><p class="eyebrow" data-t="eyebrow">THE STRATEGY CLUB</p>
 <h1>Checkers <em>AI</em></h1><p data-t="tagline">A board, a rival, and your next move.</p></div>
 <span class="hero-badge">NNUE · 8 × 8</span>
+<button id="archive-button" type="button" data-t="savedGames">Saved games</button>
 </div>
 <div class="setup">
 <p class="eyebrow" data-t="setup">SET UP YOUR MATCH</p>
@@ -70,14 +76,25 @@
 <p id="resume-note" class="resume-note" hidden></p>
 </div>
 </section>
+<section id="archive" hidden aria-label="Saved games">
+<h1 data-t="savedGamesTitle">YOUR GAME ARCHIVE</h1><p data-t="archiveSubtitle"></p>
+<p id="archive-empty" data-t="archiveEmpty" hidden></p><div id="archive-list"></div>
+<div id="archive-pages" hidden><button id="archive-prev" data-t="previous">Previous</button>
+<span id="archive-page"></span><button id="archive-next" data-t="next">Next</button></div>
+</section>
+<p id="archive-warning" role="status" data-t="archiveWarning" hidden></p>
 <section class="arena" id="match" hidden>
 <div class="table">
-<div class="player"><span class="disc rival"></span><div><b id="rival-name" data-t="bot">NEURAL OPPONENT</b>
-<small id="bot-count">12</small></div><span id="opponent-badge" class="badge">NNUE</span></div>
+<div class="player" id="rival-player"><span class="disc rival" aria-hidden="true"></span>
+<div class="player-copy"><b id="rival-name" data-t="hudNeural">Neural AI</b><small id="rival-detail"></small></div>
+<div class="player-count"><strong id="bot-count">12</strong><span data-t="hudPieces">Pieces</span></div>
+<span id="opponent-badge" class="badge">AI</span></div>
 <div class="board-wrap"><div id="board" role="group" aria-label="Checkers board"></div>
 <div id="motion-layer" aria-hidden="true"></div></div>
-<div class="player"><span class="disc human"></span><div><b id="human-name" data-t="you">YOU</b>
-<small id="you-count">12</small></div><span id="turn-chip" class="badge">YOUR TURN</span></div>
+<div class="player" id="human-player"><span class="disc human" aria-hidden="true"></span>
+<div class="player-copy"><b id="human-name" data-t="you">YOU</b><small id="human-detail"></small></div>
+<div class="player-count"><strong id="you-count">12</strong><span data-t="hudPieces">Pieces</span></div>
+<span id="turn-chip" class="badge">Turn</span></div>
 </div>
 <aside>
 <div class="match-meta"><span id="match-mode"></span><span id="match-rule"></span></div>

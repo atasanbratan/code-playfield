@@ -1,11 +1,11 @@
 // One immutable snapshot per completed turn. Replay never searches again.
-export function createPlayback(initial, compute, show, onError) {
-  const history = [initial];
-  let index = 0, speed = 1, playing = false, thinking = false;
+export function createPlayback(initial, compute, show, onError, options={}) {
+  const history = [...(options.history??[initial])];
+  let index = options.fromEnd?history.length-1:0, speed = 1, playing = false, thinking = false;
   let timer, pending, generation = 0, closed = false;
   const state = () => ({
     index, count: history.length - 1, speed, playing, thinking, closed,
-    finished: history[index].result !== "ongoing"
+    finished: history[index].result !== "ongoing" || (!compute && index===history.length-1)
   });
   function publish(animate = false) {
     if (!closed) show(history[index], state(), animate);
@@ -29,7 +29,7 @@ export function createPlayback(initial, compute, show, onError) {
     if (!current() || thinking) return;
     if (index < history.length - 1) {
       index++;
-    } else if (history[index].result === "ongoing") {
+    } else if (compute && history[index].result === "ongoing") {
       thinking = true;
       publish();
       try {
@@ -39,6 +39,7 @@ export function createPlayback(initial, compute, show, onError) {
         if (!current()) return;
         history.push(next);
         index++;
+        options.onAppend?.(next);
       } catch (error) {
         if (current()) { playing = false; thinking = false; publish(); onError(error); }
         return;
@@ -51,7 +52,7 @@ export function createPlayback(initial, compute, show, onError) {
       publish();
       return;
     }
-    if (history[index].result !== "ongoing") playing = false;
+    if (state().finished) playing = false;
     publish(true);
     schedule();
   }
@@ -59,6 +60,11 @@ export function createPlayback(initial, compute, show, onError) {
     invalidate();
     playing = false;
     publish();
+  }
+  function seek(target){
+    if(closed)return;
+    index=target;
+    pause();
   }
   return {
     state,
@@ -70,13 +76,8 @@ export function createPlayback(initial, compute, show, onError) {
       publish();
       schedule();
     },
-    previous() {
-      if (closed) return;
-      invalidate();
-      playing = false;
-      index = Math.max(0, index - 1);
-      publish();
-    },
+    first:()=>seek(0),
+    previous:()=>seek(Math.max(0,index-1)),
     next() {
       if (closed || thinking) return;
       pause();

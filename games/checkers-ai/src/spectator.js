@@ -14,9 +14,10 @@ export async function computeSpectatorTurn(engine, config, snapshot) {
   return {board:next, last:info.move, info, result};
 }
 
-export function createSpectator(game, engine, render, sound, fail) {
+export function createSpectator(game, engine, render, sound, fail, options={}) {
   const initial = {board:game.board, result:"ongoing"};
-  const playback = createPlayback(initial, item => computeSpectatorTurn(engine, game, item),
+  const compute=game.replay?null:item=>computeSpectatorTurn(engine,game,item);
+  const playback = createPlayback(initial, compute,
     (snapshot, state, animate) => {
       const motion = animate && snapshot.last
         ? describeMotion(game, snapshot.last, snapshot.last.path) : null;
@@ -28,16 +29,18 @@ export function createSpectator(game, engine, render, sound, fail) {
       game.finished = state.finished;
       game.busy = true;
       game.status = state.finished
-        ? snapshot.result === "draw" ? "draw" : snapshot.result + "Won"
+        ? snapshot.result === "ongoing" ? "archiveEnd" : snapshot.result === "draw" ? "draw" : snapshot.result+"Won"
         : state.thinking ? "arenaThinking" : state.playing ? "arenaTurn" : "paused";
       render();
       if (motion) {
         animateMove({...motion, rate:state.speed}, sound);
-        if (state.finished) void settled().then(() => {
+        if (state.finished && snapshot.result!=="ongoing") void settled().then(() => {
           if (!playback.state().closed && game.playback.index === state.index) sound(resultCue(game.status));
         });
       }
-    }, fail);
-  playback.resume();
+    }, fail, options);
+  if(game.replay)playback.first();
+  else if(options.autoPlay===false)playback.pause();
+  else playback.resume();
   return playback;
 }

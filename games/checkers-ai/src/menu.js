@@ -1,7 +1,8 @@
 import { $,t } from "./locale.js";
 import { loadSettings,saveSettings,matchConfig } from "./settings.js";
 import { music } from "./music.js";
-
+import { archive } from "./archive.js";
+import { refreshArchive,setupArchive } from "./archive-ui.js";
 export const settings=loadSettings();
 let hooks;
 let activated=false;
@@ -9,7 +10,7 @@ function syncMusic(){
   if(activated&&!isHome()&&settings.music&&!document.hidden)void music.start();
   else music.stop();
 }
-export function isHome(){return !$("home").hidden;}
+export function isHome(){return $("match").hidden;}
 function update(soundChanged=false){
   for(const item of document.querySelectorAll("[data-pick]")){
     item.setAttribute("aria-pressed",String(settings[item.dataset.pick]===item.dataset.value));
@@ -35,6 +36,7 @@ function update(soundChanged=false){
 }
 export function showHome(game){
   $("home").hidden=false;
+  $("archive").hidden=true;
   $("match").hidden=true;
   $("hub").hidden=false;
   $("back-menu").hidden=true;
@@ -43,14 +45,17 @@ export function showHome(game){
 }
 export function refreshMenu(game){
   update();
-  const resumable=Boolean(game?.board&&(!game.finished||game.mode==="spectator")&&!game.failed);
+  const record=archive.active();
+  const resumable=Boolean(record&&record.frames.at(-1).result==="ongoing");
   $("resume").hidden=!resumable;
   $("resume-note").hidden=!resumable;
-  $("resume-note").textContent=resumable?t("savedMatch")+" · "+t(game.variant):"";
+  $("resume-note").textContent=resumable?t("savedMatch")+" · "+t(record.config.variant):"";
   $("play").textContent=t(resumable?"newMatch":"play");
+  refreshArchive();
 }
 export function showMatch(){
   $("home").hidden=true;
+  $("archive").hidden=true;
   $("match").hidden=false;
   $("hub").hidden=true;
   $("back-menu").hidden=false;
@@ -90,5 +95,6 @@ export function setupMenu(actions){
     if(settings.mode==="ai")$("skill").focus();
     else document.querySelector('[data-pick="mode"][aria-pressed="true"]')?.focus();
   };
+  setupArchive(record=>hooks.replay(record));
   showHome();
 }

@@ -15,29 +15,21 @@ export function bindSpectatorControls(getPlayback) {
 }
 
 export function showSpectator(game) {
-  const spectator = game.mode === "spectator";
+  const spectator = game.mode === "spectator" || Boolean(game.replay);
   $("spectator-controls").hidden = !spectator || !game.playback;
   $("match").classList.toggle("spectator", spectator);
   if (!spectator || !game.playback) return;
   const state = game.playback;
-  const name = side => {
-    const level = side === 0 ? game.blackSkill : game.whiteSkill;
-    return t(side === 0 ? "black" : "white") + " · " + level + " " + t("levels")[level-1];
-  };
-  $("rival-name").textContent = name(1 - game.human);
-  $("human-name").textContent = name(game.human);
-  $("opponent-badge").textContent = "AI";
-  $("match-mode").textContent = t("spectator");
+  $("match-mode").textContent = t(game.replay?"recordedGame":"spectator");
   $("match-rule").textContent = t(game.variant);
   const label = state.finished || game.failed || game.status === "paused" ? t(game.status)
     : t(game.board.turn === 0 ? "black" : "white") + " · " + t(game.status);
   $("status").textContent = label;
-  $("turn-chip").textContent = !state.playing ? t(state.finished ? game.status : "paused")
-    : game.board.turn === game.human ? t("arenaTurn") : "AI";
   $("rule-note").hidden = true;
   $("restart").hidden = false;
+  $("restart").textContent=t(game.replay?"replayStart":"restart");
   $("result-actions").hidden = true;
-  $("search-stats").hidden = false;
+  $("search-stats").hidden = game.replay&&game.mode==="local";
   $("depth").textContent = game.info?.depth ?? "–";
   $("nodes").textContent = game.info?.nodes?.toLocaleString() ?? "–";
   $("time").textContent = game.info ? Math.round(game.info.elapsed ?? 0) + " ms" : "–";

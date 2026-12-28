@@ -25,10 +25,10 @@ header {
 .sq.last {
   box-shadow:inset 0 0 0 3px #d9ad5370,inset 0 0 12px #dfc27530;
 }
-.sq.selected {
+.sq.selected:not(.capture-required) {
   box-shadow:inset 0 0 0 3px #f5d78c,inset 0 0 15px #dfc27569;
 }
-.sq.selected .piece {
+.sq.selected:not(.capture-required) .piece {
   transform:translateY(-2px);
   filter:brightness(1.17);
 }
@@ -93,7 +93,7 @@ aside {
 }
 @media(prefers-reduced-motion:reduce){
   .sq.target::after,#status{animation:none}
-  .sq.selected .piece{transform:none}
+  .sq.selected:not(.capture-required) .piece{transform:none}
 }
 @media(max-height:440px) and (min-aspect-ratio:1/1){.table{gap:3px}}
 @media(max-aspect-ratio:1/1){.table{gap:5px}}

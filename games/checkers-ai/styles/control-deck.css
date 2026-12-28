@@ -1,3 +1,19 @@
+/* Back controls share the restrained dark-and-gold Checkers palette. */
+header .nav-back{display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;flex:none;
+  min-width:80px;min-height:36px;padding:4px 9px 4px 4px;border:1px solid #647d6d;border-radius:9px;
+  color:#efddaf;background:linear-gradient(145deg,#314a3d,#1c3028);box-shadow:0 2px 5px #0003;
+  text-decoration:none;font:750 12px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;
+  transition:background .16s,border-color .16s,transform .16s}
+header .nav-back svg{width:25px;height:25px;flex:none;padding:3px;border-radius:6px;
+  background:#ad94552a;fill:none;stroke:#f1d49a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header .nav-back:hover{background:#3d5543;border-color:#bca66f}
+header .nav-back:active{transform:translateY(1px);background:#172c25}
+header .nav-back:focus-visible{outline:2px solid #f7d88f;outline-offset:2px}
+@media(max-height:440px) and (min-aspect-ratio:1/1){
+  header .nav-back{min-height:27px;padding:2px 7px 2px 3px;font-size:11px}
+  header .nav-back svg{width:21px;height:21px;padding:2px}
+}
+@media(prefers-reduced-motion:reduce){header .nav-back{transition:none}}
 /* Compact controls stay readable in a narrow desktop window as well as on a phone. */
 #language{display:flex;gap:2px;align-items:center;padding:2px;border-radius:9px;
   border:1px solid #62796980;background:#101f1d;flex:none}
