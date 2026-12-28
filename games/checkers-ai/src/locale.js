@@ -1,3 +1,4 @@
+import { spectatorStrings } from "./spectator-locale.js";
 const strings = {
   en:{
     games:"\u2190 Games",bot:"NEURAL OPPONENT",you:"YOU",rules:"Rules",english:"English",
@@ -46,13 +47,16 @@ const strings = {
     blackWon:"Чёрные победили",whiteWon:"Белые победили",localBadge:"ВДВОЁМ"
   }
 };
-export const t=key=>strings[document.documentElement.lang][key];
+export const t=key=>strings[document.documentElement.lang][key]??
+  spectatorStrings[document.documentElement.lang][key];
 export const $=id=>document.getElementById(id);
 export function localize(lang){
   document.documentElement.lang=lang;
   for(const node of document.querySelectorAll("[data-t]"))node.textContent=t(node.dataset.t);
-  const previous=$("skill").value||"5";
-  $("skill").replaceChildren(...t("levels").map((name,i)=>new Option((i+1)+" · "+name,i+1)));
-  $("skill").value=previous;
+  for(const id of ["skill","black-skill","white-skill"]){
+    const previous=$(id).value||"5";
+    $(id).replaceChildren(...t("levels").map((name,i)=>new Option((i+1)+" · "+name,i+1)));
+    $(id).value=previous;
+  }
   $("sound").setAttribute("aria-label",t("sound"));
 }

@@ -13,6 +13,8 @@
 <link rel="stylesheet" media="print" data-game-style href="./styles/menu.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/music.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/result.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/spectator.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/control-deck.css">
 <link rel="stylesheet" href="../../pwa/game-loading.css">
 <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -31,8 +33,9 @@
 <header><a id="hub" href="../../" data-t="games">← Games</a>
 <button id="back-menu" class="plain" data-t="menuBack" hidden>← Menu</button>
 <span class="brand">CHECKERS <b>AI</b></span>
-<select id="language" aria-label="Language">
-<option value="en">EN</option><option value="ru">RU</option></select></header>
+<div id="language" role="group" aria-label="Language">
+<button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="ru" lang="ru" aria-pressed="false">RU</button></div></header>
 <section id="home" class="home">
 <div class="hero">
 <div class="hero-art"><img src="./logo.svg" alt=""><span class="hero-ring"></span></div>
@@ -43,10 +46,13 @@
 <div class="setup">
 <p class="eyebrow" data-t="setup">SET UP YOUR MATCH</p>
 <fieldset><legend data-t="gameMode">Game mode</legend>
-<div class="choices"><button type="button" data-pick="mode" data-value="ai" aria-pressed="true">
+<div class="choices" id="mode-choices"><button type="button" data-pick="mode" data-value="ai" aria-pressed="true">
 <strong data-t="versusAI">Vs AI</strong><small data-t="aiDetail">Trained neural opponent</small></button>
 <button type="button" data-pick="mode" data-value="local" aria-pressed="false">
-<strong data-t="local">2 players</strong><small data-t="localDetail">Share this device</small></button></div></fieldset>
+<strong data-t="local">2 players</strong><small data-t="localDetail">Share this device</small></button>
+<button type="button" data-pick="mode" data-value="spectator" aria-pressed="false">
+<strong data-t="spectator">AI vs AI</strong><small data-t="spectatorDetail">Watch two bots compete</small></button>
+</div></fieldset>
 <fieldset><legend data-t="rules">Rules</legend>
 <div class="choices"><button type="button" data-pick="variant" data-value="english" aria-pressed="true">
 <strong data-t="english">English</strong><small data-t="englishDetail">Short kings · black first</small></button>
@@ -55,6 +61,8 @@
 </div></fieldset>
 <div id="difficulty-row"><label for="skill" data-t="difficulty">Difficulty</label>
 <select id="skill"></select><small id="skill-detail"></small></div>
+<div id="bot-selects" hidden><label><span data-t="blackBot">Black bot</span><select id="black-skill"></select></label>
+<label><span data-t="whiteBot">White bot</span><select id="white-skill"></select></label></div>
 <div class="home-actions"><button id="play" class="primary" data-t="play">Play</button>
 <button id="resume" data-t="resume" hidden>Resume match</button>
 <button id="menu-music" aria-pressed="true">Music</button>
@@ -78,6 +86,17 @@
 <div class="stats" id="search-stats"><div><small data-t="depth">DEPTH</small><b id="depth">-</b></div>
 <div><small data-t="nodes">NODES</small><b id="nodes">-</b></div>
 <div><small data-t="time">TIME</small><b id="time">-</b></div></div>
+<section id="spectator-controls" hidden>
+<div id="arena-counter" aria-live="off">Move 0 / 0</div>
+<div id="arena-transport"><button id="arena-previous" data-t="previous">Previous</button>
+<button id="arena-toggle" data-t="pause">Pause</button><button id="arena-next" data-t="next">Next</button></div>
+<div class="speed-row"><span id="speed-label" data-t="playbackSpeed">Speed</span>
+<div id="arena-speed" role="group" aria-labelledby="speed-label">
+<button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+<button type="button" data-speed="1" aria-pressed="true">1×</button>
+<button type="button" data-speed="2" aria-pressed="false">2×</button>
+<button type="button" data-speed="4" aria-pressed="false">4×</button></div></div>
+</section>
 <div id="result-actions" hidden>
 <button id="play-again" data-t="playAgain">Play again</button>
 <button id="change-setup" data-t="changeSetup">Change setup</button>

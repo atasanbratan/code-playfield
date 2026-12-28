@@ -27,6 +27,7 @@ export function draw(game,onClick) {
       if(last&&[last.from,last.to].includes(n)) sq.classList.add("last");
       if(hiddenSquare()===n)sq.classList.add("moving-target");
       if(v)sq.append(createPiece(v,captured.includes(n)));
+      sq.disabled=game.mode==="spectator";
       sq.onclick=()=>onClick(n);
     }
     nodes.push(sq);

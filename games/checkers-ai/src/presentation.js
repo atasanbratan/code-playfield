@@ -3,11 +3,22 @@ export function restoreLanguage(){
   let saved="en";
   try {saved=localStorage.getItem("checkers-language");} catch {}
   localize(saved==="ru"?"ru":"en");
-  $("language").value=document.documentElement.lang;
+  syncLanguage();
 }
-export function changeLanguage(){
-  try {localStorage.setItem("checkers-language",$("language").value);} catch {}
-  localize($("language").value);
+function syncLanguage(){
+  for(const button of $("language").querySelectorAll("[data-lang]")){
+    button.setAttribute("aria-pressed",String(button.dataset.lang===document.documentElement.lang));
+  }
+}
+export function bindLanguage(onChange){
+  $("language").onclick=event=>{
+    const lang=event.target.closest("[data-lang]")?.dataset.lang;
+    if(!lang||lang===document.documentElement.lang)return;
+    try {localStorage.setItem("checkers-language",lang);} catch {}
+    localize(lang);
+    syncLanguage();
+    onChange();
+  };
 }
 export function matchLabel(game,key){
   if(game.mode!=="local"||!game.board)return t(game.skill===1&&key==="thinking"?"practiceThinking":key);

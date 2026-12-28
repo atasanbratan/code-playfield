@@ -5,24 +5,26 @@ import { draw } from "./board.js";
 import { cue } from "./audio.js";
 import { animateMove,finishMotion,settled } from "./motion.js";
 import { describeMotion } from "./turn-motion.js";
-import { restoreLanguage,changeLanguage,showStatus } from "./presentation.js";
+import { restoreLanguage,bindLanguage,showStatus } from "./presentation.js";
 import { settings,isHome,showHome,refreshMenu,setupMenu } from "./menu.js";
 import { nextTurn } from "./session.js";
 import { chooseBotMove } from "./bot-move.js";
 import { announceResult } from "./result-feedback.js";
+import { createSpectator } from "./spectator.js";
+import { bindSpectatorControls,showSpectator } from "./spectator-ui.js";
 
-let game,engine,serial=0;
+let game,engine,spectator,serial=0;
 const sound=name=>{if(settings.sound&&!isHome()&&!document.hidden)cue(name);};
 function render(){
-  if(game){draw(game,select);showStatus(game,game.status);}
+  if(game){draw(game,select);showStatus(game,game.status);showSpectator(game);}
   if(isHome())refreshMenu(game);
 }
 function fail(token){if(token===serial){game.failed=true;game.busy=true;game.status="error";render();}}
 restoreLanguage();
-$("language").onchange=()=>{changeLanguage();render();refreshMenu(game);};
+bindLanguage(()=>{render();refreshMenu(game);});
 async function start(config){
   const token=++serial;
-  finishMotion();engine?.close();engine=createEngine();
+  spectator?.close();spectator=null;finishMotion();engine?.close();engine=createEngine();
   game={...config,prefix:[],moves:[],busy:true,status:"load"};
   $("board").replaceChildren();
   render();
@@ -32,7 +34,9 @@ async function start(config){
     if(token!==serial)return;
     const board=await engine.call("start");
     if(token!==serial)return;
-    game.board=board;await refresh(token);
+    game.board=board;
+    if(game.mode==="spectator")spectator=createSpectator(game,engine,render,sound,()=>fail(token));
+    else await refresh(token);
   }catch{fail(token);}
 }
 async function refresh(token){
@@ -88,12 +92,18 @@ async function bot(token){
   }catch{fail(token);}
 }
 function menu(){
-  finishMotion();
+  spectator?.pause();finishMotion();
   showHome(game);
 }
 function resume(){
   render();
-  if(game?.waitingBot)void bot(serial);
+  if(spectator)spectator.resume();
+  else if(game?.waitingBot)void bot(serial);
 }
-$("restart").onclick=()=>{if(game)start({mode:game.mode,variant:game.variant,skill:game.skill,human:game.human});};
+$("restart").onclick=()=>{if(game){
+  const {mode,variant,skill,human,blackSkill,whiteSkill}=game;
+  start({mode,variant,skill,human,blackSkill,whiteSkill});
+}};
+bindSpectatorControls(()=>spectator);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)spectator?.pause();});
 setupMenu({start,resume,menu});

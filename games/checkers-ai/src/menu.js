@@ -15,7 +15,10 @@ function update(soundChanged=false){
     item.setAttribute("aria-pressed",String(settings[item.dataset.pick]===item.dataset.value));
   }
   $("skill").value=String(settings.skill);
-  $("difficulty-row").hidden=settings.mode==="local";
+  $("difficulty-row").hidden=settings.mode!=="ai";
+  $("bot-selects").hidden=settings.mode!=="spectator";
+  $("black-skill").value=String(settings.blackSkill);
+  $("white-skill").value=String(settings.whiteSkill);
   $("skill-detail").textContent=t("skillHints")[settings.skill-1];
   document.querySelector('[data-t="aiDetail"]').textContent=t(settings.skill===1?"practiceDetail":"aiDetail");
   for(const id of ["sound","menu-sound"]){
@@ -40,7 +43,7 @@ export function showHome(game){
 }
 export function refreshMenu(game){
   update();
-  const resumable=Boolean(game?.board&&!game.finished&&!game.failed);
+  const resumable=Boolean(game?.board&&(!game.finished||game.mode==="spectator")&&!game.failed);
   $("resume").hidden=!resumable;
   $("resume-note").hidden=!resumable;
   $("resume-note").textContent=resumable?t("savedMatch")+" · "+t(game.variant):"";
@@ -66,6 +69,9 @@ export function setupMenu(actions){
     settings.skill=Number($("skill").value);
     saveSettings(settings);update();
   };
+  for(const [id,key] of [["black-skill","blackSkill"],["white-skill","whiteSkill"]]){
+    $(id).onchange=()=>{settings[key]=Number($(id).value);saveSettings(settings);update();};
+  }
   for(const id of ["sound","menu-sound"]){
     $(id).onclick=()=>{settings.sound=!settings.sound;update(true);};
   }

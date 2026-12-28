@@ -1,0 +1,71 @@
+/* Compact controls stay readable in a narrow desktop window as well as on a phone. */
+#language{display:flex;gap:2px;align-items:center;padding:2px;border-radius:9px;
+  border:1px solid #62796980;background:#101f1d;flex:none}
+#language button{border:0;border-radius:6px;min-width:33px;height:27px;padding:0 5px;
+  background:transparent;color:#b1c3b7;font-size:11px;font-weight:800;letter-spacing:.06em}
+#language button[aria-pressed=true]{background:linear-gradient(145deg,#f0d9a6,#c6a568);color:#15231e;
+  box-shadow:0 2px 4px #0004}
+#language button:focus-visible{outline-offset:1px}
+#match.spectator aside{display:grid;gap:7px;max-height:none;overflow:visible;padding:12px;
+  background:linear-gradient(150deg,#273b33,#152722);border-color:#52695e;border-radius:14px}
+#match.spectator .match-meta{margin:0;gap:4px}
+#match.spectator .match-meta span{padding:3px 7px;letter-spacing:.04em;font-size:10px;
+  border:1px solid #52695e70;background:#172a24}
+#match.spectator #status{border:0;border-radius:8px;background:#31483b;color:#f7e2b2;
+  padding:7px 9px;min-height:30px;font-size:13px}
+#match.spectator .stats{border:0;padding:0;gap:5px}
+#match.spectator .stats div{background:#10211db8;border:1px solid #50675b60;border-radius:7px;padding:6px 2px}
+#match.spectator .stats small{letter-spacing:.06em;font-size:9px}
+#match.spectator .stats b{font-variant-numeric:tabular-nums;font-size:13px;color:#f2e5c9}
+#spectator-controls{display:grid;gap:6px;margin:0}
+#arena-counter{color:#d9c28d;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#arena-transport{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:5px}
+#arena-transport button{display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;padding:5px;border:1px solid #62796b;background:#263e34;border-radius:8px;
+  color:#efead8;font-weight:750;font-size:11px;white-space:nowrap;transition:background .15s,transform .15s}
+#arena-transport button:active{transform:scale(.97)}
+#arena-previous::before{content:"\25c0";font-size:9px}
+#arena-next::after{content:"\25b6";font-size:9px}
+#arena-toggle::before{content:"\25b6";font-size:10px}
+#arena-toggle[data-playing=true]::before{content:"\2161";font-size:15px;font-weight:900;line-height:1}
+#arena-transport #arena-toggle{background:linear-gradient(145deg,#f4dca5,#c4a263);color:#172a22;
+  border-color:#e7ca8a;box-shadow:0 2px 0 #80683d}
+#spectator-controls button:disabled{opacity:.42;cursor:default;box-shadow:none}
+.speed-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px}
+.speed-row>span{color:#9fb4a6;font-size:11px;font-weight:650}
+#arena-speed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:2px;
+  background:#10231d;border:1px solid #536d5e;border-radius:8px}
+#arena-speed button{min-height:28px;padding:0 3px;background:transparent;border:0;color:#adbdaf;
+  font-size:11px;font-weight:800;border-radius:5px}
+#arena-speed button[aria-pressed=true]{background:#425b46;color:#ffe5ac;box-shadow:inset 0 0 0 1px #b49b62}
+#match.spectator .actions{margin:0;padding-top:5px;border-top:1px solid #53675c70;gap:5px}
+#match.spectator #restart{background:#21362e;border:1px solid #667c6d;color:#e8d4a8;
+  min-height:33px;font-size:11px;border-radius:7px}
+#match.spectator #restart::before{content:"\21bb";margin-right:5px;font-size:14px}
+#match.spectator #music,#match.spectator #sound{min-height:33px;border-radius:7px}
+#match.spectator #music[aria-pressed=false]{text-decoration:none}
+#match.spectator .actions button[aria-pressed=true]{border-color:#a89059;background:#374e3b}
+@media(max-height:640px) and (max-aspect-ratio:1/1), (max-height:440px) and (min-aspect-ratio:1/1){
+  #match.spectator aside{padding:7px;gap:4px}
+  #match.spectator #status{padding:4px 7px;min-height:23px;font-size:11px}
+  #match.spectator .stats div{padding:3px 1px}
+  #match.spectator .stats b{font-size:11px}
+  #spectator-controls{gap:4px}
+  #arena-transport button{min-height:30px;padding:3px;gap:3px}
+  #arena-speed button{min-height:24px}
+  #match.spectator .actions{padding-top:3px}
+  #match.spectator #restart,#match.spectator #music,#match.spectator #sound{min-height:28px}
+}
+@media(max-height:440px) and (min-aspect-ratio:1/1){
+  #language button{height:21px}
+}
+@media(prefers-reduced-motion:reduce){#arena-transport button{transition:none}}
+
+@media(min-width:500px) and (max-aspect-ratio:1/1){
+  #match.spectator aside{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5px 12px}
+  #match.spectator .match-meta{grid-column:1;grid-row:1}
+  #match.spectator #status{grid-column:1;grid-row:2}
+  #match.spectator #search-stats{grid-column:1;grid-row:3}
+  #match.spectator #spectator-controls{grid-column:2;grid-row:1/span 3;align-content:space-between}
+  #match.spectator .actions{grid-column:1/-1;grid-row:4}
+}

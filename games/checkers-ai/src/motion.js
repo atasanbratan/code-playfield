@@ -44,12 +44,13 @@ function ripple(square,human,delay){
     {opacity:0,transform:"translate(-50%,-50%) scale(1.5)"}],
     {duration:270,delay,fill:"both",easing:"ease-out"},true);
 }
-export function animateMove({path,value,human,captures=[],promoted=false},cue=()=>{}){
+export function animateMove({path,value,human,captures=[],promoted=false,rate=1},cue=()=>{}){
   settleMotion();
   if(reduce()||path.length<2||!Element.prototype.animate){
     cue(promoted?"promotion":captures.length?"capture":"move");return;
   }
   const plan=motionPlan(path,human);
+  plan.duration/=rate;plan.hopDuration/=rate;
   const target=path.at(-1);
   let resolve;
   const done=new Promise(r=>resolve=r);

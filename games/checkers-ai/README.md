@@ -32,6 +32,8 @@ imported third-party dataset, according to the original trainer and its document
 
 ## Main menu
 
-- The game starts at a dedicated setup screen. Choose AI or local two-player, then English or Russian rules.
+- The game starts at a dedicated setup screen. Choose AI, local two-player, or AI vs AI, then English or Russian rules.
+- AI vs AI lets independently selected levels 1–10 play the same rule set. Both sides use the real search engine (level 1 is random legal moves).
+- Pause at a turn boundary, step backward or forward through the exact played positions, resume, or adjust playback speed (0.5×–4×). The next move at the end of history is calculated by the current bot. Replay does not reroll searched moves. Speed changes the move interval and movement animation; a stronger bot may still take time to calculate. The completed contest remains available from Resume match until a new match replaces it.
 - AI difficulty, selected modes, language and sound persist on the device. The current match is retained while navigating back to the menu in the current page; choosing New match explicitly replaces it.
 - An AI search already in progress may complete silently while the menu is open. A not-yet-started search waits for Resume; replacing the game cancels the old worker.

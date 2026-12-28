@@ -1,0 +1,43 @@
+import { chooseBotMove } from "./bot-move.js";
+import { createPlayback } from "./playback.js";
+import { describeMotion } from "./turn-motion.js";
+import { animateMove, finishMotion, settled } from "./motion.js";
+import { resultCue } from "./result-feedback.js";
+
+export async function computeSpectatorTurn(engine, config, snapshot) {
+  const board = snapshot.board;
+  const moves = await engine.call("moves", {board});
+  const skill = board.turn === 0 ? config.blackSkill : config.whiteSkill;
+  const info = await chooseBotMove(engine, {board, moves, skill});
+  const next = await engine.call("apply", {board, move:info.move});
+  const result = await engine.call("result", {board:next});
+  return {board:next, last:info.move, info, result};
+}
+
+export function createSpectator(game, engine, render, sound, fail) {
+  const initial = {board:game.board, result:"ongoing"};
+  const playback = createPlayback(initial, item => computeSpectatorTurn(engine, game, item),
+    (snapshot, state, animate) => {
+      const motion = animate && snapshot.last
+        ? describeMotion(game, snapshot.last, snapshot.last.path) : null;
+      if (animate || snapshot.board !== game.board || !state.playing) finishMotion();
+      game.board = snapshot.board;
+      game.last = snapshot.last;
+      game.info = snapshot.info;
+      game.playback = state;
+      game.finished = state.finished;
+      game.busy = true;
+      game.status = state.finished
+        ? snapshot.result === "draw" ? "draw" : snapshot.result + "Won"
+        : state.thinking ? "arenaThinking" : state.playing ? "arenaTurn" : "paused";
+      render();
+      if (motion) {
+        animateMove({...motion, rate:state.speed}, sound);
+        if (state.finished) void settled().then(() => {
+          if (!playback.state().closed && game.playback.index === state.index) sound(resultCue(game.status));
+        });
+      }
+    }, fail);
+  playback.resume();
+  return playback;
+}
