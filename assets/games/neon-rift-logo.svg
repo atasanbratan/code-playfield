@@ -1,0 +1,18 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512">
+<rect
+  width="512"
+  height="512" rx="88"
+  fill="#080b12"/>
+<path
+  d="M98 363V149h49l112 150V149h55v214h-50L153 213v150z"
+  fill="#54e2ff"/>
+<path
+  d="M295 149h112l-86 109 86 105H295l-82-105z"
+  fill="#ff3157" opacity=".94"/>
+<path
+  d="M93 398h326"
+  stroke="#54e2ff"
+  stroke-width="8"/>
+</svg>

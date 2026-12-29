@@ -13,5 +13,8 @@
     "shared/vendor/three-0.188.0"
   ],
   "silk-below": [],
-  "sunvault": []
+  "sunvault": [],
+  "neon-rift": [
+    "shared/vendor/three-0.188.0"
+  ]
 }

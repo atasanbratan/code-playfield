@@ -14,7 +14,8 @@ async function collect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name).split(sep).join("/");
     if (entry.isDirectory()) files.push(...await collect(path));
-    else if ((extensions.has(extname(path)) || /^LICENSE.*\.txt$/.test(entry.name))
+    else if ((extensions.has(extname(path)) || /^LICENSE.*\.txt$/.test(entry.name)
+      || (path.startsWith("games/") && path.includes("/assets/") && extname(path) === ".txt"))
       && path !== output) files.push(path);
   }
   return files.sort();

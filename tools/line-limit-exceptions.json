@@ -26,5 +26,21 @@
   "games/checkers-ai/src/online/controller.js": {
     "maxLines": 145,
     "reason": "Room lifecycle coordinates opening, switching, joining and closing a single active session."
+  },
+  "games/neon-rift/styles/dialog.css": {
+    "maxLines": 155,
+    "reason": "Cohesive dialog styling for the original Neon Rift game."
+  },
+  "games/neon-rift/styles/hud.css": {
+    "maxLines": 123,
+    "reason": "Cohesive hud styling for the original Neon Rift game."
+  },
+  "games/neon-rift/styles/responsive.css": {
+    "maxLines": 146,
+    "reason": "Cohesive responsive styling for the original Neon Rift game."
+  },
+  "games/neon-rift/src/main.js": {
+    "maxLines": 118,
+    "reason": "Cohesive Neon Rift match lifecycle and fixed-step audiovisual presentation."
   }
 }
