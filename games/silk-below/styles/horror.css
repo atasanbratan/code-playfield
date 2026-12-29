@@ -1,0 +1,36 @@
+/* The instrument panel is one restrained visual language across layouts. */
+.hud div { position: relative; border: 1px solid #4b3f45; border-top-color: #916b58; }
+.hud div::after { content: ""; position: absolute; left: 3px; top: 3px; width: 3px; height: 3px; background: #976d4c; }
+.wordmark { color: #e9c4a1; text-shadow: 0 0 9px #aa60404d; }
+.primary { letter-spacing: .13em; color: #170d12; background: linear-gradient(#e4a27b, #bd7055); }
+.primary:hover { filter: brightness(1.12); }
+.signal-row { display: grid; justify-items: center; gap: 3px; margin-top: 4px; }
+.signal-row small { font-size: 8px; color: #d69a88; }
+#signal { width: min(100%, 100px); height: 6px; appearance: none; }
+#signal::-webkit-meter-bar { border: 1px solid #51434a; background: #21191f; border-radius: 0; }
+#signal::-webkit-meter-optimum-value { background: #81a38d; transition: width .2s linear; }
+#signal[data-state="near"]::-webkit-meter-optimum-value { background: #d6a855; }
+#signal[data-state="danger"]::-webkit-meter-optimum-value { background: #e16e62; }
+.overlay:not([hidden]) .panel { animation: reveal .28s ease-out both; }
+@keyframes reveal { from { opacity: .15; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .overlay:not([hidden]) .panel { animation: none; }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  .signal-row { margin-top: 2px; }
+  .hint small { font-size: 8px; }
+}
+
+/* Diegetic chapter and pickup messages, never delaying player input. */
+.mission { position: absolute; left: 50%; top: 9px; transform: translate(-50%, -5px); width: max-content;
+  max-width: 92%; pointer-events: none; text-align: center; opacity: 0; z-index: 1;
+  transition: opacity .22s ease, transform .22s ease; padding: 7px 14px; background: #0e0c13dc;
+  border-left: 1px solid #b88361; border-right: 1px solid #b88361; }
+.mission.visible { opacity: 1; transform: translate(-50%, 0); }
+.mission strong { display: block; font-size: 10px; letter-spacing: .12em; color: #edc68b; }
+.mission small { display: block; font-size: 9px; color: #c2b2af; margin-top: 3px; }
+.overlay[data-state="pause"], .overlay[data-state="outcome"], .overlay[data-state="victory"] {
+  align-items: center; background: linear-gradient(#09080cbe, #09080ce8); z-index: 2; }
+.overlay[data-state="victory"] { background: linear-gradient(#131d1bd5, #0d1415ec); }
+.overlay[data-state="victory"] h1 { color: #b6dab4; }
+@media (prefers-reduced-motion: reduce) { .mission { transition: none; } }

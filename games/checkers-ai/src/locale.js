@@ -1,3 +1,4 @@
+import { roomStrings } from "./online/strings.js";
 import { spectatorStrings } from "./spectator-locale.js";
 import { archiveStrings } from "./archive-locale.js";
 import { hudStrings } from "./hud-locale.js";
@@ -49,7 +50,8 @@ const strings = {
     blackWon:"Чёрные победили",whiteWon:"Белые победили",localBadge:"ВДВОЁМ"
   }
 };
-export const t=key=>hudStrings[document.documentElement.lang][key]??archiveStrings[document.documentElement.lang][key]??
+export const t=key=>roomStrings[document.documentElement.lang][key]??
+  hudStrings[document.documentElement.lang][key]??archiveStrings[document.documentElement.lang][key]??
   strings[document.documentElement.lang][key]??spectatorStrings[document.documentElement.lang][key];
 export const $=id=>document.getElementById(id);
 export function localize(lang){

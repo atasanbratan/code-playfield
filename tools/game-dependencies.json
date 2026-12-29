@@ -1,5 +1,9 @@
 {
-  "checkers-ai": [],
+  "checkers-ai": [
+    "shared/rooms",
+    "shared/vendor/peerjs-1.5.5",
+    "shared/vendor/qrcode-2.0.4"
+  ],
   "gravity-shift": [],
   "lake-and-laurel": [],
   "moonlit-glass": [],
@@ -8,5 +12,6 @@
   "orbital-shield": [
     "shared/vendor/three-0.188.0"
   ],
+  "silk-below": [],
   "sunvault": []
 }

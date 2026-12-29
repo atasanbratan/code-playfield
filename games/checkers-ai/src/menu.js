@@ -4,7 +4,6 @@ import { music } from "./music.js";
 import { archive } from "./archive.js";
 import { refreshArchive,setupArchive } from "./archive-ui.js";
 export const settings=loadSettings();
-let hooks;
 let activated=false;
 function syncMusic(){
   if(activated&&!isHome()&&settings.music&&!document.hidden)void music.start();
@@ -35,6 +34,8 @@ function update(soundChanged=false){
   if(soundChanged)saveSettings(settings);
 }
 export function showHome(game){
+  $("share-live").hidden=true;
+  document.querySelector("header .brand").hidden=false;
   $("home").hidden=false;
   $("archive").hidden=true;
   $("match").hidden=true;
@@ -62,8 +63,7 @@ export function showMatch(){
   activated=true;
   syncMusic();
 }
-export function setupMenu(actions){
-  hooks=actions;
+export function setupMenu(hooks){
   for(const item of document.querySelectorAll("[data-pick]")){
     item.onclick=()=>{
       settings[item.dataset.pick]=item.dataset.value;

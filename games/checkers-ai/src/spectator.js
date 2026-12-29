@@ -26,6 +26,7 @@ export function createSpectator(game, engine, render, sound, fail, options={}) {
       game.last = snapshot.last;
       game.info = snapshot.info;
       game.playback = state;
+      game.snapshot = snapshot;
       game.finished = state.finished;
       game.busy = true;
       game.status = state.finished

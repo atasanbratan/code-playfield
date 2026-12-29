@@ -1,60 +1,32 @@
-.install-panel {
-  position: relative;
-  padding: 19px;
-  border: 1px solid #355b61;
-  border-radius: 17px;
-  background: linear-gradient(150deg, #1e4246ad, #112733f2);
-  box-shadow: 0 16px 50px #0002;
-}
-.install-panel[hidden], .install-button[hidden], .install-help[hidden] { display: none; }
-.install-kicker {
-  color: #91c7bf;
-  display: block;
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: .14em;
-}
-.install-copy strong {
-  display: block;
-  margin: 5px 0 1px;
-  font-size: 26px;
-  font-weight: 850;
-  line-height: 1.1;
-  letter-spacing: -.04em;
-}
-.install-copy p, .install-help {
-  margin: 7px 0 0;
-  color: #abc4c8;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.install-button {
+#install-panel { position: relative; }
+#install-app {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 47px;
-  width: 100%;
-  margin-top: 15px;
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 9px;
-  color: #10252c;
-  background: #e2f4f0;
-  font: 850 15px system-ui, sans-serif;
-  cursor: pointer;
-  transition: background .18s;
+  border-radius: 12px;
+  border: 1px solid #454951;
+  gap: 8px;
+  font-size: .92em;
+  font-weight: 650;
+  padding: 0 17px;
+  min-height: 44px;
 }
-.install-button:hover { background: #baf8e8; }
-.install-button span { font-size: 22px; line-height: 1; }
-.install-help { padding-top: 9px; border-top: 1px solid #34535a; }
-@media (max-width: 850px) {
-  .install-panel { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 14px; }
-  .install-copy strong { font-size: 22px; }
-  .install-button { margin: 0; min-width: 125px; }
-  .install-help { grid-column: 1 / -1; }
+#install-app:hover { background: var(--panel); }
+#install-help {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  padding: 18px;
+  width: min(310px, 88vw);
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px #0006;
+  font-size: 14px;
 }
-@media (max-width: 370px) {
-  .install-panel { grid-template-columns: 1fr; }
-  .install-button { margin-top: 7px; }
+@media (max-width: 740px) {
+  #install-app { font-size: 13px; padding: 0 10px; }
+}
+@media (max-width: 365px) {
+  #install-app svg { display: none; }
 }

@@ -1,6 +1,9 @@
+import { enableArrows } from "../../../pwa/arrow-navigation.js";
 import { $ } from "./locale.js";
 import { createEngine } from "./worker-client.js";
-import { matchingMove,nextHops } from "./move-path.js";
+import { canSelect } from "./online/protocol.js";
+import { selectSquare } from "./selection.js";
+import { setupRooms } from "./online/controller.js";
 import { draw } from "./board.js";
 import { cue } from "./audio.js";
 import { animateMove,finishMotion,settled } from "./motion.js";
@@ -15,12 +18,12 @@ import { bindSpectatorControls,showSpectator } from "./spectator-ui.js";
 import { archive } from "./archive.js";
 import { restoreFrame } from "./archive-codec.js";
 import { showArchiveWarning } from "./archive-ui.js";
-import { mandatoryPrefix,captureHops,landingSources } from "./capture-focus.js";
+import { mandatoryPrefix } from "./capture-focus.js";
 
 let game,engine,spectator,serial=0;
 const sound=name=>{if(settings.sound&&!isHome()&&!document.hidden)cue(name);};
 function render(){
-  if(game){draw(game,select);showStatus(game,game.status);showSpectator(game);}
+  if(game){draw(game,select);showStatus(game,game.status);showSpectator(game);rooms.render(game);}
   if(isHome())refreshMenu(game);
   showArchiveWarning();
 }
@@ -30,6 +33,16 @@ function closeMatch(){
   spectator?.close();spectator=null;finishMotion();engine?.close();engine=null;
 }
 restoreLanguage();
+enableArrows();
+const rooms = setupRooms({
+  start, sound, render, current: () => game,
+  apply: move => void apply(move, serial),
+  enter(remote) {
+    closeMatch();
+    game = remote;
+    showMatch();
+  }
+});
 bindLanguage(()=>{render();refreshMenu(game);});
 async function start(config,record=null){
   closeMatch();
@@ -47,7 +60,8 @@ async function start(config,record=null){
     game.board=board;
     game.last=restored?.last;
     game.info=restored?.info;
-    game.record=record??archive.begin(config,{board,result:"ongoing"});
+    const savedConfig = game.online ? { mode: "local", variant: game.variant, human: game.human } : config;
+    game.record = record ?? archive.begin(savedConfig, { board, result: "ongoing" });
     if(game.mode==="spectator"){
       spectator=createSpectator(game,engine,render,sound,()=>fail(token),{
         history:game.record.frames.map(restoreFrame),fromEnd:true,autoPlay:!isHome(),
@@ -74,33 +88,17 @@ async function refresh(token,save=false){
   if(save)archive.append(game.record,{board:game.board,last:game.last,info:game.info,result});
   const decision=nextTurn(game,result,isHome());
   Object.assign(game,decision);
-  game.prefix=mandatoryPrefix(moves,decision.busy);
+  game.prefix=mandatoryPrefix(moves, !canSelect(game));
   render();
   void announceResult(game,()=>token===serial,sound);
   if(decision.search)await bot(token);
 }
-async function select(s){
-  if(!game||game.busy||isHome())return;
-  if(!game.prefix.length){
-    const sources=landingSources(captureHops(game.moves),s);
-    if(sources.length===1)game.prefix=sources;
-  }
-  if(game.prefix.length&&nextHops(game.moves,game.prefix).includes(s)){
-    finishMotion();game.prefix.push(s);
-    const move=matchingMove(game.moves,game.prefix);
-    const chosen=move??game.moves.find(m=>game.prefix.every((square,i)=>m.path[i]===square));
-    const motion=describeMotion(game,chosen,game.prefix.slice(-2));
-    if(move){await apply(move,serial,motion);return;}
-    game.status="continue";render();
-    animateMove(motion,sound);return;
-  }
-  if(game.prefix.length<2){
-    finishMotion();
-    const valid=game.moves.some(m=>m.from===s);
-    game.prefix=valid?[s]:mandatoryPrefix(game.moves);
-    if(valid)sound("select");
-    render();
-  }
+function select(square) {
+  if (isHome()) return;
+  selectSquare(game, square, sound, render, (move, motion) => {
+    if (game.remote) rooms.submit(game, move);
+    else void apply(move, serial, motion);
+  });
 }
 async function apply(move,token,motion=describeMotion(game,move,move.path),info){
   game.busy=true;game.prefix=[];
@@ -123,7 +121,9 @@ async function bot(token){
   }catch{fail(token);}
 }
 function menu(){
-  if(game?.replay){closeMatch();game=null;}
+  if (!rooms.exit()) return;
+  if (game?.watching && document.fullscreenElement) void document.exitFullscreen();
+  if(game?.replay || game?.remote || game?.online){closeMatch();game=null;}
   else {spectator?.pause();finishMotion();}
   showHome(game);
 }
@@ -140,6 +140,11 @@ function resume(){
 }
 $("restart").onclick=()=>{
   if(game?.replay){spectator.first();return;}
+  if (game?.online && !game.remote) {
+    const { variant, human, connected, hostName, guestName } = game;
+    void start({ mode: "local", variant, human: 1 - human, online: true, connected, hostName, guestName });
+    return;
+  }
   if(game){
     const {mode,variant,skill,human,blackSkill,whiteSkill}=game;
     start({mode,variant,skill,human,blackSkill,whiteSkill});

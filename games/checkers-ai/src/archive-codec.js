@@ -7,7 +7,7 @@ function validMove(move){
     Array.isArray(move.path)&&move.path.length>=2&&move.path.every(validSquare)&&
     Array.isArray(move.captures)&&move.captures.every(validSquare);
 }
-function validFrame(frame,index){
+export function validFrame(frame,index){
   const board=frame?.board;
   return board&&Array.isArray(board.cells)&&board.cells.length===32&&
     board.cells.every(v=>Number.isInteger(v)&&v>=0&&v<=4)&&

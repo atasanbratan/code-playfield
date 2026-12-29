@@ -28,5 +28,17 @@
     "version": "checkers-ai@181d8dc",
     "reason": "Unmodified user-provided engine distribution and trained NNUE weights; byte-pinned for parity.",
     "sha256": "d801e4e9ef7e6b9dda9ab97b38ffaf5941a1a98dfe41ab7503ebc5ae762737f0"
+  },
+  "shared/vendor/peerjs-1.5.5/peerjs.min.js": {
+    "version": "peerjs@1.5.5",
+    "license": "MIT",
+    "reason": "Unmodified upstream browser distribution from npm.",
+    "sha256": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168"
+  },
+  "shared/vendor/qrcode-2.0.4/qrcode.js": {
+    "version": "qrcode-generator@2.0.4",
+    "license": "MIT",
+    "reason": "Unmodified upstream browser distribution from npm.",
+    "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
   }
 }

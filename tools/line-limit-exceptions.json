@@ -4,16 +4,16 @@
     "reason": "Generated small catalog plus hub inventory; exact bytes verified by generator."
   },
   "index.html": {
-    "maxLines": 275,
-    "reason": "Cohesive accessible game hub markup with individually numbered game cards and offline controls."
+    "maxLines": 215,
+    "reason": "Accessible static game library, main navigation and offline controls template."
   },
   "tools/lake-layout-audit.js": {
     "maxLines": 125,
     "reason": "One cohesive browser walk-through of every Lake & Laurel view and size."
   },
   "games/checkers-ai/index.html": {
-    "maxLines": 135,
-    "reason": "Cohesive accessible game setup, archive, navigation, board and player-card markup."
+    "maxLines": 200,
+    "reason": "Cohesive setup, board, archive and live invitation dialog with labeled controls."
   },
   "games/checkers-ai/src/main.js": {
     "maxLines": 160,
@@ -22,5 +22,9 @@
   "assets/hub/checkers-ai.svg": {
     "maxLines": 165,
     "reason": "Cohesive authored vector key art with one path per board-square contour and reusable piece symbols."
+  },
+  "games/checkers-ai/src/online/controller.js": {
+    "maxLines": 145,
+    "reason": "Room lifecycle coordinates opening, switching, joining and closing a single active session."
   }
 }

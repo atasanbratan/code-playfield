@@ -47,6 +47,10 @@ async function enableStyles() {
 
 async function startGame() {
   retry.hidden = online.hidden = bar.hidden = true;
+  if (id === "checkers-ai" && /^#(play|watch)(=|$)/.test(location.hash) && !document.getElementById("room")) {
+    message("Open Games and update Checkers AI, then reopen your invitation.");
+    return;
+  }
   message("Opening game...");
   try {
     await enableStyles();

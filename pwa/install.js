@@ -13,8 +13,7 @@ function installed() {
 function updateInstalledState() {
   button.hidden = installed();
   if (installed()) {
-    help.textContent = "Code Playfield is installed.";
-    help.hidden = false;
+    help.hidden = true;
   }
 }
 
@@ -33,6 +32,10 @@ window.addEventListener("appinstalled", () => {
 standalone.addEventListener?.("change", updateInstalledState);
 
 button.addEventListener("click", async () => {
+  if (!help.hidden) {
+    help.hidden = true;
+    return;
+  }
   if (pendingPrompt) {
     const prompt = pendingPrompt;
     pendingPrompt = null;
@@ -67,3 +70,10 @@ function showManualInstructions() {
 
 panel.hidden = false;
 updateInstalledState();
+
+document.addEventListener("click", event => {
+  if (!panel.contains(event.target)) help.hidden = true;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") help.hidden = true;
+});

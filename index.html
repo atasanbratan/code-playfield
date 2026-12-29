@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Play real games and discover the physics and code behind them.">
-  <meta name="theme-color" content="#071218">
-  <title>Code Playfield | The playable code lab</title>
+  <meta name="description" content="Free browser games, live checkers and the source code behind each game.">
+  <meta name="theme-color" content="#101215">
+  <title>Code Playfield | Game library</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
@@ -19,231 +19,170 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Code Playfield home">
-      <img src="./assets/icons/icon-192.png" alt="" width="44" height="44">
-      <span>CODE<span class="brand-accent">PLAYFIELD</span><small>THE PLAYABLE CODE LAB</small></span>
+      <svg viewBox="0 0 40 32" aria-hidden="true">
+        <path d="M7 3h26v4h4v8h3v14H30v-4h-4v-4H14v4h-4v4H0V15h3V7h4z"/>
+        <path fill="#101215" d="M9 8h4v4h4v4h-4v4H9v-4H5v-4h4zm15 6h4v4h-4zm5-5h4v4h-4z"/>
+      </svg>
+      Code Playfield
     </a>
-    <a class="social" href="https://www.tiktok.com/@atasan568">Follow our devlog
-      <span aria-hidden="true">&#8599;</span></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="Search games" aria-label="Search games">
+      <kbd>/</kbd>
+    </label>
+    <section id="install-panel" hidden>
+      <button id="install-app" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Install app
+      </button>
+      <p id="install-help" role="status" hidden></p>
+    </section>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <span class="eyebrow"><span class="live-dot"></span> INTERACTIVE LEARNING / VOL. 01</span>
-        <h1 id="hero-title">Learn how games<br><span>really work.</span></h1>
-        <p class="lead">Real code. Game worlds. Understand physics, algorithms and programming by playing them.</p>
-      </div>
-      <section id="install-panel" class="install-panel" aria-label="Install Code Playfield" hidden>
-        <div class="install-copy">
-          <span class="install-kicker">YOUR POCKET ARCADE</span>
-          <strong>Play anywhere.</strong>
-          <p id="offline-status" aria-live="polite">Preparing the lightweight hub...</p>
+      <img src="./assets/hub/checkers-ai.webp" alt="" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24"><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>
+            <path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="12" r="1.5"/></svg>
+          New multiplayer
         </div>
-        <button id="install-app" type="button" class="install-button">
-          <span aria-hidden="true">&#8595;</span> Install app
-        </button>
-        <p id="install-help" class="install-help" aria-live="polite" hidden></p>
-      </section>
+        <h1 id="hero-title">Checkers <em>AI</em></h1>
+        <p>Challenge a friend online, take on the AI or follow a live match on another screen.</p>
+        <button id="update-feature" hidden>Update Checkers to play online</button>
+        <div class="hero-actions">
+          <a href="./games/checkers-ai/">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></svg>Play now
+          </a>
+          <a href="./games/checkers-ai/#watch">
+            <svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Watch live
+          </a>
+        </div>
+      </div>
     </section>
     <section id="recent-games" aria-labelledby="recent-title" hidden>
-      <div class="section-heading">
-        <div><p class="eyebrow">JUMP BACK IN</p><h2 id="recent-title">Recently played.</h2></div>
-      </div>
+      <h2 id="recent-title">Recently played</h2>
       <div class="recent-list" id="recent-list"></div>
     </section>
-    <section aria-labelledby="library-title">
+    <section id="library" aria-labelledby="library-title">
       <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION</p><h2 id="library-title">Choose your game.</h2></div>
-        <span class="collection-count">08 GAMES</span>
+        <h2 id="library-title">Game library <span id="count" aria-live="polite">9</span></h2>
+        <div id="filters" role="group" aria-label="Filter games">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Action</button>
+          <button aria-pressed="false">Puzzle</button>
+          <button aria-pressed="false">Strategy</button>
+          <button aria-pressed="false">Offline</button>
+        </div>
       </div>
+      <p id="empty" role="status" hidden></p>
       <div class="game-grid">
-        <article class="game-card gravity" data-game="gravity-shift">
-          <div class="cover">
-            <img src="./assets/hub/gravity-shift.svg" alt="A neon gravity rover among crystals and mechanical hazards">
-            <span class="cover-tag">01 / PHYSICS</span>
-            <span class="cover-badge">4 LEVELS + &infin;</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/gravity-shift-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">GRAVITY &amp; REACTION</p><h3>Gravity Shift</h3></div>
-            </div>
-            <p class="game-description">Four gravity-defying levels, plus an endless high-score challenge.</p>
-            <div class="tags"><span>ONE-TAP</span><span>LANDSCAPE</span><span>4 LEVELS + ENDLESS</span></div>
-            <a class="play" href="./games/gravity-shift/">Play Gravity Shift <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card orbital" data-game="orbital-shield">
-          <div class="cover">
-            <img src="./assets/hub/orbital-shield.svg" alt="A flaming meteor above a lunar defense station">
-            <span class="cover-tag">02 / MOTION</span><span class="cover-badge">3 WAVES</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/orbital-shield-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">3D &amp; SENSOR INPUT</p><h3>Orbital Shield</h3></div>
-            </div>
-            <p class="game-description">Turn your phone to aim and intercept incoming meteors.</p>
-            <div class="tags"><span>GYROSCOPE</span><span>3D</span><span>SMARTPHONE</span></div>
-            <a class="play" href="./games/orbital-shield/">Play Orbital Shield
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card lake" data-game="lake-and-laurel">
-          <div class="cover">
-            <img src="./assets/hub/lake-and-laurel.webp" alt="An illustrated Italian villa on Lake Como">
-            <span class="cover-tag">03 / PUZZLE</span><span class="cover-badge">60 PUZZLES</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/lake-and-laurel-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">MATCH &amp; MEMORY</p><h3>Lake &amp; Laurel</h3></div>
-            </div>
-            <p class="game-description">Match beautiful illustrations, collect treasures and restore your garden.</p>
-            <div class="tags"><span>RELAXING</span><span>NO TIMER</span><span>DAILY PUZZLES</span></div>
-            <a class="play" href="./games/lake-and-laurel/">Play Lake &amp; Laurel
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card moon" data-game="moonlit-glass">
-          <div class="cover">
-            <img src="./assets/hub/moonlit-glass.webp" alt="A moonlit swan in a golden stained glass window">
-            <span class="cover-tag">04 / PUZZLE</span><span class="cover-badge">12 WINDOWS</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/moonlit-glass-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">MOSAIC &amp; LOGIC</p><h3>Moonlit Glass</h3></div>
-            </div>
-            <p class="game-description">Rebuild twelve stained-glass paintings with increasingly difficult,
-              shuffled and rotated panes.</p>
-            <div class="tags"><span>ROTATION</span><span>NO TIMER</span><span>GALLERY</span></div>
-            <a class="play" href="./games/moonlit-glass/">Play Moonlit Glass
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card sun" data-game="sunvault">
-          <div class="cover">
-            <img src="./assets/hub/sunvault.webp" alt="An illuminated eclipse in a flooded ancient temple">
-            <span class="cover-tag">05 / PUZZLE</span><span class="cover-badge">10 CHAMBERS</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/sunvault-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">MATCH-3 &amp; MAGIC</p><h3>SUNVAULT</h3></div>
-            </div>
-            <p class="game-description">Awaken ancient runes, unleash an eclipse and restore the lost sanctuary.</p>
-            <div class="tags"><span>COMBOS</span><span>PORTALS</span><span>10 CHAMBERS</span></div>
-            <a class="play" href="./games/sunvault/">Play SUNVAULT
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card checkers" data-game="checkers-ai">
-          <div class="cover">
-            <picture>
-              <source srcset="./assets/hub/checkers-ai.webp" type="image/webp">
-              <img src="./assets/hub/checkers-ai.svg" alt="Jade and ivory checkers on a brass-edged board">
-            </picture>
-            <span class="cover-tag">06 / STRATEGY</span><span class="cover-badge">STRATEGY &amp; NEURAL AI</span>
-          </div>
-          <div class="card-body">
-            <div class="game-identity">
-              <img src="./assets/games/checkers-ai-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">2 RULESETS</p><h3>Checkers AI</h3></div>
-            </div>
-            <p class="game-description">Challenge a trained neural-network opponent in English or Russian checkers.</p>
-            <div class="tags"><span>NNUE</span><span>10 LEVELS</span><span>EN / RU</span></div>
-            <a class="play" href="./games/checkers-ai/">Play Checkers AI <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
-        </article>
-        <article class="game-card pipp" data-game="pipp-and-popp">
-          <div class="cover">
+        <article class="game-card pipp" data-game="pipp-and-popp" data-genre="Action">
+          <a class="play" href="./games/pipp-and-popp/">
             <img src="./assets/hub/pipp-and-popp.webp" alt="Two fluffy friends swinging over a thorny valley">
-            <span class="cover-tag">07 / TIMING</span><span class="cover-badge">8 LEVELS</span>
-          </div>
-          <div class="card-body">
             <div class="game-identity">
-              <img src="./assets/games/pipp-and-popp-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">SWING &amp; FLIGHT</p><h3>Pipp &amp; Popp</h3></div>
+              <img src="./assets/games/pipp-and-popp-logo.svg" alt="" width="40" height="40">
+              <div><h3>Pipp &amp; Popp</h3><small>One tap · 8 levels</small></div>
             </div>
-            <p class="game-description">Swing above the thorns and land two fluffy friends on a floating island.</p>
-            <div class="tags"><span>ONE-TAP</span><span>PHYSICS</span><span>24 STARS</span></div>
-            <a class="play" href="./games/pipp-and-popp/">Play Pipp &amp; Popp
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
-            </div>
-          </div>
+          </a>
         </article>
-        <article class="game-card parade" data-game="puff-parade">
-          <div class="cover">
-            <img src="./assets/hub/puff-parade.webp" alt="Mama Puff calling her babies across an autumn bridge">
-            <span class="cover-tag">08 / RHYTHM</span><span class="cover-badge">8 LEVELS</span>
-          </div>
-          <div class="card-body">
+        <article class="game-card sun" data-game="sunvault" data-genre="Puzzle">
+          <a class="play" href="./games/sunvault/">
+            <img src="./assets/hub/sunvault.webp" alt="An illuminated eclipse in a flooded ancient temple">
             <div class="game-identity">
-              <img src="./assets/games/puff-parade-logo.svg" alt="" width="62" height="62">
-              <div><p class="genre">RHYTHM &amp; RESCUE</p><h3>Puff Parade</h3></div>
+              <img src="./assets/games/sunvault-logo.svg" alt="" width="40" height="40">
+              <div><h3>Sunvault</h3><small>Match 3 · 10 chambers</small></div>
             </div>
-            <p class="game-description">Call 20 babies across the bridge. Jump over burrs and duck under bees.</p>
-            <div class="tags"><span>TIMING</span><span>RESCUE</span><span>24 STARS</span></div>
-            <a class="play" href="./games/puff-parade/">Play Puff Parade
-              <span aria-hidden="true">&#8594;</span></a>
-            <div class="package-controls">
-              <p class="package-status" aria-live="polite">Checking offline storage...</p>
-              <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
-              <button type="button" class="package-save" disabled>Save offline</button>
-              <button type="button" class="package-remove" hidden>Remove offline</button>
+          </a>
+        </article>
+        <article class="game-card lake" data-game="lake-and-laurel" data-genre="Puzzle">
+          <a class="play" href="./games/lake-and-laurel/">
+            <img src="./assets/hub/lake-and-laurel.webp" alt="An illustrated Italian villa on Lake Como">
+            <div class="game-identity">
+              <img src="./assets/games/lake-and-laurel-logo.svg" alt="" width="40" height="40">
+              <div><h3>Lake &amp; Laurel</h3><small>Memory · 60 puzzles</small></div>
             </div>
-          </div>
+          </a>
+        </article>
+        <article class="game-card gravity" data-game="gravity-shift" data-genre="Action">
+          <a class="play" href="./games/gravity-shift/">
+            <img src="./assets/hub/gravity-shift.svg" alt="A neon gravity rover among crystals and mechanical hazards">
+            <div class="game-identity">
+              <img src="./assets/games/gravity-shift-logo.svg" alt="" width="40" height="40">
+              <div><h3>Gravity Shift</h3><small>One tap · Endless mode</small></div>
+            </div>
+          </a>
+        </article>
+        <article class="game-card moon" data-game="moonlit-glass" data-genre="Puzzle">
+          <a class="play" href="./games/moonlit-glass/">
+            <img src="./assets/hub/moonlit-glass.webp" alt="A moonlit swan in a golden stained glass window">
+            <div class="game-identity">
+              <img src="./assets/games/moonlit-glass-logo.svg" alt="" width="40" height="40">
+              <div><h3>Moonlit Glass</h3><small>Mosaic · 12 windows</small></div>
+            </div>
+          </a>
+        </article>
+        <article class="game-card checkers" data-game="checkers-ai" data-genre="Strategy">
+          <a class="play" href="./games/checkers-ai/">
+            <img src="./assets/hub/checkers-ai.webp" alt="Jade and ivory checkers on a brass-edged board">
+            <div class="game-identity">
+              <img src="./assets/games/checkers-ai-logo.svg" alt="" width="40" height="40">
+              <div><h3>Checkers AI</h3><small>Online · 1–2 players</small></div>
+            </div>
+          </a>
+        </article>
+        <article class="game-card orbital" data-game="orbital-shield" data-genre="Action">
+          <a class="play" href="./games/orbital-shield/">
+            <img src="./assets/hub/orbital-shield.svg" alt="A flaming meteor above a lunar defense station">
+            <div class="game-identity">
+              <img src="./assets/games/orbital-shield-logo.svg" alt="" width="40" height="40">
+              <div><h3>Orbital Shield</h3><small>Phone motion · 3 waves</small></div>
+            </div>
+          </a>
+        </article>
+        <article class="game-card silk" data-game="silk-below" data-genre="Action">
+          <a class="play" href="./games/silk-below/">
+            <img src="./assets/hub/silk-below.svg" alt="Silk Below game artwork">
+            <div class="game-identity">
+              <img src="./assets/games/silk-below-logo.svg" alt="" width="40" height="40">
+              <div><h3>Silk Below</h3><small>Survival · 3 depths</small></div>
+            </div>
+          </a>
+        </article>
+        <article class="game-card parade" data-game="puff-parade" data-genre="Action">
+          <a class="play" href="./games/puff-parade/">
+            <img src="./assets/hub/puff-parade.webp" alt="Mama Puff calling her babies across an autumn bridge">
+            <div class="game-identity">
+              <img src="./assets/games/puff-parade-logo.svg" alt="" width="40" height="40">
+              <div><h3>Puff Parade</h3><small>Rhythm · 8 levels</small></div>
+            </div>
+          </a>
         </article>
       </div>
     </section>
-    <footer class="footer">
-      <span>CODE PLAYFIELD <span aria-hidden="true">&#10022;</span> BUILT TO LEARN</span>
-      <span>Free games. No accounts. <a href="https://github.com/atasanbratan/code-playfield">View source</a></span>
+    <footer>
+      <span id="offline-status">Checking offline storage…</span>
+      <a href="https://www.tiktok.com/@atasan568">Devlog ↗</a>
+      <a href="https://github.com/atasanbratan/code-playfield">Source code ↗</a>
     </footer>
   </main>
+  <template id="download">
+    <details class="package-controls">
+      <summary>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </summary>
+      <div>
+        <p class="package-status" aria-live="polite">Checking offline storage…</p>
+        <progress max="1" value="0" aria-label="Game download progress" hidden></progress>
+        <button type="button" class="package-save" disabled>Save offline</button>
+        <button type="button" class="package-remove" hidden>Remove offline</button>
+      </div>
+    </details>
+  </template>
   <script type="module" src="./pwa/install.js"></script>
   <script type="module" src="./pwa/game-cards.js"></script>
   <script type="module" src="./pwa/recent-games.js"></script>
+  <script type="module" src="./assets/hub/library.js"></script>
 </body>
 </html>

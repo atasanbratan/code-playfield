@@ -50,3 +50,38 @@ imported third-party dataset, according to the original trainer and its document
   A partial match stops at its last saved turn. Multi-jumps are recorded after the complete turn.
 - Games are local to this browser/device and origin. Clearing browser storage erases them; quota
   failures display a warning. No match history existed in older versions and cannot be reconstructed.
+
+## Play online and watch live
+
+Choose **Play online**, pick your rules and color, then create a room. Send the ten-character player code,
+invitation link or QR code to one opponent. The first opponent reserves that seat in their browser tab.
+A reload in that tab can reclaim the seat. Keep the host tab open and awake. Leaving ends the session.
+After a win or draw, the host can start a rematch with colors reversed.
+
+The host can choose **Share live** in any game, including AI matches and saved replays.
+Share the separate six-character viewer code with up to five people. On a compatible TV browser,
+choose **Watch live** from the hub, enter the code and select full screen. Viewers receive the current
+position immediately and follow completed turns and replay steps. Stop sharing closes only the viewer room.
+Older offline installs can use the Checkers card's download menu on the hub to update.
+
+The host saves the match as local two-player history. Returning to an unfinished game through Resume
+allows local play. It does not reopen an online room. Guest and viewer sessions do not overwrite local history.
+
+### Connectivity and privacy
+
+PeerJS Cloud introduces browsers. The pinned client uses its built-in ICE services for connection
+discovery and relay where available. Some networks still block WebRTC. Use a trusted group, since peers
+may learn network addresses and anyone with a valid watch code can view the board and display names.
+There is no account system or competitive anti-cheat. No video, microphone or screen capture is used.
+Offline play makes no PeerJS connections.
+
+### Code layout
+
+- `shared/rooms/` owns invitation codes, signaling, capacity, reconnects and data channels.
+- `src/online/protocol.js` reads public board snapshots and matches input against the host's legal moves.
+- `src/online/broadcast.js` publishes one committed position at a time. The round and turn index prevent
+  delayed moves from applying to another turn or rematch.
+- `src/online/remote.js` uses the existing board and animation code. A viewer has no input channel
+  to the rules engine. The player sends only a move path with its round and turn.
+- `src/online/controller.js` connects the room lifecycle to the match and invitation UI.
+- The MIT-licensed PeerJS and QR Code Generator distributions are pinned in `tools/vendor-manifest.json`.

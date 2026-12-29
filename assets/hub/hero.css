@@ -1,77 +1,77 @@
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(245px, 330px);
-  align-items: end;
-  gap: 40px;
-  padding: 52px 0 44px;
+  isolation: isolate;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #102923;
+  box-shadow: inset 0 0 0 1px #87d2a822;
 }
-
+.hero img {
+  position: absolute;
+  z-index: -2;
+  width: 64%;
+  height: 100%;
+  right: 0;
+  object-fit: cover;
+  object-position: 60% 53%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #12342c, #0f2924 35%, transparent 57%);
+}
+.hero-copy { padding: clamp(34px, 4vw, 75px); width: 52%; }
 .eyebrow {
-  margin: 0;
-  color: #88bdb6;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .15em;
-}
-.live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 13px #77f0d5;
-}
-
-h1 {
-  margin: 17px 0 17px;
-  font-size: clamp(40px, 6.2vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -.065em;
-  font-weight: 880;
-}
-h1 span { color: var(--mint); }
-
-.lead {
-  max-width: 570px;
-  margin: 0;
-  color: #b4c9cd;
-  font-size: clamp(16px, 2vw, 19px);
-}
-
-.section-heading {
+  color: var(--mint);
   display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 15px;
-  padding: 0 0 17px;
+  align-items: center;
+  gap: 9px;
+  font-size: .78em;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-weight: 750;
 }
-.section-heading h2 {
-  margin: 3px 0 0;
-  font-size: clamp(24px, 4vw, 35px);
-  letter-spacing: -.04em;
-  line-height: 1.15;
-  font-weight: 850;
+.eyebrow svg { width: 1.7em; height: 1.7em; }
+h1 { font-size: clamp(48px, 5.4vw, 100px); line-height: 1.08; margin: 14px 0; letter-spacing: -.065em; }
+em { color: var(--mint); font-style: normal; }
+.hero p { margin: 0; color: #c0d4d0; max-width: 24em; line-height: 1.55; font-size: 1.06em; }
+.hero-actions { display: flex; margin-top: 30px; gap: 12px; }
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #11201f91;
+  border: 1px solid #75928b;
+  padding: .82em 1.45em;
+  border-radius: 12px;
+  font-weight: 700;
 }
-.collection-count {
-  padding: 6px 10px;
-  border-radius: 5px;
-  color: #9eb7bc;
-  background: #152832;
-  border: 1px solid #29444d;
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: .12em;
-  white-space: nowrap;
+.hero-actions a:first-child { background: var(--mint); border-color: var(--mint); color: #0a211b; }
+.hero-actions a:hover { filter: brightness(1.15); border-color: white; }
+@media (min-width: 741px) and (max-width: 1100px) {
+  .hero::before { background: linear-gradient(90deg, #12342c, #0f2924 42%, transparent 66%); }
+  .hero img { width: 56%; }
+  .hero-copy p { max-width: 20em; }
+}
+@media (max-width: 940px) {
+  .hero-copy { padding: 28px; width: 57%; }
+  .hero-actions a { padding: 12px 16px; font-size: 14px; }
+  .hero p { font-size: 15px; }
+}
+@media (max-width: 740px) {
+  .hero { border-radius: 17px; }
+  .hero-copy { width: 100%; padding: min(43vw, 245px) 18px 19px; }
+  .hero img { width: 100%; height: 58%; object-position: center; }
+  .hero::before { background: linear-gradient(transparent 28%, #0e2823 57%); }
+  .hero-actions { margin-top: 18px; gap: 8px; }
+  .hero-actions a { flex: 1; padding: 12px 5px; gap: 6px; }
+  .hero p { max-width: 30em; font-size: 14px; }
+  .eyebrow { font-size: 11px; }
+  h1 { margin: 6px 0 9px; font-size: clamp(35px, 10.5vw, 52px); }
 }
 
-@media (max-width: 850px) {
-  .hero { grid-template-columns: 1fr; gap: 21px; padding: 32px 0 30px; }
-}
-@media (max-width: 450px) {
-  .hero { padding-top: 26px; }
-  h1 { font-size: 42px; margin: 13px 0 12px; }
-  .lead { font-size: 15px; }
-  .section-heading { padding-bottom: 13px; }
-}
+#update-feature { margin-top: 18px; padding: 10px; border: 1px solid var(--mint); border-radius: 9px; }
+#update-feature:not([hidden]) + .hero-actions { display: none; }

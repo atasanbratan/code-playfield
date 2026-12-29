@@ -27,7 +27,7 @@ export function matchLabel(game,key){
   const side=game.board.turn===0?"black":"white";
   return t(key==="turn"?side+"Turn":key==="capture"?side+"Capture":key);
 }
-function cellName(n){
+export function cellName(n){
   const row=Math.floor(n/4),col=(n%4)*2+(row%2===0?1:0);
   return String.fromCharCode(97+col)+(8-row);
 }

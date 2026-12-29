@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Escape a haunted cellar in a retro pixel horror game.">
+  <title>Silk Below | Code Playfield</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/games/silk-below-logo.svg">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/game.css">
+  <link rel="stylesheet" media="print" data-game-style href="./styles/horror.css">
+  <link rel="stylesheet" href="../../pwa/game-loading.css">
+  <link rel="stylesheet" href="../../pwa/game-interaction.css">
+</head>
+<body data-game-launch aria-busy="true">
+  <section id="game-loading" data-game="silk-below" style="--load-accent:#ef946b" aria-label="Game loading">
+    <div class="cp-load-panel">
+      <img class="cp-load-logo" src="../../assets/games/silk-below-logo.svg" alt="">
+      <p class="cp-load-brand">Code Playfield</p>
+      <h1>Silk Below</h1>
+      <p role="status" aria-live="polite">Preparing game assets...</p>
+      <progress max="1" aria-label="Game asset progress"></progress>
+      <div class="cp-load-actions">
+        <a class="cp-load-retry" href="">Retry</a>
+        <button class="cp-load-online" type="button" hidden>Play online</button>
+        <a href="../../">Games</a>
+      </div>
+    </div>
+  </section>
+  <main id="app">
+    <header>
+      <a href="../../" class="back">← Games</a>
+      <span class="wordmark">SILK <b>BELOW</b></span>
+      <div class="tools">
+        <button id="sound" aria-label="Toggle sound" aria-pressed="true">♪</button>
+        <button id="fullscreen" aria-label="Toggle fullscreen">⛶</button>
+        <button id="pause" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </header>
+    <section class="hud">
+      <div><small>DEPTH</small><strong id="depth">01</strong></div>
+      <div><small>FUSES</small><strong id="fuses">0 / 3</strong></div>
+      <div><small>HEARTS</small><strong id="hearts">♥ ♥ ♥</strong></div>
+      <div><small>FLASH</small><strong id="charge">READY</strong></div>
+    </section>
+    <section class="viewport" aria-label="Silk Below game world">
+      <canvas id="world" width="304" height="240" aria-label="Dark maze with spiders, fuses and an exit"></canvas>
+      <div id="mission" class="mission" aria-hidden="true"><strong></strong><small></small></div>
+      <div id="overlay" class="overlay" data-state="title">
+        <div class="panel">
+          <img src="../../assets/games/silk-below-logo.svg" alt="" class="logo">
+          <p class="kicker" id="eyebrow">CODE PLAYFIELD / SURVIVAL HORROR</p>
+          <h1 id="title">SILK BELOW</h1>
+          <p id="story">The last rescue signal came from below. Your lamp is all that separates you from the nest.</p>
+          <p id="instructions">Find three fuses, then reach the exit. Flash the lamp to stun nearby spiders.</p>
+          <button id="action" class="primary">Descend</button>
+          <small>WASD / arrows · F to flash · Touch joystick</small>
+        </div>
+      </div>
+    </section>
+    <footer class="controls">
+      <div class="joystick" id="joystick" role="group" aria-label="Drag to move">
+        <div class="joystick-mark">✥</div><div id="stick"></div>
+      </div>
+      <div class="hint"><strong id="level-name">THE CELLAR</strong>
+        <small id="warning">Find the three fuses.</small>
+        <span class="signal-row"><small id="signal-label">QUIET</small>
+          <meter id="signal" min="0" max="1" value="0" aria-label="Nearby creature activity"></meter></span>
+      </div>
+      <button id="flash" class="flash">✺<small>FLASH</small></button>
+    </footer>
+  </main>
+  <script type="module" src="../../pwa/game-loading.js"></script>
+</body>
+</html>

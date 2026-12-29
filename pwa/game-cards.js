@@ -6,6 +6,10 @@ const size = bytes => bytes >= 1000000 ? (bytes / 1000000).toFixed(1) + " MB"
 
 function setupCard(card) {
   const id = card.dataset.game;
+  card.append(document.getElementById("download").content.cloneNode(true));
+  const summary = card.querySelector("summary");
+  summary.title = "Offline options for " + card.querySelector("h3").textContent;
+  summary.setAttribute("aria-label", summary.title);
   const label = card.querySelector(".package-status");
   const save = card.querySelector(".package-save");
   const remove = card.querySelector(".package-remove");
@@ -23,7 +27,9 @@ function setupCard(card) {
     remove.hidden = !info.ready;
     save.disabled = !navigator.onLine;
     remove.disabled = false;
+    if (info.update) card.querySelector("details").open = true;
     card.dataset.saved = String(info.ready);
+    card.dataset.update = String(info.update);
     card.querySelector(".play").setAttribute("aria-disabled", String(!navigator.onLine && !info.ready));
   }
 

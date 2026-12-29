@@ -1,96 +1,54 @@
 :root {
   color-scheme: dark;
-  --ink: #e8f8f7;
-  --muted: #a1b8bf;
-  --line: #28404b;
-  --base: #071218;
-  --mint: #80f0d7;
+  --ink: #f4f6f8;
+  --base: #101215;
+  --panel: #1b1e23;
+  --line: #31353c;
+  --mint: #94f4bd;
+  --muted: #a7aeb8;
 }
-
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100svh;
-  background:
-    radial-gradient(ellipse at 85% 3%, #123c43 0%, transparent 42%),
-    radial-gradient(ellipse at 0% 52%, #17243a55 0%, transparent 48%),
-    var(--base);
-  color: var(--ink);
-  font: 16px/1.55 system-ui, sans-serif;
-}
-
-a { color: var(--mint); }
-a:focus-visible, button:focus-visible {
-  outline: 3px solid #ffca80;
-  outline-offset: 4px;
-}
-
-.site-header, main {
-  width: min(100% - 48px, 1180px);
-  margin: 0 auto;
-}
-
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 0 19px;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-weight: 900;
-  line-height: 1.03;
-  letter-spacing: -.035em;
-  text-decoration: none;
-}
-.brand img { border-radius: 11px; }
-.brand-accent { color: var(--mint); }
-.brand small {
-  display: block;
-  margin-top: 5px;
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--base); font: 16px/1.45 system-ui, sans-serif; }
+svg { width: 1.3em; height: 1.3em; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; }
+a { color: inherit; text-decoration: none; }
+button, input { color: inherit; font: inherit; background: none; border: none; }
+button, summary { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.site-header, main { width: min(90%, 1240px); margin: auto; }
+.site-header, .brand, footer, .search { display: flex; align-items: center; gap: 14px; }
+.site-header { padding: 23px 0; }
+.brand { gap: 11px; font-size: 23px; font-weight: 800; letter-spacing: -.055em; margin-right: auto; }
+.brand svg { fill: var(--mint); stroke: none; width: 39px; }
+.search {
+  background: var(--panel);
+  border: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: .11em;
+  border-radius: 12px;
+  padding: 0 13px;
+  gap: 9px;
+  font-size: 14px;
 }
-
-.social {
-  padding: 9px 13px;
-  border: 1px solid #34545c;
-  border-radius: 9px;
-  color: #bad5d5;
-  font-size: 12px;
-  text-decoration: none;
-  white-space: nowrap;
+.search:focus-within { border-color: var(--mint); }
+.search input { height: 42px; min-width: 0; flex: 1; outline: none; color: var(--ink); }
+.search input::placeholder { color: var(--muted); }
+kbd { border: 1px solid #484b52; padding: 0 6px; border-radius: 5px; }
+h2 { font-size: clamp(23px, 2.1vw, 34px); letter-spacing: -.05em; margin: 0; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 36px; margin-top: 42px; flex-wrap: wrap; }
+footer, #empty { color: var(--muted); font-size: 14px; }
+footer span { margin-right: auto; }
+footer a:hover { color: var(--mint); }
+@media (max-width: 740px) {
+  .site-header, main { width: calc(100% - 32px); }
+  .site-header { flex-wrap: wrap; padding: 14px 0; gap: 12px; }
+  .brand { font-size: 19px; gap: 7px; }
+  .brand svg { width: 32px; }
+  .search { order: 3; width: 100%; font-size: 16px; }
+  kbd { display: none; }
+  footer span { width: 100%; }
 }
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 42px;
-  padding: 18px 0 28px;
-  border-top: 1px solid var(--line);
-  color: #8ba5aa;
-  font-size: 12px;
-}
-.footer a { color: #bce1da; }
-
-.mark { color: var(--mint); font-weight: 800; }
-
-@media (max-width: 550px) {
-  .site-header, main { width: min(100% - 32px, 1180px); }
-  .site-header { padding-top: 15px; }
-  .social { font-size: 0; padding: 9px 12px; }
-  .social span { font-size: 17px; }
-  .brand img { width: 40px; height: 40px; }
-  .footer { margin-top: 27px; }
+@media (min-width: 1800px) {
+  .site-header, main { width: min(90%, 2000px); }
+  body, .search, footer { font-size: 22px; }
+  .brand { font-size: 32px; }
 }

@@ -1,0 +1,73 @@
+main { overflow: auto; }
+#room button:focus-visible, #room input:focus-visible { outline: 3px solid var(--gold); }
+#board .sq:focus-visible { outline-offset: -4px; }
+.home, .arena { flex-shrink: 0; min-height: min-content; }
+#match.spectator { min-height: 275px; flex-shrink: 1; }
+#match aside { overflow: auto; }
+.online-options, .room-actions { display: flex; gap: 8px; }
+.online-options button, .room-actions button { flex: 1; }
+.online-options button, #share-live, #room button, #fullscreen, #retry-room {
+  min-height: 40px;
+  font-weight: 700;
+  padding: 7px 10px;
+  color: #f6dfa7;
+  background: #294637;
+}
+#share-live { min-height: 31px; max-width: 45%; font-size: 12px; }
+#room {
+  width: min(92vw, 408px);
+  max-height: 92dvh;
+  padding: 19px;
+  color: var(--ink);
+  background: linear-gradient(150deg, #263f35, #14241e);
+  border: 1px solid #9d936e;
+  border-radius: 19px;
+  box-shadow: 0 18px 60px #0008;
+  font-size: 15px;
+}
+#room::backdrop { background: #06110ed9; }
+#room h2 { margin: 5px 0 16px; font: bold 26px Georgia, serif; }
+#room label { margin: 12px 0; font-size: 13px; color: #ccdbd0; }
+#room input, #room select, #room button { width: 100%; min-height: 44px; }
+#room input, #room select {
+  border: 1px solid #72917d;
+  border-radius: 9px;
+  background: #0f221c;
+  color: var(--ink);
+  padding: 10px;
+  font-size: 16px;
+}
+#room input { user-select: text; -webkit-user-select: text; }
+#room #room-code { text-transform: uppercase; letter-spacing: .15em; }
+#room .primary { background: var(--gold); color: #14241e; }
+#room #dismiss { float: right; width: 44px; margin-top: -6px; font-size: 22px; }
+#room hr { border: 0; border-top: 1px solid #536e60; margin: 20px 0 14px; }
+#room p { color: #ceddd4; font-size: 13px; line-height: 1.5; }
+#room #room-status { color: #ffd88a; font-size: 15px; font-weight: 700; }
+#invite { text-align: center; }
+#invite strong { display: block; font-size: 26px; letter-spacing: .12em; color: var(--gold); }
+#invite img { width: min(190px, 44vh); margin: 12px auto; image-rendering: pixelated; display: block; }
+#room #invite-link { margin-bottom: 8px; font-size: 13px; }
+#room .secondary { margin-top: 10px; background: transparent; }
+#match.watching .actions, #match.watching #rule-note { display: none; }
+#match.watching .sq { cursor: default; }
+#match.watching #fullscreen, #retry-room { margin-top: 10px; width: 100%; }
+#live-info { color: var(--gold); margin: 8px 0; font-weight: 700; }
+@media (min-aspect-ratio: 1/1) and (min-height: 680px) {
+  main:has(.watching:not([hidden])) { max-width: 94vw; }
+  #match.watching { gap: 4vw; }
+  #match.watching #board { width: min(61vw, calc(100dvh - 190px)); }
+  #match.watching aside { max-width: 25vw; font-size: clamp(18px, 1.65vw, 42px); padding: 1.4vw; }
+  #match.watching .match-meta span, #match.watching .player b { font-size: clamp(13px, 1.1vw, 23px); }
+}
+@media (max-height: 470px) {
+  .online-options button { min-height: 32px; padding: 4px; }
+  .home { align-items: safe center; }
+  #share-live { min-height: 26px; padding: 2px 6px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .home, .arena { justify-content: safe center; }
+  .home-actions { flex-wrap: wrap; }
+  .home-actions button { padding-inline: 6px; }
+  #match:not(.spectator) #board { width: min(93vw, max(215px, calc(100dvh - 360px)), 560px); }
+}

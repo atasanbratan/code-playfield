@@ -1,2 +1,4 @@
 shared/vendor/three-0.188.0/*.js -text
 games/checkers-ai/vendor/*.js -text
+shared/vendor/peerjs-1.5.5/*.js -text
+shared/vendor/qrcode-2.0.4/*.js -text
