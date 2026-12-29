@@ -317,6 +317,21 @@ function genQuietEnglish(men, kings, white, black, turn, base) {
  * taken.  A man crowned mid-sequence is promoted at once and carries on as a
  * flying king (promotion in passing).
  */
+/** Can a king standing on `sq` take anything?  Mirrors the victim search in
+ *  growRussian, without building moves. */
+function canGrowKing(sq, ownRest, oppAll, caps) {
+  const blocked = ownRest | oppAll, live = oppAll & ~caps;
+  for (let d = 0; d < 4; d++) {
+    const off = RAY_OFF[sq * 4 + d], len = RAY_LEN[sq * 4 + d];
+    let i = 0;
+    while (i < len && (blocked & (1 << RAY_SQ[off + i])) === 0) i++;
+    if (i + 1 >= len) continue;                        // no square behind it
+    if ((live & (1 << RAY_SQ[off + i])) === 0) continue;
+    if ((blocked & (1 << RAY_SQ[off + i + 1])) === 0) return true;
+  }
+  return false;
+}
+
 function growRussian(sq, king, crowned, player, ownRest, oppAll, caps,
                      startSq, base, cnt) {
   const blocked = ownRest | oppAll;
@@ -331,10 +346,24 @@ function growRussian(sq, king, crowned, player, ownRest, oppAll, caps,
       if (i >= len) continue;
       const vbit = 1 << RAY_SQ[off + i];
       if ((live & vbit) === 0) continue;   // ours, or already captured
+      // IDF 4.6: the king is obliged to carry the capture on, "if needed
+      // turning a corner towards the piece that can be taken", so a landing
+      // square that ends the sequence counts only when no square behind this
+      // victim lets it continue.  Choosing between directions stays free (4.13).
+      let land = 0, go = 0;
       for (let j = i + 1; j < len; j++) {
         const dst = RAY_SQ[off + j];
         if ((blocked & (1 << dst)) !== 0) break;
-        extended = true;
+        land |= 1 << dst;
+        if (canGrowKing(dst, ownRest, oppAll, caps | vbit)) go |= 1 << dst;
+      }
+      if (land === 0) continue;
+      extended = true;
+      const keep = go || land;
+      for (let j = i + 1; j < len; j++) {
+        const dst = RAY_SQ[off + j];
+        if ((blocked & (1 << dst)) !== 0) break;
+        if ((keep & (1 << dst)) === 0) continue;
         cnt = growRussian(dst, true, crowned, player, ownRest, oppAll,
                           caps | vbit, startSq, base, cnt);
       }

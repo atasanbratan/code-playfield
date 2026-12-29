@@ -5,7 +5,7 @@ A bilingual mobile checkers game using the user's existing neural network engine
 - Difficulty 1–10 uses original search skill caps/noise; worker keeps search off the UI thread.
 - Select a legal piece, then each highlighted landing square. Multi-jump paths are distinguished; the Russian preview retains captured blockers until the complete move commits.
 - The existing engine declares a draw after 80 quiet plies. It does not implement every tournament draw rule.
-- Original distribution copied verbatim from the original Checkers AI browser distribution (working tree snapshot 2026-12-26, HEAD 6ca6484). Source parity 400 positions per rule set and seven perft depths passed. No training checkpoint or unrelated files included.
+- Upstream browser distribution copied verbatim from Checkers AI commit 181d8dc (2026-12-29). Russian flying kings must continue a capture when an available landing permits it; choosing between different capture directions remains free regardless of capture count. The Russian NNUE was retrained under the corrected rules. English weights and worker are byte-identical to the previous release. Source parity: 400 positions per rule set and seven perft depths. No training checkpoint or unrelated files included. Saved historical games are retained as recorded; resumed play uses the updated rules.
 
 ## Licensing
 
