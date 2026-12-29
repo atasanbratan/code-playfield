@@ -1,8 +1,12 @@
+import { connectionConfig, loadRelays } from "./ice.js";
+
 // Only open a signaling connection after the user asks to play or share.
 export async function preparePeer() {
   if (!globalThis.RTCPeerConnection) throw new Error("unsupported");
-  await import("../vendor/peerjs-1.5.5/peerjs.min.js");
-  return id => new window.peerjs.Peer(id, { secure: true });
+  const [relays] = await Promise.all([loadRelays(), import("../vendor/peerjs-1.5.5/peerjs.min.js")]);
+  const { Peer, util } = window.peerjs;
+  const config = connectionConfig(util.defaultConfig, relays);
+  return id => new Peer(id, { secure: true, config });
 }
 
 export function send(channel, data) {

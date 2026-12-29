@@ -69,11 +69,17 @@ allows local play. It does not reopen an online room. Guest and viewer sessions 
 
 ### Connectivity and privacy
 
-PeerJS Cloud introduces browsers. The pinned client uses its built-in ICE services for connection
-discovery and relay where available. Some networks still block WebRTC. Use a trusted group, since peers
+PeerJS Cloud introduces browsers. Online rooms keep the PeerJS defaults and add Metered STUN and
+global TURN over UDP (80 and 443), TCP (80) and TLS (443). Some networks still block WebRTC.
+Use a trusted group, since peers
 may learn network addresses and anyone with a valid watch code can view the board and display names.
 There is no account system or competitive anti-cheat. No video, microphone or screen capture is used.
-Offline play makes no PeerJS connections.
+Offline play makes no PeerJS or Metered connections.
+
+The public browser key in `shared/rooms/ice.js` retrieves only the Code Playfield relay credential.
+Anyone can use it against the shared trial quota. Monitor usage in Metered and disable or rotate
+that credential if needed. Never publish the workspace secret. The browser keeps TURN passwords
+in memory. If lookup fails or exceeds 3.5 seconds, the usual PeerJS routes remain available.
 
 ### Code layout
 
