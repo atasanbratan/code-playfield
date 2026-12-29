@@ -1,21 +1,21 @@
 # Moonlit Glass
 
-A finite, untimed collection of twelve stained-glass shape puzzles. The
-original design, PNG assets and mockups remain in the supplied moonlit-glass
-handoff folder. The runtime uses optimized WebP copies at the original
-dimensions, preserving the transparent piece padding and placement geometry.
+Reconstruct twelve stained-glass paintings, from five missing panes in the
+opening window to twenty-one rotated panes in the final 5x5 mosaic. The
+existing artwork is cropped live, with no new bitmap downloads.
 
-- `src/levels.js`: source manifest translated to readable JavaScript.
-- `src/model.js`: round state, unique restoration, replay and save validation.
-- `src/puzzle.js`, `painting.js`: input, hints, 350 ms placement and reveal.
-- `src/screens.js`, `settings.js`: home, gallery, admirer and configuration.
-- `src/audio.js`: original synthesized music and quiet glass chords.
-- `styles/`: responsive portrait/landscape, full screen and reduced motion.
+Pick a pane, rotate as needed, then tap the empty space whose picture and
+lead seams align. Every wrong placement counts; only a fully restored window
+enters the gallery. Hints explicitly align and highlight one selected pane.
+No timer, so careful observation remains more valuable than quick guessing.
 
-The gallery is paged in sets of four so the game can remain scroll-free.
-The app saves before the reveal; a reload always returns to a completed
-painting after a correct tap. Gallery replay does not replace the campaign.
-The game package is downloaded independently through the main hub.
+- `src/mosaic.js`: progressive puzzle designs, shuffle, rotations, exact fits.
+- `src/model.js`: save validation, legacy migration, campaign and gallery.
+- `src/mosaic-board.js`, `src/mosaic-tray.js`: responsive touch targets.
+- `src/puzzle.js`: coordination, feedback, saving and final reveal.
+- `styles/mosaic.css`: full-screen, scroll-free mosaic and paged pane tray.
 
-Run `npm run check` from the project root. The tests validate twelve manifests,
-all correct/incorrect choices, replay and saved settings.
+Previous completed windows and settings remain intact. An unfinished old
+shape puzzle starts its mosaic equivalent at the same campaign position.
+Replaying a painting shuffles and rotates the panes again.
+Run `npm run check` from the project root.

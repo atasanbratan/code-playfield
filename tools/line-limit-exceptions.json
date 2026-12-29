@@ -18,5 +18,9 @@
   "games/checkers-ai/src/main.js": {
     "maxLines": 160,
     "reason": "Cohesive match lifecycle coordinates worker, motion, human play, archive commits and resume/replay."
+  },
+  "assets/hub/checkers-ai.svg": {
+    "maxLines": 165,
+    "reason": "Cohesive authored vector key art with one path per board-square contour and reusable piece symbols."
   }
 }

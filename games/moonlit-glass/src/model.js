@@ -1,17 +1,11 @@
 import { levels, byId } from "./levels.js";
+import { createMosaic, randomFor, tryPane } from "./mosaic.js";
 
 export const KEY = "code-playfield-moonlit-glass-v1";
 export const defaults = { larger: false, reduced: false, music: true, glass: true };
 
 export function round(id, shuffle = false, random = Math.random) {
-  const order = [...byId(id).shapes];
-  if (shuffle) {
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
-    }
-  }
-  return { id, order, hinted: false, solved: false };
+  return createMosaic(id, shuffle ? random : randomFor(id));
 }
 
 export function fresh() {
@@ -19,14 +13,30 @@ export function fresh() {
     replayAll: false, settings: { ...defaults } };
 }
 
+const counter = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
+
 function validRound(value) {
   const level = byId(value?.id);
   if (!level) return null;
   const result = round(level.id);
-  if (Array.isArray(value.order) && value.order.length === 3
-    && level.shapes.every(shape => value.order.includes(shape))) result.order = [...value.order];
-  result.hinted = value.hinted === true;
-  result.solved = value.solved === true;
+  // Old three-shape saves keep completed paintings; the active unfinished
+  // window starts the new mosaic, without losing campaign or gallery progress.
+  if (Array.isArray(value.order) && value.order.length === result.order.length
+    && result.order.every(cell => value.order.includes(cell))) {
+    result.order = [...value.order];
+    for (const cell of result.order) {
+      const angle = value.rotation?.[cell];
+      if (Number.isInteger(angle) && angle >= 0 && angle <= 3) result.rotation[cell] = angle;
+    }
+    if (Array.isArray(value.placed)) {
+      result.placed = [...new Set(value.placed)].filter(cell => result.order.includes(cell));
+    }
+    result.mistakes = counter(value.mistakes);
+    result.hints = counter(value.hints);
+  }
+  if (value.solved === true) result.placed = [...result.order];
+  for (const cell of result.placed) result.rotation[cell] = 0;
+  result.solved = result.placed.length === result.order.length;
   return result;
 }
 
@@ -56,12 +66,10 @@ export function save(state, storage) {
   catch { return false; }
 }
 
-export function choose(state, current, shape) {
-  if (current.solved || !current.order.includes(shape)) return "ignored";
-  if (shape !== byId(current.id).answer) return "wrong";
-  current.solved = true;
-  if (!state.restored.includes(current.id)) state.restored.push(current.id);
-  return "correct";
+export function choose(state, current, pane, cell) {
+  const result = tryPane(current, pane, cell);
+  if (result === "complete" && !state.restored.includes(current.id)) state.restored.push(current.id);
+  return result;
 }
 
 export function nextRound(current) {
