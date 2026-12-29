@@ -1,10 +1,11 @@
+import { rockContact } from "./rock.js";
 import { levels, island, hazards } from "./levels.js";
 import { step, fly, swing, lands, radius } from "./physics.js";
 
 export function createGame(index = 0, hearts = 3) {
   const level = levels[index];
   return {
-    level, index, hearts, time: 0, age: 0, mode: "swing", flap: true,
+    level, index, hearts, bump: false, time: 0, age: 0, mode: "swing", flap: true,
     ball: swing(0), target: island(level, 0), spikes: hazards(level, 0),
     stars: level.stars.map(([x, y]) => ({ x, y, taken: false })),
     score: 0, events: []
@@ -41,13 +42,15 @@ function advanceFlight(game, previous) {
   const before = { ...ball };
   fly(ball, level, step);
   const hit = spikes.some(s => Math.hypot(s.x - ball.x, s.y - ball.y) < radius * 0.83 + s.radius);
-  if (hit || ball.y > 810 - radius || ball.x > 1600 + radius) {
+  const landed = lands(ball, before, target, previous);
+  game.bump = !landed && rockContact(ball, target);
+  if (hit || game.bump || ball.y > 810 - radius || ball.x > 1600 + radius) {
     game.hearts--;
     enter(game, "miss");
     return;
   }
   collect(game);
-  if (lands(ball, before, target, previous)) {
+  if (landed) {
     ball.y = target.y - radius;
     game.landing = ball.x;
     enter(game, "hug");
@@ -58,6 +61,7 @@ export function tick(game) {
   if (game.mode === "won" || game.mode === "lost") return;
   game.age += step;
   if (game.mode === "miss") {
+    if (game.bump && game.ball.y < 810 - radius) fly(game.ball, {}, step);
     if (game.age >= 0.95) {
       if (game.hearts) Object.assign(game, createGame(game.index, game.hearts));
       else enter(game, "lost");

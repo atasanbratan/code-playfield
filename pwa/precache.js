@@ -73,8 +73,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
     "manifest": "pwa/catalog/orbital-shield.txt"
   },
   "pipp-and-popp": {
-    "version": "4b81236692c89fd97c7756ce78b20cdd",
-    "bytes": 847029,
+    "version": "b76cf9f460321220aaddc5aac48dac89",
+    "bytes": 848553,
     "manifest": "pwa/catalog/pipp-and-popp.txt"
   },
   "sunvault": {

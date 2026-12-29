@@ -4,6 +4,7 @@ const hint = id("hint");
 const launch = id("launch");
 
 function instructions(game) {
+  if (game.bump) return "Oof! Flap sooner to clear the edge.";
   if (game.mode === "miss") return "Almost! Aim the dots at the stars.";
   if (game.mode === "hug") return "Together again!";
   if (game.mode === "flight") return game.flap ? "Tap again for a little lift" : "Here we go!";
