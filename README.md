@@ -42,6 +42,21 @@ tools/                      Local server and code-size checker
 docs/                       Architecture and audit
 ```
 
+## Puff Parade
+
+[Play Puff Parade](https://atasanbratan.github.io/code-playfield/games/puff-parade/).
+
+Guide all 20 babies across the bridge. Whistle on the gold planks with Space or Up
+to jump over burrs. Hush on the blue planks with Down to duck under bees.
+On touchscreens use the matching buttons. One call moves everyone. Each missed
+group costs one heart. Keep all three and land at least 70% perfect calls to earn
+three stars. Esc or P pauses, M toggles sound and R restarts the current trail.
+
+Each [trail](games/puff-parade/src/trails.js) spaces the babies and obstacles in strides.
+The [simulation](games/puff-parade/src/game.js) advances at 120 Hz and resolves babies
+reaching obstacles together as a group. [Tests](tests/puff-parade.test.js) check every group
+for conflicting instructions and replay a perfect crossing on all eight trails.
+
 ## Pipp & Popp
 
 [Play Pipp & Popp](https://atasanbratan.github.io/code-playfield/games/pipp-and-popp/).

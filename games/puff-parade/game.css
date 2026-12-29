@@ -1,0 +1,91 @@
+:root {
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  color: #fff8df;
+  font-weight: 850;
+  --berry: #412322ed;
+  --milk: #fff4ce;
+  --gold: #ffca4f;
+  --unit: min(1vw, 1.77778dvh);
+  --size: clamp(38px, 5.2 * var(--unit), 72px);
+}
+body {
+  margin: 0;
+  background: #362816;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -32px;
+  background: center / cover url("./art/brook.webp");
+  filter: blur(24px) brightness(.55);
+}
+main {
+  position: relative;
+  width: calc(100 * var(--unit));
+  aspect-ratio: 16/9;
+  box-shadow: 0 0 50px #28123077;
+}
+canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+button, a, .chip {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: max(2px, .21 * var(--unit)) solid var(--milk);
+  border-radius: 5em;
+  background: var(--berry);
+  box-shadow: 0 3px 0 #5321426b, inset 0 2px 2px #ffedcf5c;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button, a { cursor: pointer; }
+button:active, a:active { transform: translateY(2px); }
+button:focus-visible, a:focus-visible { outline: 4px solid #44f7ff; outline-offset: 2px; }
+button:hover:enabled, a:hover { filter: brightness(1.12); }
+button:disabled { cursor: default; }
+header {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 2%);
+  left: max(env(safe-area-inset-left), 1.5%);
+  right: max(env(safe-area-inset-right), 1.5%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--size) * .18);
+  font-size: calc(var(--size) * .45);
+  pointer-events: none;
+}
+header button, .chip {
+  box-sizing: border-box;
+  height: var(--size);
+  min-width: var(--size);
+  gap: .22em;
+}
+header button { pointer-events: auto; }
+#sound, #pause { width: var(--size); flex: none; }
+#levels { translate: calc(var(--size) * -.92) 0; }
+@media (max-width: 740px) {
+  #levels { translate: none; }
+}
+.chip { padding: 0 .64em; text-shadow: 0 2px #441435; }
+#counter { padding-left: .3em; }
+#counter i { width: 1.8em; height: 1.8em; background: url("./art/family.webp") 50% 0/300%; }
+#health { color: #ff6383; gap: .12em; }
+#health span { font: bold 1.65em/1 Arial, sans-serif; -webkit-text-stroke: 1px #ffbfbd; }
+.empty { opacity: .24; }
+#levels { margin: 0 auto; padding: 0 1em; font-size: .8em; }
+svg {
+  width: 58%;
+  height: 58%;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 2.4;
+}
+[aria-pressed=true] .off, [aria-pressed=false] .waves { display: none; }

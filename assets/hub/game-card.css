@@ -15,6 +15,7 @@
   transition: border-color .22s, transform .22s;
 }
 .game-card.pipp { --accent: #ff9dba; }
+.game-card.parade { --accent: #ffc672; }
 .game-card.orbital { --accent: #ffbd78; }
 .game-card.lake { --accent: #cbe6aa; }
 .game-card.moon { --accent: #ffcf73; }
