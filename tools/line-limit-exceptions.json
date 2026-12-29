@@ -5,7 +5,7 @@
   },
   "index.html": {
     "maxLines": 240,
-    "reason": "Cohesive accessible game hub markup with six game cards and offline controls."
+    "reason": "Cohesive accessible game hub markup with individually numbered game cards and offline controls."
   },
   "tools/lake-layout-audit.js": {
     "maxLines": 125,

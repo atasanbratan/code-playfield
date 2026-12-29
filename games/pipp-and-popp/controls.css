@@ -1,0 +1,83 @@
+footer {
+  position: absolute;
+  bottom: max(2.4%, env(safe-area-inset-bottom));
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+#launch, #continue {
+  background: linear-gradient(#ff8ea2, #ef366d 85%);
+  box-shadow: inset 0 3px 2px #ffd1ba, 0 5px #9a2e59, 0 7px 14px #33112d66;
+  padding: .46em 1em;
+  font-size: clamp(17px, var(--unit) * 2, 32px);
+  color: white;
+  text-shadow: 0 2px #933552;
+  pointer-events: auto;
+  gap: .66em;
+  min-height: 42px;
+}
+kbd {
+  background: #71204766;
+  border: 1px solid #ffffffb0;
+  border-radius: .6em;
+  font: bold .62em system-ui;
+  padding: .15em .55em;
+}
+#hint {
+  margin: .7em auto 0;
+  width: fit-content;
+  border-radius: 2em;
+  background: #361b35cc;
+  color: white;
+  font-size: clamp(13px, 1.25 * var(--unit), 21px);
+  padding: .25em .85em;
+}
+dialog {
+  text-align: center;
+  border: 4px solid #fff4cc;
+  background: linear-gradient(#603351, #391c39);
+  color: #fff5da;
+  border-radius: 32px;
+  padding: min(4vh, 32px) 20px;
+  width: min(440px, 82vw);
+  box-shadow: 0 15px 45px #341f4166;
+  touch-action: pan-y;
+}
+dialog::backdrop { background: #35153161; }
+small { color: #ffcb8d; text-transform: uppercase; letter-spacing: .12em; }
+h2 { margin: .14em 0; font-size: clamp(24px, 6vh, 40px); }
+#detail { margin: 0 auto 1em; font-size: clamp(14px, 3vh, 18px); max-width: 34ch; font-weight: 600; }
+nav { display: flex; justify-content: center; gap: .5em; margin-top: 1.15em; }
+nav > * { padding: .55em .9em; border-width: 1px; font-size: 15px; }
+#grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .45em;
+  margin-bottom: .9em;
+}
+#grid button { padding: .4em 0; border-radius: 16px; flex-direction: column; }
+#grid span { font-size: .85em; color: #ffce3c; }
+#grid [disabled] { opacity: .48; }
+#grid [aria-current] { background: #c43168; }
+[hidden] { display: none !important; }
+@media (pointer: coarse) {
+  kbd { display: none; }
+}
+@media (max-aspect-ratio: 6/5) {
+  header { top: -60px; }
+  footer { bottom: -110px; }
+  #levels { font-size: 14px; }
+}
+@media (max-width: 620px) {
+  #levels { position: absolute; left: 50%; translate: -50%; top: -48px; }
+  #sound { margin-left: auto; }
+}
+@media (max-height: 480px) {
+  nav { margin-top: .7em; }
+  #grid button { padding: .2em 0; }
+  dialog { padding-block: 10px; }
+  #hint { margin-top: .48em; }
+  #levels { position: static; translate: 0; }
+  header { top: 2%; }
+  footer { bottom: 2%; }
+}

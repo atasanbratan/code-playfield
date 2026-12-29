@@ -42,6 +42,21 @@ tools/                      Local server and code-size checker
 docs/                       Architecture and audit
 ```
 
+## Pipp & Popp
+
+[Play Pipp & Popp](https://atasanbratan.github.io/code-playfield/games/pipp-and-popp/).
+
+Tap or press Space to launch Popp on the forward swing. Tap again for one midair flap.
+Catch the grassy top of the island to reunite the pair. Each crossing has three optional
+stars and three hearts. Pick a completed crossing from the level menu to improve its score.
+Esc or P pauses, R restarts the current crossing and M toggles sound.
+
+The [fixed-step simulation](games/pipp-and-popp/src/game.js) runs at 120 Hz.
+The swing sets the release position and tangent velocity. The aiming dots use the
+same gravity and wind equations as the flight. Moving landings use the relative
+vertical gap to interpolate where Popp crosses the grass between two steps.
+[Regression tests](tests/pipp-and-popp.test.js) replay all eight perfect routes.
+
 ## Gravity Shift
 
 Space, Up/Down or tap reverses gravity. Recover the twelve crystals and avoid
