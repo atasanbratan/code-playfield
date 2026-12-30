@@ -9,9 +9,10 @@ const pose = heading => ({ x: 0, y: 0, z: 0, heading });
 
 test('blur grows with speed and turning, has a limit, and is off for still shots and calm mode', () => {
   const cruise = motion(SPEED.cruise, 0, false), boost = motion(SPEED.boost, 2, false);
-  assert.ok(boost.rush > cruise.rush * 2 && boost.swing > 0);
+  assert.ok(boost.rush > 0 && boost.swing > 0);
+  assert.deepEqual(cruise, { rush: 0, swing: 0 });
   assert.equal(motion(SPEED.brake, 0, false).rush, 0);
-  assert.ok(motion(500, -500, false).rush <= 1.2 && motion(500, -500, false).swing >= -.07);
+  assert.ok(motion(500, -500, false).rush <= 1.2 && motion(500, -500, false).swing >= -.03);
   assert.deepEqual(motion(SPEED.boost, 3, true), { rush: 0, swing: 0 });
 });
 

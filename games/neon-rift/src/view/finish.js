@@ -1,7 +1,7 @@
 import * as T from '../../../../shared/vendor/three-0.188.0/three.module.js';
 import { SPEED, clamp } from '../sim/rules.js';
 
-const SHUTTER = 1 / 45;
+const SHUTTER = 1 / 110;
 const spot = new T.Vector3();
 
 // Motion blur follows the camera: outwards with speed, sideways with turning. A soft zone around the
@@ -16,11 +16,11 @@ float grain(float seed) {
 }
 void main() {
   vec2 out_ = vUv - .5;
-  float edge = dot(out_, out_), outer = smoothstep(.1, .62, length(out_));
+  float edge = dot(out_, out_), outer = smoothstep(.22, .7, length(out_));
   vec2 split = out_ * edge * (.004 + rush * .03);
   vec3 color = vec3(texture2D(source, vUv - split).r, texture2D(source, vUv).g, texture2D(source, vUv + split).b);
-  float clear = smoothstep(.12, .34, length((vUv - hero) * vec2(aspect, 1.)));
-  vec2 trail = (out_ * outer * rush * .2 + vec2(swing * (.3 + .7 * outer), 0.)) * clear;
+  float clear = smoothstep(.16, .42, length((vUv - hero) * vec2(aspect, 1.)));
+  vec2 trail = (out_ * outer * rush * .1 + vec2(swing * (.2 + .8 * outer), 0.)) * clear;
   float reach = length(trail);
   if (reach > .001) {
     vec3 smear = vec3(0.);
@@ -44,7 +44,7 @@ export const finishUniforms = () => ({ rush: { value: 0 }, swing: { value: 0 }, 
 // How strongly speed and turning smear the picture. Still shots and calm mode have no blur at all.
 export function motion(speed, turning, still) {
   if (still) return { rush: 0, swing: 0 };
-  return { rush: clamp((speed - SPEED.cruise * .8) / 30, 0, 1.2), swing: clamp(turning * SHUTTER, -.07, .07) };
+  return { rush: clamp((speed - SPEED.cruise) / 26, 0, 1.2), swing: clamp(turning * SHUTTER, -.03, .03) };
 }
 
 // The uniforms for one frame: blur strength, and where the bike is on the screen.
