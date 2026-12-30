@@ -62,11 +62,22 @@ export class Ribbon {
     this.mesh.visible = shatter.value < 1;
     if (!this.mesh.visible) return;
     const [dx, dz] = forward(pose.heading);
-    const tail = { x: pose.x - dx * TAIL, z: pose.z - dz * TAIL, gap: pose.y > .2 };
-    const points = rider.alive ? [...rider.trail, tail] : rider.trail, count = Math.min(points.length, LIMIT);
+    const start = { x: pose.x - dx * TAIL, z: pose.z - dz * TAIL, gap: pose.y > .2 };
+    const points = rider.trail.slice(), last = points.at(-1);
+    let first = 0;
+    if (rider.alive) {
+      // The picture runs a moment behind the simulation, so the newest point can still be ahead of the wheel.
+      if (last && (last.x - start.x) * dx + (last.z - start.z) * dz > -.05) points.pop();
+      const next = points.at(-1) || start;
+      first = Math.hypot(next.x - start.x, next.z - start.z);
+      points.push(start);
+    }
+    const count = Math.min(points.length, LIMIT), lean = rider.alive ? pose.lean : 0;
+    const along = i => rider.alive ? (i === count - 1 ? 0 : first + (count - 2 - i) * POINT_GAP)
+      : (count - 1 - i) * POINT_GAP;
     let used = 0;
     for (let i = 0; i < count; i++) {
-      this.write(points, i, (count - 1 - i) * POINT_GAP);
+      this.write(points, i, along(i), lean, dx, dz);
       if (!i || points[i].gap) continue;
       const a = (i - 1) * 4, b = i * 4;
       for (const side of [0, 1, 2]) {
@@ -74,19 +85,21 @@ export class Ribbon {
         used += 6;
       }
     }
-    this.uniforms.extent.value = (count - 1) * POINT_GAP;
+    this.uniforms.extent.value = along(0);
     this.geometry.setDrawRange(0, used);
     for (const attribute of [this.position, this.place, this.index]) attribute.needsUpdate = true;
   }
 
-  write(points, i, along) {
+  write(points, i, along, lean, dx, dz) {
     const p = points[i], a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)];
     const length = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     const nx = -(b.z - a.z) / length * HALF, nz = (b.x - a.x) / length * HALF;
-    // The wall rises out of the rear wheel over its first few units.
-    const top = RIBBON_HEIGHT * (.42 + .58 * Math.min(1, along / 7));
-    this.position.array.set([p.x + nx, .02, p.z + nz, p.x + nx, top, p.z + nz,
-      p.x - nx, top, p.z - nz, p.x - nx, .02, p.z - nz], i * 12);
+    // The wall leaves the rear tyre leaning with the bike, then straightens and grows to its full height.
+    const tilt = lean * Math.max(0, 1 - along / 6), rise = Math.min(1, along / 7);
+    const top = (.95 + (RIBBON_HEIGHT - .95) * rise) * Math.cos(tilt), foot = Math.max(.02, .16 - along * .14);
+    const tx = -dz * Math.sin(tilt) * top, tz = dx * Math.sin(tilt) * top;
+    this.position.array.set([p.x + nx, foot, p.z + nz, p.x + nx + tx, top, p.z + nz + tz,
+      p.x - nx + tx, top, p.z - nz + tz, p.x - nx, foot, p.z - nz], i * 12);
     this.place.array.set([along, 0, along, 1, along, 1, along, 0], i * 8);
   }
 }

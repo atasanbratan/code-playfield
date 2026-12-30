@@ -33,7 +33,7 @@ export class View {
     this.shards = new Shards();
     this.bikes = Array.from({ length: 6 }, makeBike);
     this.ribbons = this.bikes.map(() => new Ribbon());
-    this.poses = this.bikes.map(() => ({ x: 0, y: 0, z: 0, heading: 0 }));
+    this.poses = this.bikes.map(() => ({ x: 0, y: 0, z: 0, heading: 0, lean: 0 }));
     this.colors = [];
     this.powers = new PowerModels(this.bikes, this.shards);
     this.stage.add(this.sky, this.powers.group, makeTowers(skyline(), 2.6), this.shards.mesh, ...this.bikes,
@@ -122,8 +122,9 @@ export class View {
       pose.y = mix(rider.prevY, rider.y, alpha);
       pose.z = mix(rider.prevZ, rider.z, alpha);
       pose.heading = rider.prevHeading + angleBetween(rider.prevHeading, rider.heading) * alpha;
+      pose.lean = rider.steer * .62;
       bike.position.set(pose.x, pose.y, pose.z);
-      bike.rotation.set(rider.lift * .018, -pose.heading, rider.steer * -.62);
+      bike.rotation.set(rider.lift * .018, -pose.heading, -pose.lean);
       lamps[id].set(pose.x, lamps[id].y, pose.z);
       this.ribbons[id].update(rider, pose, dt);
       if (rider.alive && rider.grind > .4 && dt) {

@@ -86,5 +86,9 @@
   "tests/neon-rift-powers.test.js": {
     "maxLines": 115,
     "reason": "Neon Rift power rules share one duel fixture."
+  },
+  "games/neon-rift/src/view/ribbon.js": {
+    "maxLines": 110,
+    "reason": "Neon Rift light wall: its shader and the mesh it colours share one set of coordinates."
   }
 }
