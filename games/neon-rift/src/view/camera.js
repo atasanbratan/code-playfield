@@ -5,6 +5,13 @@ const ease = t => t * t * (3 - 2 * t);
 export const CAMERAS = ['chase', 'high', 'tactical'];
 const RIGS = { chase: { back: 7.6, up: 3.4, ahead: 13 }, high: { back: 17, up: 10, ahead: 16 } };
 
+// Lens angles are vertical. Very wide screens get a flatter lens, because a wide view bends round
+// shapes near its sides; upright windows get a taller one, so the sides stay in view.
+export function fitLens(lens, aspect) {
+  if (aspect < 1) return lens + Math.min(24, (1 / aspect - 1) * 24);
+  return Math.min(lens, Math.atan(1.2 / aspect) * 360 / Math.PI);
+}
+
 // Chooses where to look: riding, the pre-round sweep, the finish shot or the menu flyby.
 export class CameraRig {
   constructor(calm) {
@@ -23,8 +30,6 @@ export class CameraRig {
 
   resize(aspect) {
     this.camera.aspect = aspect;
-    // Portrait phones need a taller lens to keep the same view to each side.
-    this.widen = aspect < 1 ? Math.min(12, (1 / aspect - 1) * 12) : 0;
   }
 
   jolt(amount) {
@@ -42,7 +47,7 @@ export class CameraRig {
     this.look.set(pose.x + fx * reach, 1.2 + pose.y * .5, pose.z + fz * reach);
     this.roll += ((this.calm ? 0 : rider.steer * -.075) - this.roll) * (1 - Math.exp(-dt * 6));
     const rush = clamp((rider.speed - SPEED.cruise) / 26, -.4, 1.2);
-    return 64 + (this.calm ? 0 : rush * 17);
+    return 54 + (this.calm ? 0 : rush * 10);
   }
 
   circle(pose, dt, distance, height, rate, pull = 3) {
@@ -86,12 +91,13 @@ export class CameraRig {
     camera.up.set(0, 1, 0);
     camera.lookAt(this.look);
     camera.rotateZ(this.roll);
-    camera.fov += (lens + (this.mode === 'tactical' && shot === 'ride' ? 0 : this.widen) - camera.fov)
-      * (1 - Math.exp(-dt * 5));
+    const wholeArena = this.mode === 'tactical' && shot === 'ride';
+    camera.fov += ((wholeArena ? lens : fitLens(lens, camera.aspect)) - camera.fov) * (1 - Math.exp(-dt * 5));
     // On wide screens the menu covers the left side, so the action moves right.
     const covered = (shot === 'attract' || shot === 'result') && camera.aspect > 1.2;
     this.slide += ((covered ? -.17 : 0) - this.slide) * (shot === 'ride' ? 1 : 1 - Math.exp(-dt * 4));
-    camera.setViewOffset(1, 1, this.slide, 0, 1, 1);
-    camera.updateProjectionMatrix();
+    // setViewOffset replaces the aspect with width / height, so it must be given the real shape.
+    const { aspect } = camera;
+    camera.setViewOffset(aspect, 1, this.slide * aspect, 0, aspect, 1);
   }
 }

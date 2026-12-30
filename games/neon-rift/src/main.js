@@ -5,6 +5,7 @@ import { Controls } from './ui/controls.js';
 import { Menu, showMessage } from './ui/menu.js';
 import { byId } from './ui/dom.js';
 import { buildSlots } from './ui/slots.js';
+import { watchRotation } from './ui/rotate.js';
 import { Save } from './save.js';
 import { Game } from './game.js';
 
@@ -62,6 +63,7 @@ function startApp() {
       else await document.documentElement.requestFullscreen();
     } catch { /* Some mobile browsers do not allow fullscreen. */ }
   };
+  watchRotation(() => { if (game.playing) game.pause(); });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
     if (game.playing) game.pause();

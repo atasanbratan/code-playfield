@@ -11,6 +11,7 @@ Win three rounds to clear a sector and open the next. There are five sectors and
 | Leap over a wall | Space | LEAP |
 | Use a power | E, or 1 2 3 | Tap its button |
 
+Phones play sideways; an upright phone shows a turn screen and a running round pauses behind it.
 P or Escape pauses, C changes the camera and M toggles sound.
 
 Boosting and leaping use energy. Ride close to any light wall, touch a floor cell or stop a rival to refill it.

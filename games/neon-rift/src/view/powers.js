@@ -32,7 +32,7 @@ const additive = { transparent: true, blending: T.AdditiveBlending, depthWrite: 
 function bubble() {
   const uniforms = { time: theme.time, strength: { value: 1 }, tint: { value: POWER_GLOW.shield } };
   const material = new T.ShaderMaterial({ vertexShader, fragmentShader, uniforms, ...additive });
-  const mesh = new T.Mesh(new T.SphereGeometry(1, 28, 18).scale(1.15, 1.45, 2.4).translate(0, 1, 0), material);
+  const mesh = new T.Mesh(new T.SphereGeometry(1, 28, 18).scale(1.6, 1.3, 2).translate(0, 1, 0), material);
   mesh.visible = false;
   return mesh;
 }

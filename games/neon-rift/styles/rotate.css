@@ -1,0 +1,48 @@
+.rotate {
+  display: none;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .rotate {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 30px;
+    text-align: center;
+    background: #04080e;
+  }
+  .rotate h1 {
+    margin-top: 44px;
+    font-size: 34px;
+  }
+  .rotate .lead {
+    max-width: 300px;
+  }
+  .rotate .chip {
+    justify-self: center;
+    margin-top: 16px;
+  }
+  .rotate i {
+    width: 132px;
+    height: 72px;
+    border: 2px solid var(--you);
+    border-radius: 12px;
+    box-shadow: 0 0 26px var(--you), inset 0 0 18px var(--line);
+    animation: turn 2.8s ease-in-out infinite;
+  }
+}
+@keyframes turn {
+  0%, 15% {
+    transform: rotate(-90deg);
+  }
+  55%, 100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate i {
+    animation: none;
+  }
+}
