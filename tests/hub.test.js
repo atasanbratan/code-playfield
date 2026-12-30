@@ -25,3 +25,14 @@ test("remote navigation favors the same column and excludes controls in the wron
   assert.equal(distance(origin, down, "ArrowUp"), Infinity);
   assert.ok(distance(origin, down, "ArrowDown") < distance(origin, diagonal, "ArrowDown"));
 });
+
+test("offline management overlays never expand a card's grid row", async () => {
+  const css = await readFile("assets/hub/offline-games.css", "utf8");
+  const cards = await readFile("assets/hub/game-card.css", "utf8");
+  const js = await readFile("pwa/game-cards.js", "utf8");
+  assert.match(css, /\.package-controls > div \{[^}]*position: absolute;/);
+  assert.match(css, /\[data-update=true\][^{}]*summary::after \{[^}]*content: "Update"/);
+  assert.match(cards, /\.game-grid \{[^}]*align-items: stretch;/);
+  assert.doesNotMatch(js, /if\s*\(info\.update\)[^\n]*\.open\s*=\s*true/);
+  assert.match(js, /event\.key === "Escape"/);
+});

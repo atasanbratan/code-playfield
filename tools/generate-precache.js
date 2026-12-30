@@ -32,8 +32,10 @@ async function describe(files) {
   return { version: hash(JSON.stringify(entries)), files: entries };
 }
 
+// The older Checkers SVG is retained as editable artwork; the hub uses its WebP.
 const hub = await describe(["index.html", "manifest.webmanifest", "sw.js",
-  ...await collect("assets"), ...await collect("pwa")]);
+  ...(await collect("assets")).filter(path => path !== "assets/hub/checkers-ai.svg"),
+  ...await collect("pwa")]);
 const games = {};
 for (const game of Object.keys(dependencies).sort()) {
   const shared = [];

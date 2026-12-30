@@ -5,11 +5,11 @@
 #filters button { color: #b4bbc4; font-weight: 600; padding: 9px 16px; border-radius: 24px; font-size: .9em; }
 #filters button:hover { background: var(--panel); }
 #filters [aria-pressed=true] { color: var(--base); background: var(--ink); }
-.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
-.game-card { position: relative; border-radius: 17px; background: var(--panel); }
-.play { display: block; border-radius: inherit; overflow: hidden; }
+.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.game-card { position: relative; border-radius: 17px; background: var(--panel); min-width: 0; }
+.play { display: flex; flex-direction: column; height: 100%; border-radius: inherit; overflow: hidden; }
 .play > img { display: block; width: 100%; aspect-ratio: 1.88; object-fit: cover; }
-.game-identity { gap: 12px; padding: 17px 60px 17px 17px; }
+.game-identity { flex: 1; gap: 12px; padding: 17px 60px 17px 17px; }
 .game-identity img { border-radius: 10px; }
 .game-identity h3 { margin: 0; font-size: 1.22em; line-height: 1.25; letter-spacing: -.035em; }
 .game-identity small { color: var(--muted); font-size: .84em; }

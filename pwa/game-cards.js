@@ -7,7 +7,8 @@ const size = bytes => bytes >= 1000000 ? (bytes / 1000000).toFixed(1) + " MB"
 function setupCard(card) {
   const id = card.dataset.game;
   card.append(document.getElementById("download").content.cloneNode(true));
-  const summary = card.querySelector("summary");
+  const details = card.querySelector("details");
+  const summary = details.querySelector("summary");
   summary.title = "Offline options for " + card.querySelector("h3").textContent;
   summary.setAttribute("aria-label", summary.title);
   const label = card.querySelector(".package-status");
@@ -27,7 +28,9 @@ function setupCard(card) {
     remove.hidden = !info.ready;
     save.disabled = !navigator.onLine;
     remove.disabled = false;
-    if (info.update) card.querySelector("details").open = true;
+    summary.title = (info.update ? "Update available for " : "Offline options for ")
+      + card.querySelector("h3").textContent;
+    summary.setAttribute("aria-label", summary.title);
     card.dataset.saved = String(info.ready);
     card.dataset.update = String(info.update);
     card.querySelector(".play").setAttribute("aria-disabled", String(!navigator.onLine && !info.ready));
@@ -68,12 +71,21 @@ function setupCard(card) {
     }
   }
 
+  details.addEventListener("toggle", () => {
+    if (details.open) for (const other of document.querySelectorAll(".package-controls[open]")) {
+      if (other !== details) other.open = false;
+    }
+  });
+  details.addEventListener("keydown", event => {
+    if (event.key === "Escape") { details.open = false; summary.focus(); }
+  });
   save.addEventListener("click", () => change("save"));
   remove.addEventListener("click", () => change("remove"));
   card.querySelector(".play").addEventListener("click", event => {
     if (!navigator.onLine && !latest?.ready) {
       event.preventDefault();
       label.textContent = "Connect to the internet to download this game.";
+      details.open = true;
     }
   });
   window.addEventListener("online", refresh);

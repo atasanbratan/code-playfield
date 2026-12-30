@@ -37,6 +37,8 @@ test("a fresh install contains the hub but no game assets", () => {
     assert.ok(hub.includes(path), path);
   }
   assert.ok(hub.every(path => !path.startsWith("games/") && !path.startsWith("shared/")));
+  assert.ok(hub.includes("assets/hub/checkers-ai.webp"));
+  assert.ok(!hub.includes("assets/hub/checkers-ai.svg"));
   assert.ok(inventory.hub.files.reduce((n, file) => n + file[2], 0) < 500000);
 });
 
