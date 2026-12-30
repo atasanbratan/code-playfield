@@ -10,6 +10,7 @@ import { dressBike, makeBike } from './bike.js';
 import { portraits } from './portraits.js';
 import { Ribbon } from './ribbon.js';
 import { Shards } from './shards.js';
+import { Badges } from './badges.js';
 import { ArenaModel } from './barrier.js';
 import { POWER_GLOW, PowerModels } from './powers.js';
 import { CameraRig } from './camera.js';
@@ -39,11 +40,12 @@ export class View {
     this.poses = this.bikes.map(() => ({ x: 0, y: 0, z: 0, heading: 0, lean: 0 }));
     this.colors = [];
     this.powers = new PowerModels(this.bikes, this.shards);
+    this.badges = new Badges(this.poses);
     this.stage.add(this.sky, this.powers.group, makeTowers(skyline(), 2.6), this.shards.mesh, ...this.bikes,
       ...this.ribbons.map(ribbon => ribbon.mesh));
     studioLight(this.renderer, this.scene, this.stage);
     this.portraits = portraits(this.renderer, this.scene.environment);
-    this.scene.add(this.floor, this.stage);
+    this.scene.add(this.floor, this.stage, this.badges.group);
     this.rig = new CameraRig(calm);
     this.post = new Post(this.renderer);
     this.quality = new Quality(() => this.resize(), matchMedia('(pointer: coarse)').matches ? 1 : 0);
@@ -154,6 +156,7 @@ export class View {
     // Lightning stays soft, local and rare: bright full-screen flashes can harm sensitive players.
     theme.flash.value = !this.calm && Math.random() < dt * .1 ? .5 : theme.flash.value * Math.exp(-dt * 3);
     this.rig.update({ shot, pose, rider: player, apothem: arena.apothem, intro }, dt);
+    this.badges.update(arena.riders, this.rig.camera.position, shot === 'ride' && intro === null);
     this.sky.position.set(this.rig.camera.position.x, 0, this.rig.camera.position.z);
     this.hurt *= Math.exp(-dt * 3);
     const { uniforms } = this.post.finish, still = this.calm || shot !== 'ride' || this.rig.mode === 'tactical';
@@ -164,14 +167,14 @@ export class View {
   }
 
   paint() {
-    const { renderer, scene, stage, floor, rig } = this;
+    const { renderer, scene, stage, floor, rig } = this, badges = this.badges.group;
     if (this.quality.level.mirror) {
       stage.scale.y = -1;
-      floor.visible = false;
+      floor.visible = badges.visible = false;
       renderer.setRenderTarget(this.mirror);
       renderer.render(scene, rig.camera);
       stage.scale.y = 1;
-      floor.visible = true;
+      floor.visible = badges.visible = true;
     }
     renderer.setRenderTarget(this.post.scene);
     renderer.render(scene, rig.camera);
