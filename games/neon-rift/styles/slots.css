@@ -1,0 +1,60 @@
+.slots {
+  position: absolute;
+  z-index: 3;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+}
+.slots button {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid #ffffff2e;
+  border-radius: 4px;
+  background: var(--glass);
+  touch-action: none;
+}
+.slots svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--power);
+  vertical-align: middle;
+}
+.slots .full {
+  border-color: var(--power);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--power) 60%, transparent);
+}
+.slots .full:active {
+  background: color-mix(in srgb, var(--power) 40%, var(--glass));
+}
+.slots kbd {
+  position: absolute;
+  top: 3px;
+  left: -5px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+.slots.shielded button {
+  outline: 2px solid #4f9dff;
+  outline-offset: 2px;
+}
+/* On phones the powers sit just above the right thumb. */
+@media (pointer: coarse) {
+  .slots {
+    left: auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(204px + env(safe-area-inset-bottom));
+  }
+  .slots kbd {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (max-height: 560px) {
+  .radar {
+    right: auto;
+    left: max(20px, env(safe-area-inset-left));
+    text-align: left;
+  }
+}

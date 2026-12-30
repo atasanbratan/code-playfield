@@ -27,20 +27,64 @@
     "maxLines": 145,
     "reason": "Room lifecycle coordinates opening, switching, joining and closing a single active session."
   },
-  "games/neon-rift/styles/dialog.css": {
-    "maxLines": 155,
-    "reason": "Cohesive dialog styling for the original Neon Rift game."
+  "games/neon-rift/src/game.js": {
+    "maxLines": 220,
+    "reason": "Neon Rift match flow: one state machine from menu to countdown, run, finish and result."
+  },
+  "games/neon-rift/src/view/view.js": {
+    "maxLines": 175,
+    "reason": "Neon Rift scene assembly and the two-pass draw that keeps the mirror and picture in step."
+  },
+  "games/neon-rift/src/view/camera.js": {
+    "maxLines": 130,
+    "reason": "One camera rig whose shots share the same smoothing, roll and shake state."
+  },
+  "games/neon-rift/src/view/post.js": {
+    "maxLines": 115,
+    "reason": "Four short film-finish shader passes and the chain that runs them in order."
+  },
+  "games/neon-rift/src/sim/rider.js": {
+    "maxLines": 130,
+    "reason": "Complete bike physics step: speed, steering, leap, contact and ribbon laying."
+  },
+  "games/neon-rift/src/sim/arena.js": {
+    "maxLines": 125,
+    "reason": "Round rules for riders, energy cells, shrinking arena and score in one class."
+  },
+  "games/neon-rift/src/audio/score.js": {
+    "maxLines": 120,
+    "reason": "Neon Rift adaptive music: patterns together with the few instruments that play them."
+  },
+  "games/neon-rift/src/audio/sound.js": {
+    "maxLines": 115,
+    "reason": "Neon Rift audio lifecycle: menu track, score, engine and short cues share one context."
   },
   "games/neon-rift/styles/hud.css": {
-    "maxLines": 123,
-    "reason": "Cohesive hud styling for the original Neon Rift game."
+    "maxLines": 125,
+    "reason": "Cohesive riding display styling for Neon Rift."
   },
-  "games/neon-rift/styles/responsive.css": {
-    "maxLines": 146,
-    "reason": "Cohesive responsive styling for the original Neon Rift game."
+  "games/neon-rift/styles/menu.css": {
+    "maxLines": 120,
+    "reason": "Cohesive sector and difficulty menu styling for Neon Rift."
   },
-  "games/neon-rift/src/main.js": {
-    "maxLines": 118,
-    "reason": "Cohesive Neon Rift match lifecycle and fixed-step audiovisual presentation."
+  "games/neon-rift/styles/small.css": {
+    "maxLines": 110,
+    "reason": "Neon Rift narrow and sideways phone layouts, kept together so the two never disagree."
+  },
+  "tests/neon-rift.test.js": {
+    "maxLines": 175,
+    "reason": "Neon Rift rule tests share one quiet-arena fixture."
+  },
+  "games/neon-rift/src/sim/powers.js": {
+    "maxLines": 125,
+    "reason": "All Neon Rift power rules in one place: damage, shots, shield, pulse and pickups."
+  },
+  "games/neon-rift/index.html": {
+    "maxLines": 115,
+    "reason": "Neon Rift page: loading screen, riding display, touch controls and menus with labels."
+  },
+  "tests/neon-rift-powers.test.js": {
+    "maxLines": 115,
+    "reason": "Neon Rift power rules share one duel fixture."
   }
 }

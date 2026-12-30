@@ -1,0 +1,42 @@
+#calls {
+  position: absolute;
+  z-index: 2;
+  top: 21%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.call b {
+  display: block;
+  font-size: clamp(28px, 5vw, 58px);
+  font-weight: 300;
+  line-height: 1.1;
+  text-shadow: 0 0 34px var(--tone, var(--accent));
+  animation: arrive .28s cubic-bezier(.2, .9, .3, 1);
+}
+.call span {
+  font-size: clamp(15px, 1.7vw, 19px);
+  color: #d5e6ee;
+  text-shadow: 0 0 8px #000, 0 0 2px #000;
+}
+.count b {
+  font-size: clamp(80px, 15vw, 170px);
+}
+.good {
+  --tone: var(--you);
+}
+.bad {
+  --tone: var(--enemy);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call b {
+    animation: none;
+  }
+}

@@ -1,110 +1,86 @@
-import { Arena } from './simulation.js';
-import { View } from './renderer.js';
-import { Sound } from './audio.js';
-import { updateHud, showDialog, countdown, hideDialog, showResult } from './hud.js';
-import { bindControls, byId } from './controls.js';
-import { recordRecent } from '../../../pwa/recent-history.js';
+import { View } from './view/view.js';
+import { CAMERAS } from './view/camera.js';
+import { Sound } from './audio/sound.js';
+import { Controls } from './ui/controls.js';
+import { Menu, showMessage } from './ui/menu.js';
+import { byId } from './ui/dom.js';
+import { buildSlots } from './ui/slots.js';
+import { Save } from './save.js';
+import { Game } from './game.js';
 
-let difficulty = 'pro';
-let arena = new Arena(difficulty);
 let view;
 try {
   view = new View(byId('viewport'));
-} catch {
-  showDialog('WEBGL REQUIRED', 'Enable browser graphics acceleration and reload.', 'RELOAD');
-  byId('start').onclick = () => location.reload();
+} catch (error) {
+  console.warn('Neon Rift graphics:', error);
+  showMessage({ title: 'GRAPHICS NEEDED', action: 'RELOAD',
+    text: 'Turn on browser graphics acceleration and reload.' });
+  byId('continue').onclick = () => location.reload();
 }
-
 if (view) startApp();
 
+// Reading the storage property itself can throw when a browser blocks site data.
+function openStorage() {
+  try { return window.localStorage; }
+  catch { return null; }
+}
+
 function startApp() {
-  const sound = new Sound();
-  let phase = 'menu';
-  let accum = 0, last = performance.now(), beat = 0, finishDelay = 0;
+  const sound = new Sound(), save = new Save(openStorage());
+  const nextCamera = () => {
+    const { rig } = view;
+    rig.mode = CAMERAS[(CAMERAS.indexOf(rig.mode) + 1) % CAMERAS.length];
+    byId('camera').textContent = rig.mode.toUpperCase();
+  };
+  const showSound = enabled => {
+    byId('sound').textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
+    byId('sound').setAttribute('aria-pressed', String(enabled));
+  };
+  const toggleSound = () => showSound(sound.toggle());
+  const controls = new Controls({ playing: () => game.playing, pause: () => game.pause(),
+    camera: nextCamera, sound: toggleSound });
+  const game = new Game({ view, sound, save, controls });
+  const menu = new Menu(save, () => game.preview());
+  const openMenu = () => {
+    menu.refresh();
+    game.menu();
+  };
 
-  function begin(resetMatch) {
-    if (resetMatch) arena = new Arena(difficulty);
-    else arena.reset();
-    view.reset();
-    accum = 0;
-    beat = 3;
-    phase = 'countdown';
-    hideDialog();
-    countdown('3');
-    updateHud(arena);
-    recordRecent('neon-rift');
-    void sound.start();
-  }
-
-  function pause() {
-    if (phase === 'run' || phase === 'countdown') {
-      phase = 'paused';
-      countdown(null);
-      sound.stop();
-      showDialog('PAUSED', 'Your arena is standing by.', 'RESUME');
-    } else if (phase === 'paused') {
-      phase = beat > 0 ? 'countdown' : 'run';
-      hideDialog();
-      if (beat > 0) countdown(String(Math.ceil(beat)));
-      void sound.start();
-    }
-  }
-
-  bindControls({
-    view, sound, pause,
-    begin: () => phase === 'paused' ? pause() : begin(phase === 'menu' || arena.result?.match),
-    choose: mode => { difficulty = mode; },
-    turn: delta => {
-      if (phase === 'run' || phase === 'countdown') arena.input(delta);
-    },
-    hidden: () => {
-      if (document.hidden && (phase === 'run' || phase === 'countdown')) pause();
-    }
+  buildSlots(slot => { controls.use = slot; });
+  showSound(sound.enabled);
+  byId('start').onclick = () => game.startMatch();
+  byId('continue').onclick = () => game.next();
+  byId('to-menu').onclick = openMenu;
+  byId('pause').onclick = () => game.pause();
+  byId('camera').onclick = nextCamera;
+  byId('sound').onclick = toggleSound;
+  const fullscreen = byId('fullscreen');
+  fullscreen.hidden = !document.documentElement.requestFullscreen;
+  fullscreen.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { /* Some mobile browsers do not allow fullscreen. */ }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    if (game.playing) game.pause();
+    else sound.stop();
   });
-
-  function frame(now) {
-    const dt = Math.min(.25, (now - last) / 1000);
-    last = now;
-    if (phase === 'countdown') {
-      const old = Math.ceil(beat);
-      beat -= dt;
-      if (beat <= 0) {
-        beat = 0;
-        phase = 'run';
-        countdown(null);
-      } else if (Math.ceil(beat) !== old) {
-        countdown(String(Math.ceil(beat)));
-        sound.cue('tick');
-      }
-    }
-    if (phase === 'run') {
-      accum += dt;
-      while (accum >= arena.interval && phase === 'run') {
-        accum -= arena.interval;
-        for (const event of arena.step()) {
-          if (event.type === 'crash') {
-            view.effects.burst(event);
-            sound.cue('crash');
-          }
-          if (event.type === 'turn' && event.rider === 0) sound.cue('turn');
-          if (event.type === 'finish') {
-            phase = 'finish';
-            finishDelay = 1.25;
-            if (event.winner === 0) sound.cue('win');
-          }
-        }
-        updateHud(arena);
-      }
-    }
-    if (phase === 'finish' && (finishDelay -= dt) <= 0) {
-      phase = 'result';
-      showResult(arena);
-    }
-    sound.drive(1 / arena.interval, phase === 'run' && arena.riders[0].alive);
-    const alpha = phase === 'run' || phase === 'paused' ? Math.min(1, accum / arena.interval) : 1;
-    view.draw(arena, alpha, dt, phase === 'menu');
-    requestAnimationFrame(frame);
+  // The first tap or key press is what lets the menu music begin.
+  for (const type of ['pointerdown', 'keydown']) {
+    window.addEventListener(type, () => {
+      if (game.phase === 'menu' && !sound.context) void sound.play('menu');
+    });
   }
-  updateHud(arena);
-  requestAnimationFrame(frame);
+
+  openMenu();
+  let last = performance.now();
+  requestAnimationFrame(function frame(now) {
+    const seconds = (now - last) / 1000;
+    last = now;
+    view.quality.measure(seconds);
+    game.frame(Math.min(.1, Math.max(0, seconds)));
+    requestAnimationFrame(frame);
+  });
 }

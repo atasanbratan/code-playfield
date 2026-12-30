@@ -1,0 +1,104 @@
+@media (max-width: 760px) {
+  header {
+    left: 10px;
+    right: 10px;
+    grid-template-columns: auto auto 1fr;
+  }
+  .chip {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  /* The score takes its own row under the buttons on narrow phones. */
+  .score {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .pips i {
+    width: 20px;
+  }
+  .clock b {
+    font-size: 24px;
+  }
+  .radar {
+    right: 10px;
+  }
+  .dash {
+    width: 56vw;
+  }
+  .overlay {
+    background: linear-gradient(0deg, #03070df2 30%, #03070d99 75%, #03070d33);
+  }
+  .panel {
+    margin: auto auto 0;
+  }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  .dash {
+    bottom: calc(272px + env(safe-area-inset-bottom));
+  }
+  .radar {
+    top: calc(max(16px, env(safe-area-inset-top)) + 108px);
+  }
+  #calls {
+    top: 31%;
+  }
+}
+/* Phones held sideways: two columns keep the whole menu on one screen. */
+@media (max-height: 560px) and (min-width: 600px) {
+  .overlay {
+    padding: 60px 24px 12px;
+    background: #03070db3;
+  }
+  .chip {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  #menu {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template: auto auto auto auto auto 1fr / 1fr 1fr;
+    column-gap: 26px;
+  }
+  #menu > * {
+    grid-column: 1;
+  }
+  #menu h2:first-of-type, #sectors, #sector-note {
+    grid-column: 2;
+  }
+  #menu h2:first-of-type {
+    grid-row: 1;
+    align-self: end;
+  }
+  #sectors {
+    grid-row: 2 / 6;
+  }
+  #sector-note {
+    grid-row: 6;
+    margin: 6px 0 0;
+  }
+  h1, #message-title {
+    font-size: 40px;
+  }
+  .lead {
+    margin: 6px 0 12px;
+    font-size: 15px;
+  }
+  .sectors button, .modes button {
+    min-height: 38px;
+  }
+  .primary {
+    min-height: 46px;
+    margin-top: 12px;
+  }
+  .rank {
+    font-size: 64px;
+  }
+  .speed b {
+    font-size: 30px;
+  }
+}

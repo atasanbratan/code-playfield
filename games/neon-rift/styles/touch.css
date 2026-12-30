@@ -1,0 +1,88 @@
+.touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch {
+    position: absolute;
+    z-index: 2;
+    inset: 40% 0 0;
+    display: block;
+    pointer-events: none;
+  }
+  .touch > * {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #steer {
+    left: 0;
+    bottom: 0;
+    width: 50%;
+    height: 100%;
+  }
+  #knob {
+    position: absolute;
+    left: 88px;
+    bottom: calc(38px + env(safe-area-inset-bottom));
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 6px;
+    margin-left: -46px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: radial-gradient(circle at calc(50% + var(--steer, 0px)), var(--you) 0 15px, transparent 17px);
+    font-size: 34px;
+    opacity: .7;
+  }
+  #knob i {
+    font-style: normal;
+  }
+  #knob.active {
+    opacity: 1;
+  }
+  .touch button {
+    width: 88px;
+    height: 88px;
+    border: 1px solid var(--you);
+    border-radius: 50%;
+    background: var(--glass);
+    font-size: 15px;
+  }
+  .touch button:active {
+    background: var(--you);
+    color: #02080c;
+  }
+  .touch .empty {
+    border-color: #ffffff3d;
+    color: #8699a5;
+  }
+  #boost {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(26px + env(safe-area-inset-bottom));
+  }
+  #leap {
+    right: calc(max(16px, env(safe-area-inset-right)) + 98px);
+    bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+  .touch #brake {
+    width: 66px;
+    height: 66px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(126px + env(safe-area-inset-bottom));
+    font-size: 12px;
+  }
+  .keys {
+    display: none;
+  }
+  .radar {
+    top: calc(max(16px, env(safe-area-inset-top)) + 58px);
+    bottom: auto;
+  }
+  .radar canvas {
+    width: 104px;
+    height: 104px;
+  }
+}

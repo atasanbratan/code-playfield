@@ -1,14 +1,45 @@
 # Neon Rift
 
-An original 3D light-trail survival game. Use arrow keys or A/D; on a phone use the left/right buttons.
-P or Escape pauses/resumes. Change the camera and sound using the top controls.
-Choose Rookie, Pro or Elite. Last rider standing wins each round, first to three wins the match.
+An original 3D light-wall duel. Your bike draws a solid wall of light; make every rival hit something first.
+Win three rounds to clear a sector and open the next. There are five sectors and three difficulties.
 
-The fixed-grid simulation is independent from input, rendering and audio. Rivals use bounded flood fill
-to evaluate connected space. All riders move simultaneously, so head-on collisions eliminate all involved.
-The procedural geometry and city are original. Rendering uses the hub's shared Three.js 0.188.0 (MIT).
-Original user-provided Wet Asphalt soundtrack from Pixel Relax, included here as night-drive.txt (lossless base64 transport, decoded to original Ogg bytes in memory).
-No external movie soundtrack, branding or assets are used.
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Steer | Left / Right or A / D | Slide on the left half |
+| Boost | Up, W or Shift | BOOST |
+| Brake (turns tighter) | Down or S | BRAKE |
+| Leap over a wall | Space | LEAP |
+| Use a power | E, or 1 2 3 | Tap its button |
 
-The hub owns installation, verified offline downloads, cache sharing and recently played.
-There is no independent service worker. Run the hub's npm start and npm run check.
+P or Escape pauses, C changes the camera and M toggles sound.
+
+Boosting and leaping use energy. Ride close to any light wall, touch a floor cell or stop a rival to refill it.
+A shallow touch scrapes along a wall for energy; a steep one shatters the bike. After 55 seconds the arena closes in.
+
+## Powers
+
+Everyone starts a round with one power. Floor cells give energy and the power they show; you can hold three.
+A hit costs energy, and a bike without enough energy shatters. Leaping clears fireballs, seekers and mines.
+
+| Power | Effect |
+| --- | --- |
+| Fire | A fast straight shot. It also burns a hole in a light wall |
+| Shield | Seven seconds. It takes one hit, or breaks you through one wall |
+| Seeker | Follows a rival. Walls stop it |
+| Mine | Waits behind you |
+| Pulse | Hits everyone near you and clears the light walls around you |
+
+## Code
+
+- `src/sim` is the fixed-step simulation. It has no rendering, input or audio and runs in the Node tests.
+- `src/view` draws it: a mirrored pass for the floor, an HDR pass, then bloom and the film finish.
+  `quality.js` lowers resolution when frames are slow.
+- `src/audio` holds the adaptive score, engine and cues. `src/ui` holds the menu, HUD, radar and controls.
+- `src/game.js` runs the match flow and `src/save.js` keeps progress on this device.
+
+Rendering uses the hub's shared Three.js 0.188.0 (MIT). Models, shaders, score and effects are original.
+The menu plays the user-provided Wet Asphalt track from Pixel Relax, stored as night-drive.txt (lossless base64
+transport, decoded to the original Ogg bytes in memory). No film music, branding or assets are used, and no code
+from other games.
+
+The hub owns installation, offline downloads and recently played. Run the hub's npm start and npm run check.

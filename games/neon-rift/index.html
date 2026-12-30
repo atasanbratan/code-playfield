@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="Ride neon trails, trap three AI rivals and survive the 3D arena.">
+  <meta name="theme-color" content="#04080e">
+  <meta name="description" content="Ride a light bike, build glowing walls and trap your rivals across five 3D arenas.">
   <title>Neon Rift | Code Playfield</title>
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/games/neon-rift-logo.svg">
   <link rel="stylesheet" href="./styles/base.css" media="print" data-game-style>
   <link rel="stylesheet" href="./styles/hud.css" media="print" data-game-style>
-  <link rel="stylesheet" href="./styles/dialog.css" media="print" data-game-style>
-  <link rel="stylesheet" href="./styles/responsive.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/slots.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/calls.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/menu.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/result.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/touch.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/small.css" media="print" data-game-style>
   <link rel="stylesheet" href="../../pwa/game-loading.css">
   <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -32,56 +36,68 @@
     </div>
   </section>
   <main id="game">
-    <div id="viewport" aria-label="3D light trail arena"></div>
-    <div class="vignette"></div>
+    <div id="viewport" aria-label="3D light wall arena"></div>
     <header>
-      <div class="brand">
-        <a href="../../" class="back" aria-label="Return to Game Hub">Games</a>
-        <div><small>CODE PLAYFIELD</small><strong>NEON<span>RIFT</span></strong></div>
+      <a href="../../" class="chip" aria-label="Return to Game Hub">Games</a>
+      <div class="score hud" aria-live="off">
+        <div id="wins" class="pips you" role="img"><i></i><i></i><i></i></div>
+        <div class="clock"><b id="time">00:00</b><small id="round">ROUND 1</small></div>
+        <div id="losses" class="pips enemy" role="img"><i></i><i></i><i></i></div>
       </div>
-      <div class="header-controls">
-        <button id="camera" title="Change camera">CHASE</button>
-        <button id="sound" aria-label="Toggle sound" aria-pressed="true">SOUND ON</button>
-        <button id="fullscreen" aria-label="Toggle fullscreen">&#x26F6;</button>
-        <button id="pause" aria-label="Pause">&#x23F8;</button>
+      <div class="tools">
+        <button id="camera" class="chip" title="Change camera (C)">CHASE</button>
+        <button id="sound" class="chip" aria-label="Toggle sound" aria-pressed="true">SOUND ON</button>
+        <button id="fullscreen" class="chip" aria-label="Toggle fullscreen">&#x26F6;</button>
+        <button id="pause" class="chip hud" aria-label="Pause">&#x23F8;</button>
       </div>
     </header>
-    <section class="hud" aria-live="off">
-      <div class="stat"><small>ROUND</small><b id="round">01</b></div>
-      <div class="stat"><small>RIVALS LEFT</small><b id="alive">03</b></div>
-      <div class="stat"><small>TIME</small><b id="time">00:00</b></div>
-      <div class="stat"><small>SPEED</small><b id="speed">00</b></div>
-    </section>
-    <div id="countdown" class="countdown" hidden>3</div>
-    <aside class="riders" id="riders"></aside>
-    <canvas id="map" width="152" height="152" aria-label="Arena minimap"></canvas>
-    <div class="bottom">
-      <div class="hint">&#8592; / &#8594; or A / D &nbsp; | &nbsp; P pause</div>
-      <div class="touch">
-        <button id="left" aria-label="Turn left">&#8630; <span>LEFT</span></button>
-        <button id="right" aria-label="Turn right"><span>RIGHT</span> &#8631;</button>
-      </div>
+    <div id="calls" role="status" aria-live="polite"></div>
+    <aside class="radar hud">
+      <canvas id="map" width="300" height="300" aria-label="Arena radar"></canvas>
+      <small>RIVALS <b id="alive">0</b></small>
+    </aside>
+    <div class="dash hud">
+      <div class="speed"><b id="speed">0</b><small>KM/H</small></div>
+      <div id="energy" class="energy" aria-label="Energy"><i></i></div>
+      <p class="keys"><kbd>&#8592;</kbd><kbd>&#8594;</kbd> Steer <kbd>&#8593;</kbd> Boost
+        <kbd>&#8595;</kbd> Brake <kbd>Space</kbd> Leap <kbd>E</kbd> Power</p>
+    </div>
+    <div id="slots" class="slots hud">
+      <button type="button" aria-label="Empty power slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+        <kbd>1</kbd></button>
+      <button type="button" aria-label="Empty power slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+        <kbd>2</kbd></button>
+      <button type="button" aria-label="Empty power slot"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+        <kbd>3</kbd></button>
+    </div>
+    <div class="touch hud">
+      <div id="steer" aria-label="Slide to steer"><span id="knob"><i>&#8249;</i><i>&#8250;</i></span></div>
+      <button id="brake" aria-label="Brake">BRAKE</button>
+      <button id="leap" aria-label="Leap">LEAP</button>
+      <button id="boost" aria-label="Boost">BOOST</button>
     </div>
     <section id="overlay" class="overlay">
-      <div class="panel" role="dialog" aria-labelledby="title">
-        <div class="eyebrow"><i></i> SECTOR 07 / SURVIVAL PROTOCOL</div>
+      <div id="menu" class="panel" role="dialog" aria-labelledby="title">
         <h1 id="title">NEON<span>RIFT</span></h1>
-        <p id="description">The city never sleeps. Neither can you.<br>
-          Leave a light wall. Trap your rivals. Survive the arena.</p>
-        <div id="settings">
-          <p class="mode-label">DIFFICULTY</p>
-          <div class="modes">
-            <button data-mode="rookie" aria-pressed="false">ROOKIE</button>
-            <button data-mode="pro" class="selected" aria-pressed="true">PRO</button>
-            <button data-mode="elite" aria-pressed="false">ELITE</button>
-          </div>
-          <div class="rule"><span>01</span> Every rider leaves a solid light wall.</div>
-          <div class="rule"><span>02</span> Don't hit a wall, rider or your own trail.</div>
-          <div class="rule"><span>03</span> First rider to win 3 rounds takes the match.</div>
+        <p class="lead">Your bike draws a wall of light. Make them hit it.</p>
+        <h2>Sector</h2>
+        <div id="sectors" class="sectors"></div>
+        <p id="sector-note" class="note"></p>
+        <h2>Difficulty</h2>
+        <div class="modes">
+          <button type="button" data-mode="rookie">ROOKIE</button>
+          <button type="button" data-mode="pro">PRO</button>
+          <button type="button" data-mode="elite">ELITE</button>
         </div>
-        <button id="start" class="primary">ENTER THE ARENA <span>&#8599;</span></button>
-        <a href="../../" class="secondary">BACK TO GAME HUB</a>
-        <div class="foot">ORIGINAL 3D ARCADE GAME / SINGLE PLAYER</div>
+        <button id="start" class="primary">RIDE</button>
+      </div>
+      <div id="message" class="panel" role="dialog" aria-labelledby="message-title" hidden>
+        <div id="rank" class="rank"></div>
+        <h1 id="message-title"></h1>
+        <p id="message-text" class="lead"></p>
+        <dl id="stats"></dl>
+        <button id="continue" class="primary"></button>
+        <button id="to-menu" class="secondary">SECTORS</button>
       </div>
     </section>
   </main>

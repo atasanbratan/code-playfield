@@ -1,0 +1,24 @@
+.rank {
+  font-size: 120px;
+  line-height: .9;
+  color: var(--you);
+  text-shadow: 0 0 50px var(--you);
+}
+.rank:empty, #stats:empty {
+  display: none;
+}
+#stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+#stats dt {
+  color: #a9c0cc;
+}
+#stats dd {
+  margin: 0;
+}
