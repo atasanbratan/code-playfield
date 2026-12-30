@@ -5,7 +5,9 @@ import { applyTheme, riderColor, theme } from './theme.js';
 import { makeSky } from './sky.js';
 import { makeFloor } from './floor.js';
 import { makeTowers, skyline } from './towers.js';
-import { makeBike } from './bike.js';
+import { BIKES } from '../garage.js';
+import { dressBike, makeBike } from './bike.js';
+import { portraits } from './portraits.js';
 import { Ribbon } from './ribbon.js';
 import { Shards } from './shards.js';
 import { ArenaModel } from './barrier.js';
@@ -39,6 +41,7 @@ export class View {
     this.stage.add(this.sky, this.powers.group, makeTowers(skyline(), 2.6), this.shards.mesh, ...this.bikes,
       ...this.ribbons.map(ribbon => ribbon.mesh));
     studioLight(this.renderer, this.scene, this.stage);
+    this.portraits = portraits(this.renderer, this.scene.environment);
     this.scene.add(this.floor, this.stage);
     this.rig = new CameraRig(calm);
     this.post = new Post(this.renderer);
@@ -58,6 +61,11 @@ export class View {
     this.floor.material.uniforms.screen.value.copy(size);
     this.floor.material.uniforms.mirror.value = mirror ? 1 : 0;
     this.rig.resize(innerWidth / innerHeight);
+  }
+
+  // Rivals ride the other designs, so your own bike stands out.
+  dress(choice) {
+    this.bikes.forEach((bike, id) => dressBike(bike, (choice + id) % BIKES.length));
   }
 
   setSector(index) {

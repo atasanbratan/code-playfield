@@ -32,7 +32,7 @@
     "reason": "Neon Rift match flow: one state machine from menu to countdown, run, finish and result."
   },
   "games/neon-rift/src/view/view.js": {
-    "maxLines": 175,
+    "maxLines": 185,
     "reason": "Neon Rift scene assembly and the two-pass draw that keeps the mirror and picture in step."
   },
   "games/neon-rift/src/view/camera.js": {
@@ -80,7 +80,7 @@
     "reason": "All Neon Rift power rules in one place: damage, shots, shield, pulse and pickups."
   },
   "games/neon-rift/index.html": {
-    "maxLines": 115,
+    "maxLines": 120,
     "reason": "Neon Rift page: loading screen, riding display, touch controls and menus with labels."
   },
   "tests/neon-rift-powers.test.js": {

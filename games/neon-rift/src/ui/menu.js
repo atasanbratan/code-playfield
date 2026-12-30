@@ -1,3 +1,4 @@
+import { BIKES } from '../garage.js';
 import { SECTORS } from '../sim/sectors.js';
 import { byId, setText } from './dom.js';
 import { css as hex } from './icons.js';
@@ -13,9 +14,9 @@ function select(buttons, chosen) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen));
 }
 
-// Sector and difficulty pickers. Locked sectors stay visible so the goal is clear.
+// Sector, difficulty and bike pickers. Locked sectors stay visible so the goal is clear.
 export class Menu {
-  constructor(save, changed) {
+  constructor(save, portraits, changed) {
     this.save = save;
     this.sectors = SECTORS.map((sector, index) => {
       const button = document.createElement('button');
@@ -27,7 +28,7 @@ export class Menu {
       button.onclick = () => {
         save.set({ sector: index });
         this.refresh();
-        changed();
+        changed.sector();
       };
       return button;
     });
@@ -39,11 +40,24 @@ export class Menu {
         this.refresh();
       };
     }
+    this.bikes = BIKES.map(({ name }, bike) => {
+      const button = document.createElement('button'), picture = new Image();
+      button.type = 'button';
+      Object.assign(picture, { src: portraits[bike], alt: '', draggable: false });
+      button.append(picture, name);
+      button.onclick = () => {
+        save.set({ bike });
+        this.refresh();
+        changed.bike();
+      };
+      return button;
+    });
+    byId('bikes').append(...this.bikes);
     this.refresh();
   }
 
   refresh() {
-    const { sector, mode, unlocked } = this.save.data;
+    const { sector, mode, bike, unlocked } = this.save.data;
     this.sectors.forEach((button, index) => {
       const medal = this.save.medal(index), locked = index > unlocked;
       button.disabled = locked;
@@ -53,6 +67,8 @@ export class Menu {
     });
     select(this.sectors, this.sectors[sector]);
     select(this.modes, this.modes.find(button => button.dataset.mode === mode));
+    select(this.bikes, this.bikes[bike]);
+    setText(byId('bike-note'), BIKES[bike].note);
     setText(byId('sector-note'), SECTORS[sector].note);
     paintSector(SECTORS[sector]);
   }
