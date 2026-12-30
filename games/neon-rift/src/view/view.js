@@ -1,5 +1,5 @@
 import * as T from '../../../../shared/vendor/three-0.188.0/three.module.js';
-import { SPEED, angleBetween, clamp } from '../sim/rules.js';
+import { angleBetween, clamp } from '../sim/rules.js';
 import { SECTORS } from '../sim/sectors.js';
 import { applyTheme, riderColor, theme } from './theme.js';
 import { makeSky } from './sky.js';
@@ -14,6 +14,7 @@ import { ArenaModel } from './barrier.js';
 import { POWER_GLOW, PowerModels } from './powers.js';
 import { CameraRig } from './camera.js';
 import { Post } from './post.js';
+import { aimBlur, motion } from './finish.js';
 import { studioLight } from './studio.js';
 import { Quality } from './quality.js';
 
@@ -155,10 +156,10 @@ export class View {
     this.rig.update({ shot, pose, rider: player, apothem: arena.apothem, intro }, dt);
     this.sky.position.set(this.rig.camera.position.x, 0, this.rig.camera.position.z);
     this.hurt *= Math.exp(-dt * 3);
-    const { rush, time, hurt } = this.post.finish.uniforms;
-    rush.value = this.calm || shot !== 'ride' ? 0 : clamp((player.speed - SPEED.cruise) / 26, 0, 1.2);
-    time.value = theme.time.value;
-    hurt.value = this.hurt;
+    const { uniforms } = this.post.finish, still = this.calm || shot !== 'ride' || this.rig.mode === 'tactical';
+    aimBlur(uniforms, this.rig.camera, pose, motion(player.speed, this.rig.swing, still));
+    uniforms.time.value = theme.time.value;
+    uniforms.hurt.value = this.hurt;
     this.paint();
   }
 

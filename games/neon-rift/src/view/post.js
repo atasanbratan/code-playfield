@@ -1,4 +1,5 @@
 import * as T from '../../../../shared/vendor/three-0.188.0/three.module.js';
+import { finish, finishUniforms } from './finish.js';
 
 const vertexShader = `
 varying vec2 vUv;
@@ -33,28 +34,6 @@ void main() {
   gl_FragColor = vec4(sum / 16., 1.);
 }`;
 
-// Lens split and streaks grow with speed; the curve and grain give the film finish.
-const finish = `
-varying vec2 vUv;
-uniform sampler2D source, bloom;
-uniform float rush, time, hurt;
-void main() {
-  vec2 out_ = vUv - .5;
-  float edge = dot(out_, out_);
-  vec2 split = out_ * edge * (.004 + rush * .03);
-  vec3 color = vec3(texture2D(source, vUv - split).r, texture2D(source, vUv).g, texture2D(source, vUv + split).b);
-  vec3 smear = vec3(0.);
-  for (int i = 1; i < 6; i++) smear += texture2D(source, vUv - out_ * edge * float(i) * .05 * rush).rgb;
-  color = mix(color, smear / 5., min(1., rush * edge * 3.));
-  color += texture2D(bloom, vUv).rgb * .3;
-  color *= 1. - edge * 1.15;
-  color += vec3(1., .06, .04) * hurt * edge * 1.6;
-  color = color * (2.51 * color + .03) / (color * (2.43 * color + .59) + .14);
-  color = pow(clamp(color, 0., 1.), vec3(1. / 2.2));
-  color += (fract(sin(dot(gl_FragCoord.xy + fract(time) * 91., vec2(12.9898, 78.233))) * 43758.5453) - .5) * .022;
-  gl_FragColor = vec4(color, 1.);
-}`;
-
 const LEVELS = 5;
 const target = samples => new T.WebGLRenderTarget(2, 2, { type: T.HalfFloatType, samples });
 
@@ -71,8 +50,7 @@ export class Post {
       depthTest: false, depthWrite: false, ...extra });
     this.shrink = pass(shrink, { threshold: { value: 0 } });
     this.grow = pass(grow, {}, { blending: T.AdditiveBlending, transparent: true });
-    this.finish = pass(finish, { bloom: { value: this.levels[0].texture }, rush: { value: 0 },
-      time: { value: 0 }, hurt: { value: 0 } });
+    this.finish = pass(finish, { bloom: { value: this.levels[0].texture }, ...finishUniforms() });
   }
 
   resize(width, height, samples) {

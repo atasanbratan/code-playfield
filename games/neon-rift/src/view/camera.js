@@ -24,6 +24,7 @@ export class CameraRig {
     this.orbit = 0;
     this.drift = 0;
     this.slide = 0;
+    this.swing = 0;
     this.place = new T.Vector3(0, 20, 60);
     this.look = new T.Vector3();
   }
@@ -38,7 +39,10 @@ export class CameraRig {
 
   ride(pose, rider, dt, intro) {
     const rig = RIGS[this.mode] || RIGS.chase;
-    this.heading += angleBetween(this.heading, pose.heading) * (1 - Math.exp(-dt * 7.5));
+    const turned = angleBetween(this.heading, pose.heading) * (1 - Math.exp(-dt * 7.5));
+    this.heading += turned;
+    // Radians per second, for motion blur; the opening sweep stays sharp.
+    if (dt) this.swing = intro === null ? turned / dt : 0;
     const sweep = intro === null ? 0 : ease(clamp(intro / 2.4, 0, 1));
     const [dx, dz] = forward(this.heading + sweep * 2.7);
     const back = rig.back - sweep * 2.5, up = rig.up - sweep * 2.2;
