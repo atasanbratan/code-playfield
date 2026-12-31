@@ -1,5 +1,7 @@
 import * as T from '../../../../shared/vendor/three-0.188.0/three.module.js';
-import { loft, skin } from './loft.js';
+import { loft, pair, skin } from './loft.js';
+import { paint } from './geometry.js';
+import { peg } from './riders/boot.js';
 
 // Pieces that every bike is built from. Bikes face -z and stand on y = 0.
 
@@ -27,7 +29,15 @@ export function guard(y, z, reach, from, to, width) {
   }), .7);
 }
 
-export const bar = (from, to, radius) => skin(loft([[...from, radius, radius], [...to, radius, radius]]), 2, 10);
+const bar = (from, to, radius) => skin(loft([[...from, radius, radius], [...to, radius, radius]]), 2, 10);
+
+// Handlebars and footpegs exactly where the rider's hands and feet are, for a seat moved by [up, back].
+export function controls([up, back]) {
+  const steel = part => pair(paint(part, 0x586473)), at = (x, y, z) => [x, y + up, z + back];
+  return [...steel(bar(at(.1, .98, -.72), at(.34, .823, -.918), .03)),
+    ...steel(bar(at(.33, .823, -.918), at(.49, .823, -.918), .026)),
+    ...steel(bar(at(.12, ...peg), at(.487, ...peg), .034))];
+}
 
 // A flat plate with sharp bevelled edges, drawn from the side as [forward, height] corners.
 export function slab(corners, x, depth, bevel = .02) {

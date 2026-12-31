@@ -1,23 +1,50 @@
-.modes + h2 {
+.modes + h2, .tabs {
   margin-top: 16px;
 }
-#bike-note {
-  margin-left: 8px;
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.tabs button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #a9c0cc;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid #ffffff2e;
+}
+.tabs [aria-pressed="true"] {
+  color: #fff;
+  border-bottom-color: var(--you);
+}
+#garage-note {
+  margin-left: auto;
+  font-size: 13px;
   color: #c2d6e0;
 }
-#bikes {
-  grid-template-columns: repeat(4, 1fr);
+#garage .modes {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
-#bikes button {
+#garage [hidden] {
+  display: none;
+}
+#garage .modes button {
   padding: 3px 3px 5px;
   overflow: hidden;
   font-size: 13px;
   line-height: 1.2;
   background: #0a121b;
 }
-#bikes img {
+#garage img {
   display: block;
   width: 100%;
+  height: 58px;
+  object-fit: contain;
   pointer-events: none;
 }
 /* Laptop windows: tighter rows keep the ride button in sight. */
@@ -31,7 +58,7 @@
   #sector-note {
     margin: 6px 0 10px;
   }
-  .modes + h2 {
+  .modes + h2, .tabs {
     margin-top: 10px;
   }
   #menu .primary {
@@ -57,11 +84,16 @@
   #menu h2 {
     margin: 4px 0;
   }
-  #bikes img {
+  .tabs {
+    margin: 2px 0 4px;
+  }
+  #garage-note {
+    display: none;
+  }
+  #garage img {
     height: 40px;
-    object-fit: cover;
   }
   #menu .primary {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 }

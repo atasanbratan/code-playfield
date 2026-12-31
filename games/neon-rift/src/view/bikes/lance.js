@@ -1,6 +1,6 @@
 import { paint } from '../geometry.js';
 import { loft, pair, patch, skin } from '../loft.js';
-import { bar, halo, wheel } from '../parts.js';
+import { halo, wheel } from '../parts.js';
 
 const FRONT = { r: .57, z: -1.2 }, REAR = { r: .73, z: .92 }, STEEL = 0x6f7b86;
 const engine = loft([[0, .74, .78, .08, .08], [0, .66, .42, .2, .29], [0, .66, 0, .22, .37],
@@ -19,10 +19,9 @@ const wide = [[.44, .13], [.48, .22], [.61, .225], [.69, .17], [REAR.r, .05]];
 // A stretched chopper: one long arched beam, a slim front wheel and a big rear one.
 export const lance = {
   color: 0x0a0d14, metalness: .82, roughness: .16,
+  seat: [.13, -.1],
   body: () => [wheel(FRONT.z, thin), wheel(REAR.z, wide), skin(engine, 30, 24), skin(beam, 36, 20),
-    skin(tail, 28, 20), ...pair(paint(skin(blade), STEEL)), ...pair(paint(skin(arm), STEEL)),
-    ...pair(paint(bar([.14, 1.16, -1.06], [.36, .94, -1.07], .028), STEEL)),
-    ...pair(paint(bar([.2, .6, .94], [.36, .46, 1.02], .028), STEEL))],
+    skin(tail, 28, 20), ...pair(paint(skin(blade), STEEL)), ...pair(paint(skin(arm), STEEL))],
   lights: () => [...halo(FRONT.r, FRONT.z, .156, .41, .495, 14, .12), ...halo(REAR.r, REAR.z, .232, .52, .6),
     ...halo(REAR.r, REAR.z, .134, .445, .465),
     ...pair(patch(beam, [[.04, 0, 12], [.4, -4, 5], [.7, 0, 10], [.96, 0, 30]], .008)),

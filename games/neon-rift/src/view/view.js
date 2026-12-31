@@ -5,7 +5,7 @@ import { applyTheme, riderColor, theme } from './theme.js';
 import { makeSky } from './sky.js';
 import { makeFloor } from './floor.js';
 import { makeTowers, skyline } from './towers.js';
-import { BIKES } from '../garage.js';
+import { GARAGE } from '../garage.js';
 import { dressBike, makeBike } from './bike.js';
 import { portraits } from './portraits.js';
 import { Ribbon } from './ribbon.js';
@@ -66,9 +66,10 @@ export class View {
     this.rig.resize(innerWidth / innerHeight);
   }
 
-  // Rivals ride the other designs, so your own bike stands out.
+  // Rivals take the next designs in each list, so your own bike stands out.
   dress(choice) {
-    this.bikes.forEach((bike, id) => dressBike(bike, (choice + id) % BIKES.length));
+    this.bikes.forEach((bike, id) => dressBike(bike, Object.fromEntries(Object.entries(GARAGE)
+      .map(([kind, { length }]) => [kind, (choice[kind] + id) % length]))));
   }
 
   setSector(index) {

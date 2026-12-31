@@ -46,7 +46,7 @@ export class Game {
     const { sector } = this.save.data;
     this.arena = new Arena({ sector, mode: 'elite', demo: true });
     this.view.setSector(sector);
-    this.view.dress(this.save.data.bike);
+    this.view.dress(this.save.data);
   }
 
   startMatch(sector = this.save.data.sector) {

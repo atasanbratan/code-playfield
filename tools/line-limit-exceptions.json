@@ -80,7 +80,7 @@
     "reason": "All Neon Rift power rules in one place: damage, shots, shield, pulse and pickups."
   },
   "games/neon-rift/index.html": {
-    "maxLines": 120,
+    "maxLines": 125,
     "reason": "Neon Rift page: loading screen, riding display, touch controls and menus with labels."
   },
   "tests/neon-rift-powers.test.js": {

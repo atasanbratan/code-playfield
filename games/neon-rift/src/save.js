@@ -1,4 +1,4 @@
-import { BIKES } from './garage.js';
+import { GARAGE } from './garage.js';
 import { MODE } from './sim/rules.js';
 import { SECTORS } from './sim/sectors.js';
 
@@ -14,11 +14,12 @@ export function cleanSave(raw) {
   for (const [key, rank] of Object.entries(raw?.medals || {})) {
     if (RANKS.includes(rank)) medals[key] = rank;
   }
+  const picked = kind => whole(raw?.[kind], GARAGE[kind].length - 1) ? raw[kind] : 0;
   return {
     unlocked, medals,
     sector: whole(raw?.sector, unlocked) ? raw.sector : 0,
     mode: Object.hasOwn(MODE, raw?.mode) ? raw.mode : 'rookie',
-    bike: whole(raw?.bike, BIKES.length - 1) ? raw.bike : 0
+    bike: picked('bike'), suit: picked('suit'), helmet: picked('helmet')
   };
 }
 

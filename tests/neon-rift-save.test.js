@@ -8,10 +8,11 @@ function memory(value = null) {
 }
 
 test('broken or hand-edited saves fall back to safe values', () => {
-  const fresh = { unlocked: 0, medals: {}, sector: 0, mode: 'rookie', bike: 0 };
+  const fresh = { unlocked: 0, medals: {}, sector: 0, mode: 'rookie', bike: 0, suit: 0, helmet: 0 };
   assert.deepEqual(new Save(memory('{oops')).data, fresh);
   assert.deepEqual(new Save(null).data, fresh);
-  assert.deepEqual(cleanSave({ unlocked: 99, sector: 3, mode: 'toString', medals: { rookie0: 'X' }, bike: 9 }), fresh);
+  assert.deepEqual(cleanSave({ unlocked: 99, sector: 3, mode: 'toString', medals: { rookie0: 'X' }, bike: 9, suit: -1,
+    helmet: '1' }), fresh);
 });
 
 test('a win unlocks the next sector and keeps the best rank for each difficulty', () => {
@@ -22,8 +23,10 @@ test('a win unlocks the next sector and keeps the best rank for each difficulty'
   assert.equal(save.data.unlocked, 1);
   save.set({ mode: 'pro' });
   assert.equal(save.medal(0), '');
-  save.set({ bike: 2 });
-  assert.equal(new Save(storage).data.bike, 2);
+  save.set({ bike: 4 });
+  save.set({ suit: 1, helmet: 2 });
+  const { bike, suit, helmet } = new Save(storage).data;
+  assert.deepEqual([bike, suit, helmet], [4, 1, 2]);
   assert.equal(new Save(storage).data.unlocked, 1);
   save.win(SECTORS.length - 1, 1);
   assert.equal(save.data.unlocked, SECTORS.length - 1);

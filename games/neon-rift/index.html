@@ -91,8 +91,13 @@
           <button type="button" data-mode="pro">PRO</button>
           <button type="button" data-mode="elite">ELITE</button>
         </div>
-        <h2>Bike <span id="bike-note"></span></h2>
-        <div id="bikes" class="modes"></div>
+        <div class="tabs" role="group" aria-label="Garage">
+          <button type="button" data-garage="bike">Bike</button>
+          <button type="button" data-garage="suit">Rider</button>
+          <button type="button" data-garage="helmet">Helmet</button>
+          <span id="garage-note"></span>
+        </div>
+        <div id="garage"></div>
         <button id="start" class="primary">RIDE</button>
       </div>
       <div id="message" class="panel" role="dialog" aria-labelledby="message-title" hidden>

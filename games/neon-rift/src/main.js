@@ -41,7 +41,7 @@ function startApp() {
   const controls = new Controls({ playing: () => game.playing, pause: () => game.pause(),
     camera: nextCamera, sound: toggleSound });
   const game = new Game({ view, sound, save, controls });
-  const menu = new Menu(save, view.portraits, { sector: () => game.preview(), bike: () => view.dress(save.data.bike) });
+  const menu = new Menu(save, view.portraits, { sector: () => game.preview(), look: () => view.dress(save.data) });
   const openMenu = () => {
     menu.refresh();
     game.menu();

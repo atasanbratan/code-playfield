@@ -35,6 +35,7 @@ A hit costs energy, and a bike without enough energy shatters. Leaping clears fi
 - `src/sim` is the fixed-step simulation. It has no rendering, input or audio and runs in the Node tests.
 - `src/view` draws it: a mirrored pass for the floor, an HDR pass, then bloom and the film finish.
   `quality.js` lowers resolution when frames are slow.
+- `src/garage.js` lists the bikes, riders and helmets. They change looks only and any of them fit together.
 - `src/audio` holds the adaptive score, engine and cues. `src/ui` holds the menu, HUD, radar and controls.
 - `src/game.js` runs the match flow and `src/save.js` keeps progress on this device.
 

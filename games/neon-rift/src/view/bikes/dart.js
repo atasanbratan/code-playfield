@@ -16,6 +16,7 @@ const tyre = [[.39, .09], [.42, .11], [.45, .15], [.47, .19], [.58, .185], [.64,
 // Open wheels with wide light bands under separate mudguards.
 export const dart = {
   color: 0x0b0f15, metalness: .78, roughness: .2,
+  seat: [.15, -.1],
   body: () => [wheel(-AXLE, tyre), wheel(AXLE, tyre), skin(hull, 24, 24), skin(spine, 24, 20),
     skin(front, 28, 16), skin(rear, 28, 16),
     patch(rear, [[.12, 72, 108], [.3, 62, 118], [.72, 62, 118], [.86, 76, 104]], .022, 12, .15),

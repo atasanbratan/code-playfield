@@ -15,6 +15,7 @@ const core = [[-.6, .62], [-.72, 1], [-.3, 1.08], [.6, 1.2], [.52, .62], [.2, .3
 // Flat bevelled armour with sharp corners, over wide tyres with solid hubs.
 export const anvil = {
   color: 0x56616c, metalness: .7, roughness: .34,
+  seat: [.08, -.05],
   body: () => [paint(wheel(-AXLE, tyre), INK), paint(wheel(AXLE, tyre), INK),
     ...[-AXLE, AXLE].map(z => paint(wheel(z, hub).translate(0, R - .4, 0), STEEL)),
     paint(slab(core, 0, .36, .03), INK), ...slabs(plate, .225, .05), slab(cowl, 0, .44, .03),
