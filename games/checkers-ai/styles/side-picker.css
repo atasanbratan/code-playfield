@@ -1,0 +1,84 @@
+.side-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  color: #aebfb0;
+  font-size: 11px;
+  font-weight: 650;
+}
+#opener { color: #efcf92; }
+#side-row button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  -webkit-tap-highlight-color: transparent;
+  padding: 6px 12px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+#side-row button::before {
+  content: "";
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid #fff2cc;
+  background: radial-gradient(circle, #f8edcf 29%, #bca278 31% 39%, #fff8df 42%, #d2b88b 79%);
+  box-shadow: 0 2px #947c55, 0 3px 5px #0007;
+}
+#side-row [data-value="black"]::before {
+  border-color: #9ebbad;
+  background: radial-gradient(circle, #192c31 29%, #54717a 31% 39%, #23383c 42%, #0a161c 79%);
+  box-shadow: 0 2px #071415, 0 3px 5px #0007;
+}
+#side-row button[aria-pressed="true"]::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin: 0 4px 3px auto;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 980px) {
+  .home .hero { grid-template-columns: 62px 1fr; text-align: left; gap: 7px; padding: 10px; }
+  .hero .hero-art { width: 62px; }
+  .hero .hero-badge { display: none; }
+  .hero h1 { font-size: 29px; }
+  .home .hero-copy { justify-self: start; }
+}
+@media (max-height: 760px) {
+  .home .setup { gap: 7px; padding: 9px; }
+  .home .setup .eyebrow, .hero-copy > p:last-child { display: none; }
+  .choices button { min-height: 45px; padding: 6px; }
+  .side-label { margin-bottom: 3px; }
+}
+@media (max-height: 635px) {
+  .choices button small, #skill-detail { display: none; }
+  .choices button strong { margin: 0; }
+  .choices button, #side-row button { min-height: 37px; }
+  .home .hero { padding: 6px; gap: 5px; }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 635px) {
+  .home .hero .hero-art { width: 44px; }
+  .home .hero { grid-template-columns: 48px 1fr; }
+  .hero .eyebrow { display: none; }
+  .hero h1 { font-size: 24px; }
+  .home .setup { gap: 6px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .home .setup { padding: 6px 8px; gap: 5px; }
+  #difficulty-row { grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+  #skill { padding: 4px; min-height: 32px; }
+  .home-actions button { min-height: 34px; padding: 4px 6px; font-size: 13px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 360px) {
+  .home .setup { gap: 4px; }
+  .home .setup legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .home .choices button, #side-row button { min-height: 34px; padding-block: 4px; }
+  .home .hero h1 { font-size: 21px; }
+}

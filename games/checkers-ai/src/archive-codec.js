@@ -35,6 +35,9 @@ export function decodeRecord(raw,id){
     if(r?.version!==1||r.id!==id||typeof r.id!=="string"||
       !Number.isFinite(r.created)||!Number.isFinite(r.updated)||!r.config||
       !Array.isArray(r.frames)||!r.frames.length||!r.frames.every(validFrame))return null;
-    return {...r,config:matchConfig(r.config)};
+    const config = matchConfig(r.config);
+    // A saved seat is independent of the menu preference and the first turn.
+    if ([0, 1].includes(r.config.human)) config.human = r.config.human;
+    return { ...r, config };
   }catch{return null;}
 }

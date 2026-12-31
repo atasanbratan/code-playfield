@@ -8,7 +8,8 @@ export async function computeSpectatorTurn(engine, config, snapshot) {
   const board = snapshot.board;
   const moves = await engine.call("moves", {board});
   const skill = board.turn === 0 ? config.blackSkill : config.whiteSkill;
-  const info = await chooseBotMove(engine, {board, moves, skill});
+  const { variant, record } = config;
+  const info = await chooseBotMove(engine, {board, moves, skill, variant, record});
   const next = await engine.call("apply", {board, move:info.move});
   const result = await engine.call("result", {board:next});
   return {board:next, last:info.move, info, result};

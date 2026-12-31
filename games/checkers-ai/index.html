@@ -18,6 +18,7 @@
 <link rel="stylesheet" media="print" data-game-style href="./styles/archive.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/player-hud.css">
 <link rel="stylesheet" media="print" data-game-style href="./styles/live.css">
+<link rel="stylesheet" media="print" data-game-style href="./styles/side-picker.css">
 <link rel="stylesheet" href="../../pwa/game-loading.css">
 <link rel="stylesheet" href="../../pwa/game-interaction.css">
 </head>
@@ -67,6 +68,18 @@
 <button type="button" data-pick="variant" data-value="russian" aria-pressed="false">
 <strong data-t="russian">Russian</strong><small data-t="russianDetail">Flying kings · white first</small></button>
 </div></fieldset>
+<div id="side-row" role="group" aria-labelledby="color-title">
+  <div class="side-label">
+    <span id="color-title" data-t="side">Your color</span>
+    <span id="opener" role="status"></span>
+  </div>
+  <div class="choices">
+    <button type="button" data-pick="side" data-value="white" aria-pressed="false">
+      <span data-t="white">White</span></button>
+    <button type="button" data-pick="side" data-value="black" aria-pressed="true">
+      <span data-t="black">Black</span></button>
+  </div>
+</div>
 <div id="difficulty-row"><label for="skill" data-t="difficulty">Difficulty</label>
 <select id="skill"></select><small id="skill-detail"></small></div>
 <div id="bot-selects" hidden><label><span data-t="blackBot">Black bot</span><select id="black-skill"></select></label>

@@ -3,6 +3,7 @@ import { loadSettings,saveSettings,matchConfig } from "./settings.js";
 import { music } from "./music.js";
 import { archive } from "./archive.js";
 import { refreshArchive,setupArchive } from "./archive-ui.js";
+import { showChoices, resumeLabel } from "./setup-choices.js";
 export const settings=loadSettings();
 let activated=false;
 function syncMusic(){
@@ -11,9 +12,7 @@ function syncMusic(){
 }
 export function isHome(){return $("match").hidden;}
 function update(soundChanged=false){
-  for(const item of document.querySelectorAll("[data-pick]")){
-    item.setAttribute("aria-pressed",String(settings[item.dataset.pick]===item.dataset.value));
-  }
+  showChoices(settings);
   $("skill").value=String(settings.skill);
   $("difficulty-row").hidden=settings.mode!=="ai";
   $("bot-selects").hidden=settings.mode!=="spectator";
@@ -50,7 +49,7 @@ export function refreshMenu(game){
   const resumable=Boolean(record&&record.frames.at(-1).result==="ongoing");
   $("resume").hidden=!resumable;
   $("resume-note").hidden=!resumable;
-  $("resume-note").textContent=resumable?t("savedMatch")+" · "+t(record.config.variant):"";
+  $("resume-note").textContent = resumable ? resumeLabel(record.config) : "";
   $("play").textContent=t(resumable?"newMatch":"play");
   refreshArchive();
 }

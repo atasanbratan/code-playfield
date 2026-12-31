@@ -1,8 +1,11 @@
 # Checkers AI
 A bilingual mobile checkers game using the user's existing neural network engine, not a replacement bot.
 
-- English and Russian draughts; both original quantized NNUE weights included. Human moves first (black in English, white in Russian).
-- Difficulty 1–10 uses original search skill caps/noise; worker keeps search off the UI thread.
+- English and Russian draughts; both original quantized NNUE weights included. In Vs AI, choose White or Black. White opens in Russian rules and Black in English, regardless of who controls that color. The selected side faces you and is retained for new matches, restarts and saved games.
+- Level 1 picks any legal move; levels 2-10 use the original neural search in a worker.
+- Only if a bot plays the first move of the entire match, closely rated openings may be varied.
+  The opening table is checked against both shipped networks. Normal difficulty settings still
+  apply after that, including level 2-9 scoring noise. Replays use the actual recorded moves.
 - Select a legal piece, then each highlighted landing square. Multi-jump paths are distinguished; the Russian preview retains captured blockers until the complete move commits.
 - The existing engine declares a draw after 80 quiet plies. It does not implement every tournament draw rule.
 - Upstream browser distribution copied verbatim from Checkers AI commit 181d8dc (2026-12-29). Russian flying kings must continue a capture when an available landing permits it; choosing between different capture directions remains free regardless of capture count. The Russian NNUE was retrained under the corrected rules. English weights and worker are byte-identical to the previous release. Source parity: 400 positions per rule set and seven perft depths. No training checkpoint or unrelated files included. Saved historical games are retained as recorded; resumed play uses the updated rules.

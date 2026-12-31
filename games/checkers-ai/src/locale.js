@@ -4,6 +4,7 @@ import { archiveStrings } from "./archive-locale.js";
 import { hudStrings } from "./hud-locale.js";
 const strings = {
   en:{
+    youOpen:"You move first",botOpens:"AI moves first",
     games:"Games",bot:"NEURAL OPPONENT",you:"YOU",rules:"Rules",english:"English",
     russian:"Russian",difficulty:"Difficulty",depth:"DEPTH",nodes:"NODES",time:"TIME",restart:"Restart match",
     thinking:"The neural network is thinking…",practiceThinking:"Choosing a legal move...",
@@ -27,6 +28,7 @@ const strings = {
     blackWon:"Black wins",whiteWon:"White wins",localBadge:"LOCAL"
   },
   ru:{
+    youOpen:"Вы ходите первыми",botOpens:"ИИ ходит первым",
     games:"Игры",bot:"НЕЙРОСЕТЬ",you:"ВЫ",rules:"Правила",english:"Английские",
     russian:"Русские",difficulty:"Сложность",depth:"ГЛУБИНА",nodes:"УЗЛЫ",time:"ВРЕМЯ",restart:"Начать заново",
     thinking:"Нейросеть думает…",practiceThinking:"Выбор допустимого хода...",

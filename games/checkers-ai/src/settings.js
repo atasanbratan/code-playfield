@@ -6,6 +6,7 @@ export function normalizeSettings(value={}){
   return {
     mode:["local","spectator"].includes(value?.mode)?value.mode:"ai",
     variant:value?.variant==="russian"?"russian":"english",
+    ...(["white", "black"].includes(value?.side) ? { side: value.side } : {}),
     skill,
     blackSkill:level(value?.blackSkill,5),
     whiteSkill:level(value?.whiteSkill,8),
@@ -20,8 +21,19 @@ export function loadSettings(storage){
 export function saveSettings(settings,storage){
   try{(storage??globalThis.localStorage).setItem(key,JSON.stringify(normalizeSettings(settings)));}catch{}
 }
-export function matchConfig(settings){
-  const {mode,variant,skill,blackSkill,whiteSkill}=normalizeSettings(settings);
-  const config={mode,variant,skill,human:variant==="russian"?1:0};
-  return mode==="spectator"?{...config,blackSkill,whiteSkill}:config;
+export function openingColor(variant) {
+  return variant === "russian" ? "white" : "black";
+}
+
+// Until the player explicitly picks a color, keep the old "you start" default.
+export function playerColor(settings) {
+  return settings.side ?? openingColor(settings.variant);
+}
+
+export function matchConfig(settings) {
+  const options = normalizeSettings(settings);
+  const { mode, variant, skill, blackSkill, whiteSkill } = options;
+  const color = mode === "ai" ? playerColor(options) : openingColor(variant);
+  const config = { mode, variant, skill, human: color === "white" ? 1 : 0 };
+  return mode === "spectator" ? { ...config, blackSkill, whiteSkill } : config;
 }
