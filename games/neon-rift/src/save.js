@@ -5,6 +5,7 @@ import { SECTORS } from './sim/sectors.js';
 const KEY = 'neon-rift-save';
 const RANKS = ['B', 'A', 'S'];
 const last = SECTORS.length - 1;
+const STEERING = ['tilt', 'slide'];
 const whole = (value, high) => Number.isInteger(value) && value >= 0 && value <= high;
 
 // Stored data may be old or edited by hand, so every field is checked.
@@ -15,11 +16,14 @@ export function cleanSave(raw) {
     if (RANKS.includes(rank)) medals[key] = rank;
   }
   const picked = kind => whole(raw?.[kind], GARAGE[kind].length - 1) ? raw[kind] : 0;
+  const level = (value, normal) => whole(value, 100) ? value : normal;
   return {
     unlocked, medals,
     sector: whole(raw?.sector, unlocked) ? raw.sector : 0,
     mode: Object.hasOwn(MODE, raw?.mode) ? raw.mode : 'rookie',
-    bike: picked('bike'), suit: picked('suit'), helmet: picked('helmet')
+    bike: picked('bike'), suit: picked('suit'), helmet: picked('helmet'),
+    volume: level(raw?.volume, 100), strength: level(raw?.strength, 50),
+    steer: STEERING.includes(raw?.steer) ? raw.steer : 'tilt'
   };
 }
 

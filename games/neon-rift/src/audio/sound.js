@@ -26,7 +26,7 @@ export class Sound {
     // Keep exact Ogg bytes in the verified asset package rather than a media download URL.
     this.theme = new Audio();
     this.theme.loop = true;
-    this.theme.volume = .4;
+    this.volume = .75;
     this.themeReady = fetch(new URL('../../assets/night-drive.txt', import.meta.url))
       .then(response => {
         if (!response.ok) throw new Error('Music unavailable');
@@ -47,8 +47,12 @@ export class Sound {
     this.context = new Context();
     this.output = this.context.createDynamicsCompressor();
     this.master = this.context.createGain();
-    this.master.gain.value = .75;
+    this.master.gain.value = this.volume;
     this.output.connect(this.master).connect(this.context.destination);
+    // iPhones ignore the volume of a media element, so the menu track goes through the same master.
+    const music = this.context.createGain();
+    music.gain.value = .53;
+    this.context.createMediaElementSource(this.theme).connect(music).connect(this.master);
     this.noise = noiseBuffer(this.context);
     this.score = new Score(this.context, this.output, this.noise);
     this.engine = new Engine(this.context, this.output, this.noise);
@@ -87,6 +91,18 @@ export class Sound {
     if (this.enabled) void this.play(this.place || 'menu');
     else this.silence();
     return this.enabled;
+  }
+
+  // Squared, so each step of the slider sounds about equally big. Full volume is .75.
+  setVolume(percent) {
+    this.volume = (percent / 100) ** 2 * .75;
+    if (this.context) this.master.gain.setTargetAtTime(this.volume, this.context.currentTime, .03);
+  }
+
+  // Lets the player hear a new volume, also while the game is paused and silent.
+  async sample() {
+    await this.context?.resume().catch(() => {});
+    this.cue('cell');
   }
 
   follow(rider, active, intensity) {

@@ -4,14 +4,12 @@ import { SECTORS } from './sim/sectors.js';
 import { announce, clearCalls, updateHud } from './ui/hud.js';
 import { drawRadar } from './ui/radar.js';
 import { hideOverlay, paintSector, showMenu, showMessage } from './ui/menu.js';
+import { hint } from './ui/hints.js';
 import { POWER_STYLE } from './ui/icons.js';
 import { recordRecent } from '../../../pwa/recent-history.js';
 
 const COUNT = 3;
 const SHOTS = { menu: 'attract', finish: 'finale', result: 'result' };
-const HINTS = ['Floor cells give you powers. Use them!',
-  'Ride close to light walls to charge', 'Leap over a wall when you are trapped',
-  'Brake to turn tighter', 'Boost, then cut across their path'];
 
 // Owns the match flow: menu, countdown, run, finish, result and paused.
 export class Game {
@@ -67,7 +65,7 @@ export class Game {
     this.controls.release();
     this.setPhase('countdown');
     hideOverlay();
-    announce(String(COUNT), HINTS[(this.arena.round - 1) % HINTS.length], 'count', 1.1);
+    announce(String(COUNT), hint(this.arena.round), 'count', 1.1);
     updateHud(this.arena);
     drawRadar(this.arena);
     void this.sound.play('arena').then(() => this.sound.cue('tick'));
@@ -132,7 +130,7 @@ export class Game {
     this.count = Math.max(0, this.count - dt);
     const now = Math.ceil(this.count);
     if (now === before) return;
-    if (now) announce(String(now), HINTS[(this.arena.round - 1) % HINTS.length], 'count', 1.1);
+    if (now) announce(String(now), hint(this.arena.round), 'count', 1.1);
     else {
       this.setPhase('run');
       announce('GO', '', 'count', .7);

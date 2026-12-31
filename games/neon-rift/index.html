@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="./styles/touch.css" media="print" data-game-style>
   <link rel="stylesheet" href="./styles/small.css" media="print" data-game-style>
   <link rel="stylesheet" href="./styles/garage.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/tilt.css" media="print" data-game-style>
+  <link rel="stylesheet" href="./styles/settings.css" media="print" data-game-style>
   <link rel="stylesheet" href="./styles/rotate.css" media="print" data-game-style>
   <link rel="stylesheet" href="../../pwa/game-loading.css">
   <link rel="stylesheet" href="../../pwa/game-interaction.css">
@@ -48,7 +50,15 @@
       </div>
       <div class="tools">
         <button id="camera" class="chip" title="Change camera (C)">CHASE</button>
-        <button id="sound" class="chip" aria-label="Toggle sound" aria-pressed="true">SOUND ON</button>
+        <button id="sound" class="chip icon" aria-label="Sound" title="Sound (M)" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>
+            <path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>
+            <path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+        <button id="settings-open" class="chip icon" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        </button>
         <button id="fullscreen" class="chip" aria-label="Toggle fullscreen">&#x26F6;</button>
         <button id="pause" class="chip hud" aria-label="Pause">&#x23F8;</button>
       </div>
@@ -74,9 +84,12 @@
     </div>
     <div class="touch hud">
       <div id="steer" aria-label="Slide to steer"><span id="knob"><i>&#8249;</i><i>&#8250;</i></span></div>
-      <button id="brake" aria-label="Brake">BRAKE</button>
-      <button id="leap" aria-label="Leap">LEAP</button>
-      <button id="boost" aria-label="Boost">BOOST</button>
+      <button id="brake" aria-label="Brake"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/>
+        <path d="M12 9v3.5M12 15v.1M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14"/></svg>BRAKE</button>
+      <button id="leap" aria-label="Leap"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 18C5 3 17 3 20 15M15.5 12.5L20 16l2.5-5M12 20v-7"/></svg>LEAP</button>
+      <button id="boost" aria-label="Boost"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 11l7-7 7 7M5 16l7-7 7 7M5 21l7-7 7 7"/></svg>BOOST</button>
     </div>
     <section id="overlay" class="overlay">
       <div id="menu" class="panel" role="dialog" aria-labelledby="title">
@@ -109,6 +122,21 @@
         <button id="to-menu" class="secondary">SECTORS</button>
       </div>
     </section>
+    <dialog id="settings" class="settings" aria-labelledby="settings-title">
+      <div class="row"><h2 id="settings-title">SETTINGS</h2><button type="button" id="settings-done">DONE</button></div>
+      <div class="row"><span>Sound</span><button type="button" id="sound-switch" role="switch"
+        aria-label="Sound" aria-checked="true">ON</button></div>
+      <label class="row"><span>Volume</span><input id="volume" type="range" min="0" max="100" step="5">
+        <output id="volume-value"></output></label>
+      <div class="phone">
+        <div class="row"><span>Steering</span><div class="pair">
+          <button type="button" data-steer-by="tilt">TILT PHONE</button>
+          <button type="button" data-steer-by="slide">SLIDE THUMB</button></div></div>
+        <label class="row"><span>Tilt strength</span><input id="strength" type="range" min="0" max="100" step="5">
+          <output id="strength-value"></output></label>
+        <p id="steer-note" class="note" role="status"></p>
+      </div>
+    </dialog>
     <section class="rotate" aria-labelledby="rotate-title">
       <i aria-hidden="true"></i>
       <h1 id="rotate-title">TURN YOUR SCREEN</h1>

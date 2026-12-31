@@ -9,9 +9,10 @@ const KEYS = {
 const SLOT_KEYS = { e: 0, 1: 0, 2: 1, 3: 2 };
 const REACH = 52;
 
-// Collects keyboard and touch into one plain input object for the simulation.
+// Collects keyboard, touch and tilt into one plain input object for the simulation.
 export class Controls {
-  constructor({ playing, pause, camera, sound }) {
+  constructor({ playing, pause, camera, sound, tilt }) {
+    this.tilt = tilt;
     this.held = new Set();
     this.pad = 0;
     this.leap = false;
@@ -74,7 +75,7 @@ export class Controls {
   // A quick leap or power tap is remembered until one simulation step has used it.
   read() {
     const { held } = this, keys = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
-    const input = { steer: keys || this.pad, boost: held.has('boost'), brake: held.has('brake'),
+    const input = { steer: keys || this.pad || this.tilt.steer, boost: held.has('boost'), brake: held.has('brake'),
       leap: this.leap, use: this.use };
     this.leap = false;
     this.use = -1;

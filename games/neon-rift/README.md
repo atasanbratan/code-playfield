@@ -5,7 +5,7 @@ Win three rounds to clear a sector and open the next. There are five sectors and
 
 | Action | Keyboard | Touch |
 | --- | --- | --- |
-| Steer | Left / Right or A / D | Slide on the left half |
+| Steer | Left / Right or A / D | Turn the phone like a wheel, or slide on the left half |
 | Boost | Up, W or Shift | BOOST |
 | Brake (turns tighter) | Down or S | BRAKE |
 | Leap over a wall | Space | LEAP |
@@ -13,6 +13,10 @@ Win three rounds to clear a sector and open the next. There are five sectors and
 
 Phones play sideways; an upright phone shows a turn screen and a running round pauses behind it.
 P or Escape pauses, C changes the camera and M toggles sound.
+
+The gear opens the settings: sound, volume and, on phones, tilt or thumb steering and tilt strength. Tilt is the first
+choice and puts brake and powers on the left, boost and leap on the right. Without a movement sensor, or when the player
+refuses it, the thumb steers.
 
 Boosting and leaping use energy. Ride close to any light wall, touch a floor cell or stop a rival to refill it.
 A shallow touch scrapes along a wall for energy; a steep one shatters the bike. After 55 seconds the arena closes in.

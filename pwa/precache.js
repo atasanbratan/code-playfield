@@ -75,8 +75,8 @@ self.CODE_PLAYFIELD_PRECACHE = {
     "manifest": "pwa/catalog/moonlit-glass.txt"
   },
   "neon-rift": {
-    "version": "e1456c3d4f9553ff3c36c16317fd75f2",
-    "bytes": 4269429,
+    "version": "f26e9e08087685c4587f10967868609a",
+    "bytes": 4281463,
     "manifest": "pwa/catalog/neon-rift.txt"
   },
   "orbital-shield": {

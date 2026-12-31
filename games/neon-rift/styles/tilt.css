@@ -1,0 +1,52 @@
+/* Tilt steering frees the left thumb: brake and powers on the left, a big boost and the leap on the right. */
+@media (pointer: coarse) {
+  /* A paused round shows RESUME where the left thumb buttons are. */
+  [data-phase="paused"] .touch, [data-phase="paused"] .slots {
+    display: none;
+  }
+  [data-steer="tilt"] #steer {
+    display: none;
+  }
+  [data-steer="tilt"] #brake {
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 88px;
+    height: 88px;
+  }
+  [data-steer="tilt"] .slots {
+    left: max(16px, env(safe-area-inset-left));
+    right: auto;
+    bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+  [data-steer="tilt"] #boost {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 116px;
+    height: 116px;
+    font-size: 14px;
+  }
+  [data-steer="tilt"] #boost svg {
+    width: 52px;
+    height: 52px;
+  }
+  [data-steer="tilt"] #leap {
+    right: calc(max(16px, env(safe-area-inset-right)) + 104px);
+    bottom: calc(104px + env(safe-area-inset-bottom));
+    width: 82px;
+    height: 82px;
+  }
+  [data-steer="tilt"] .radar {
+    left: auto;
+    right: max(20px, env(safe-area-inset-right));
+    text-align: right;
+  }
+  [data-steer="tilt"] .dash {
+    width: clamp(150px, 100vw - 540px, 440px);
+  }
+}
+@media (pointer: coarse) and (max-height: 350px) {
+  [data-steer="tilt"] .radar canvas {
+    width: 72px;
+    height: 72px;
+  }
+}

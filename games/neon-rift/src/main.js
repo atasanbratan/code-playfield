@@ -5,6 +5,8 @@ import { Controls } from './ui/controls.js';
 import { Menu, showMessage } from './ui/menu.js';
 import { byId } from './ui/dom.js';
 import { buildSlots } from './ui/slots.js';
+import { Settings } from './ui/settings.js';
+import { Tilt } from './ui/tilt.js';
 import { watchRotation } from './ui/rotate.js';
 import { Save } from './save.js';
 import { Game } from './game.js';
@@ -27,19 +29,17 @@ function openStorage() {
 }
 
 function startApp() {
-  const sound = new Sound(), save = new Save(openStorage());
+  const sound = new Sound(), save = new Save(openStorage()), tilt = new Tilt();
   const nextCamera = () => {
     const { rig } = view;
     rig.mode = CAMERAS[(CAMERAS.indexOf(rig.mode) + 1) % CAMERAS.length];
     byId('camera').textContent = rig.mode.toUpperCase();
   };
-  const showSound = enabled => {
-    byId('sound').textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
-    byId('sound').setAttribute('aria-pressed', String(enabled));
-  };
-  const toggleSound = () => showSound(sound.toggle());
-  const controls = new Controls({ playing: () => game.playing, pause: () => game.pause(),
-    camera: nextCamera, sound: toggleSound });
+  const pauseRound = () => { if (game.playing) game.pause(); };
+  const settings = new Settings({ save, sound, tilt, pause: pauseRound });
+  const controls = new Controls({ playing: () => game.playing && !settings.open,
+    pause: () => { if (!settings.open) game.pause(); }, camera: nextCamera,
+    sound: () => settings.toggleSound(), tilt });
   const game = new Game({ view, sound, save, controls });
   const menu = new Menu(save, view.portraits, { sector: () => game.preview(), look: () => view.dress(save.data) });
   const openMenu = () => {
@@ -48,22 +48,29 @@ function startApp() {
   };
 
   buildSlots(slot => { controls.use = slot; });
-  showSound(sound.enabled);
-  byId('start').onclick = () => game.startMatch();
+  byId('start').onclick = async () => {
+    // Sound must begin inside the tap; the iPhone question about movement comes after it.
+    void sound.play('menu');
+    await settings.steering();
+    if (game.phase === 'menu') game.startMatch();
+  };
   byId('continue').onclick = () => game.next();
   byId('to-menu').onclick = openMenu;
   byId('pause').onclick = () => game.pause();
   byId('camera').onclick = nextCamera;
-  byId('sound').onclick = toggleSound;
   const fullscreen = byId('fullscreen');
   fullscreen.hidden = !document.documentElement.requestFullscreen;
   fullscreen.onclick = async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch { /* Some mobile browsers do not allow fullscreen. */ }
+      else {
+        await document.documentElement.requestFullscreen();
+        // Hard tilting must not turn the picture upright.
+        await screen.orientation.lock('landscape');
+      }
+    } catch { /* Some mobile browsers do not allow fullscreen or locking. */ }
   };
-  watchRotation(() => { if (game.playing) game.pause(); });
+  watchRotation(pauseRound);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
     if (game.playing) game.pause();

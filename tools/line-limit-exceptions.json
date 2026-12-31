@@ -56,8 +56,8 @@
     "reason": "Neon Rift adaptive music: patterns together with the few instruments that play them."
   },
   "games/neon-rift/src/audio/sound.js": {
-    "maxLines": 115,
-    "reason": "Neon Rift audio lifecycle: menu track, score, engine and short cues share one context."
+    "maxLines": 130,
+    "reason": "Neon Rift audio lifecycle: menu track, score, engine, cues and volume share one context."
   },
   "games/neon-rift/styles/hud.css": {
     "maxLines": 125,
@@ -80,8 +80,8 @@
     "reason": "All Neon Rift power rules in one place: damage, shots, shield, pulse and pickups."
   },
   "games/neon-rift/index.html": {
-    "maxLines": 125,
-    "reason": "Neon Rift page: loading screen, riding display, touch controls and menus with labels."
+    "maxLines": 155,
+    "reason": "Neon Rift page: loading screen, riding display, touch controls with icons, menus and settings."
   },
   "tests/neon-rift-powers.test.js": {
     "maxLines": 115,
