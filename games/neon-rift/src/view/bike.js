@@ -32,18 +32,21 @@ export function makeBike() {
   const group = new T.Group();
   group.rotation.order = 'YXZ';
   group.userData.glow = new T.MeshBasicMaterial({ side: T.DoubleSide });
+  // Only the look is swapped when somebody picks another bike; the shield is attached beside it and must stay.
+  group.userData.look = new T.Group();
+  group.add(group.userData.look);
   return group;
 }
 
 // Shapes are shared by everyone who picked them; only the glow belongs to one rider.
-export function dressBike(group, look) {
+export function dressBike({ userData: { glow, look: model } }, look) {
   const pick = kind => GARAGE[kind][look[kind]].name, { seat, meshes } = bikeModel(pick('bike'));
   const rider = riderModel(pick('suit'), pick('helmet'));
-  group.clear();
+  model.clear();
   for (const { geometry, material, scale } of [...meshes, ...rider]) {
-    const mesh = new T.Mesh(geometry, material || group.userData.glow);
+    const mesh = new T.Mesh(geometry, material || glow);
     mesh.scale.copy(scale);
-    if (group.children.length >= meshes.length) mesh.position.set(0, ...seat);
-    group.add(mesh);
+    if (model.children.length >= meshes.length) mesh.position.set(0, ...seat);
+    model.add(mesh);
   }
 }
