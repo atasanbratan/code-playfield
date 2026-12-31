@@ -6,7 +6,6 @@ export const POWERS = {
   fire: { damage: 40, burn: 5, reach: 2.4, speed: 135, life: 1.5 },
   shield: { seconds: 7 },
   seeker: { damage: 50, burn: 4, reach: 2.4, speed: 84, life: 5, turn: 2.8 },
-  mine: { damage: 60, burn: 7, reach: 4, speed: 0, life: 22 },
   pulse: { damage: 35, burn: 15, reach: 27 }
 };
 export const KINDS = Object.keys(POWERS);
@@ -61,8 +60,7 @@ export function usePower(arena, rider, slot) {
   if (kind === 'shield') rider.shield = POWERS.shield.seconds;
   else if (kind === 'pulse') pulse(arena, rider);
   else {
-    const [dx, dz] = forward(rider.heading), offset = kind === 'mine' ? -4 : 2.5;
-    const x = rider.x + dx * offset, z = rider.z + dz * offset;
+    const [dx, dz] = forward(rider.heading), x = rider.x + dx * 2.5, z = rider.z + dz * 2.5;
     arena.shots.push({ kind, owner: rider.id, x, z, prevX: x, prevZ: z, heading: rider.heading, age: 0,
       target: pickTarget(arena, rider) });
   }
@@ -77,7 +75,7 @@ function pulse(arena, rider) {
   }
 }
 
-// Returns true while the shot is still flying or waiting.
+// Returns true while the shot is still flying.
 function moveShot(arena, shot) {
   const power = POWERS[shot.kind], target = arena.riders[shot.target];
   shot.age += STEP;
@@ -87,7 +85,7 @@ function moveShot(arena, shot) {
     const limit = power.turn * STEP;
     shot.heading += clamp(angleBetween(shot.heading, bearing(shot, target)), -limit, limit);
   }
-  // Leaping clears shots and mines as well as walls.
+  // Leaping clears shots as well as walls.
   const victim = arena.riders.find(rider => rider.alive && rider.id !== shot.owner && rider.y < LEAP.clear
     && Math.hypot(rider.x - shot.x, rider.z - shot.z) < power.reach);
   if (victim) {
@@ -95,7 +93,6 @@ function moveShot(arena, shot) {
     hurt(arena, victim, shot.kind, shot.owner);
     return false;
   }
-  if (!power.speed) return shot.age < power.life;
   const [dx, dz] = forward(shot.heading), distance = power.speed * STEP;
   const hit = cast(arena, arena.riders[shot.owner], shot.x, shot.z, dx, dz, distance);
   shot.x += dx * hit.distance;

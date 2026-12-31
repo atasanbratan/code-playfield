@@ -37,7 +37,7 @@ function bubble() {
   return mesh;
 }
 
-// Shields travel with their bikes; shots, mines and pulse rings are pooled.
+// Shields travel with their bikes; shots and pulse rings are pooled.
 export class PowerModels {
   constructor(bikes, shards) {
     this.group = new T.Group();
@@ -48,8 +48,7 @@ export class PowerModels {
       return shield;
     });
     const ball = new T.IcosahedronGeometry(.6, 2);
-    this.shapes = { fire: ball, seeker: new T.ConeGeometry(.55, 2, 4).rotateX(-Math.PI / 2),
-      mine: new T.OctahedronGeometry(1.1) };
+    this.shapes = { fire: ball, seeker: new T.ConeGeometry(.55, 2, 4).rotateX(-Math.PI / 2) };
     this.shots = Array.from({ length: SHOTS }, () => new T.Mesh(ball, new T.MeshBasicMaterial()));
     this.rings = Array.from({ length: 4 }, () => {
       const ring = new T.Mesh(new T.RingGeometry(.9, 1, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial(additive));
@@ -67,7 +66,6 @@ export class PowerModels {
   }
 
   update(arena, alpha, dt) {
-    const time = theme.time.value;
     this.shields.forEach((shield, id) => {
       const left = arena.riders[id]?.shield || 0;
       shield.visible = left > 0;
@@ -78,13 +76,11 @@ export class PowerModels {
       const shot = arena.shots[i];
       mesh.visible = Boolean(shot);
       if (!shot) return;
-      const mine = shot.kind === 'mine';
       mesh.geometry = this.shapes[shot.kind];
-      mesh.material.color.copy(POWER_GLOW[shot.kind]).multiplyScalar(mine ? .65 + Math.sin(time * 9) * .35 : 1);
-      mesh.position.set(shot.prevX + (shot.x - shot.prevX) * alpha, mine ? 1.2 : 1, shot.prevZ
-        + (shot.z - shot.prevZ) * alpha);
-      mesh.rotation.y = mine ? time * 2 : -shot.heading;
-      if (!mine && dt) this.shards.tail(mesh.position, POWER_GLOW[shot.kind]);
+      mesh.material.color.copy(POWER_GLOW[shot.kind]);
+      mesh.position.set(shot.prevX + (shot.x - shot.prevX) * alpha, 1, shot.prevZ + (shot.z - shot.prevZ) * alpha);
+      mesh.rotation.y = -shot.heading;
+      if (dt) this.shards.tail(mesh.position, POWER_GLOW[shot.kind]);
     });
     for (const ring of this.rings) {
       const age = ring.userData.age = Math.min(1, ring.userData.age + dt * 2);

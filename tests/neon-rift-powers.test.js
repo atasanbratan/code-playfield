@@ -73,13 +73,12 @@ test('a seeker curves to a rival off to the side, and a shield stops it', () => 
   }
 });
 
-test('a mine waits behind its owner and ignores a leaping rider', () => {
+test('a shot flies under a leaping rider', () => {
   for (const y of [0, 3]) {
-    const { arena, rival } = duel('mine', 60, -60);
-    run(arena, .5, { use: 0 });
-    const [mine] = arena.shots;
-    assert.equal(mine.kind, 'mine');
-    Object.assign(rival, { x: mine.x, z: mine.z, y });
+    const { arena, rival } = duel('fire', 60, -60);
+    run(arena, .1, { use: 0 });
+    const [{ x, z }] = arena.shots;
+    Object.assign(rival, { x, z, y });
     assert.equal(arena.step().some(event => event.type === 'hit'), !y);
   }
 });

@@ -12,7 +12,6 @@ export function chooseSlot(arena, rider, prey, { mode, random, trapped, ahead })
     fire: (aim < .1 && away < 80) || (trapped && ahead.owner >= 0),
     shield: trapped,
     seeker: aim < 1 && away > 12 && away < 95,
-    mine: aim > 2.5 && away < 30,
     pulse: trapped || away < 22
   };
   return rider.powers.findIndex(kind => wants[kind]);

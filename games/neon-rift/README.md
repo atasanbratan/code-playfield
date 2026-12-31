@@ -20,14 +20,13 @@ A shallow touch scrapes along a wall for energy; a steep one shatters the bike. 
 ## Powers
 
 Everyone starts a round with one power. Floor cells give energy and the power they show; you can hold three.
-A hit costs energy, and a bike without enough energy shatters. Leaping clears fireballs, seekers and mines.
+A hit costs energy, and a bike without enough energy shatters. Leaping clears fireballs and seekers.
 
 | Power | Effect |
 | --- | --- |
 | Fire | A fast straight shot. It also burns a hole in a light wall |
 | Shield | Seven seconds. It takes one hit, or breaks you through one wall |
 | Seeker | Follows a rival. Walls stop it |
-| Mine | Waits behind you |
 | Pulse | Hits everyone near you and clears the light walls around you |
 
 ## Code

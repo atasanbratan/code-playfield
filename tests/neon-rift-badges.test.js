@@ -8,7 +8,7 @@ globalThis.Path2D = class {};
 globalThis.innerHeight = 720;
 const eye = { x: 0, y: 4, z: 30 };
 const poses = [0, 1, 2].map(x => ({ x: x * 5, y: 0, z: 0 }));
-const crew = () => [['fire'], ['shield', 'mine'], []].map(powers => ({ alive: true, powers }));
+const crew = () => [['fire'], ['shield', 'seeker'], []].map(powers => ({ alive: true, powers }));
 
 test('plates show what living rivals carry, and never the player or an empty rival', () => {
   const badges = new Badges(poses), riders = crew(), [first, second] = badges.plates;
@@ -18,7 +18,7 @@ test('plates show what living rivals carry, and never the player or an empty riv
   assert.equal(first.position.x, 5);
   assert.equal(first.scale.x, first.scale.y * 2);
   const before = first.material.map;
-  riders[1].powers = ['mine'];
+  riders[1].powers = ['pulse'];
   badges.update(riders, eye, true);
   assert.notEqual(first.material.map, before);
   riders[1].alive = false;

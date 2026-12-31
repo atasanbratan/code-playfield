@@ -9,7 +9,7 @@ const CUES = {
   crash: [210, 26, .75, .5, 'sawtooth'], win: [294, 588, .7, .2, 'square'], lose: [220, 55, 1, .25, 'sawtooth'],
   collapse: [92, 88, 1.3, .3, 'sawtooth'], boost: [90, 260, .3, .2, 'sawtooth'],
   fire: [520, 70, .4, .3, 'sawtooth'], shield: [240, 720, .5, .2, 'triangle'], seeker: [980, 320, .5, .2, 'square'],
-  mine: [300, 90, .25, .26, 'square'], pulse: [60, 420, .55, .34, 'sawtooth'], hit: [160, 34, .45, .42, 'square'],
+  pulse: [60, 420, .55, .34, 'sawtooth'], hit: [160, 34, .45, .42, 'square'],
   block: [900, 210, .35, .26, 'triangle']
 };
 
